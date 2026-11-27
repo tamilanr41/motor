@@ -20,14 +20,17 @@ const parseEnquiryFiles=(req,res,next)=>enquiryUpload.array('attachments',5)(req
 
 // Dynamic catalogue fallback for local/offline environments when MySQL server is not connected
 const cataloguePath = path.resolve(here, '../../../frontend/src/data/catalogue.json');
-let fallbackCatalogue = null;
-try {
-  if (existsSync(cataloguePath)) {
-    fallbackCatalogue = JSON.parse(readFileSync(cataloguePath, 'utf8'));
+function getFallbackCatalogue() {
+  try {
+    if (existsSync(cataloguePath)) {
+      return JSON.parse(readFileSync(cataloguePath, 'utf8'));
+    }
+  } catch (e) {
+    console.warn('Unable to load catalogue.json in backend:', e.message);
   }
-} catch (e) {
-  console.warn('Unable to load catalogue.json in backend:', e.message);
+  return null;
 }
+let fallbackCatalogue = getFallbackCatalogue();
 
 const defaultSettings = {
   business_name: 'Lakshmi Agency',
@@ -128,6 +131,7 @@ router.get('/products', asyncHandler(async (req,res) => {
         WHERE ${clause} ORDER BY ${sort} LIMIT ? OFFSET ?`,[...values,limit,(page-1)*limit]);
     res.json({ items:products, page, limit, total:countRows[0].total, pages:Math.ceil(countRows[0].total/limit) });
   } catch (err) {
+    const fallbackCatalogue = getFallbackCatalogue();
     if (fallbackCatalogue?.products) {
       const q = String(req.query.q || '').trim().toLowerCase();
       const category = String(req.query.category || '');
@@ -164,6 +168,7 @@ router.get('/products/:slug', asyncHandler(async (req,res) => {
     ]);
     res.json({ ...rows[0], images, specifications:specs.length?specs:rows[0].specifications, related });
   } catch (err) {
+    const fallbackCatalogue = getFallbackCatalogue();
     if (fallbackCatalogue?.products) {
       const prod = fallbackCatalogue.products.find(p => p.slug === req.params.slug);
       if (prod) {

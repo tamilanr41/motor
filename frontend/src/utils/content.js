@@ -2,37 +2,37 @@ import { assetURL } from '../services/api.js';
 
 const unsplash = (id, width = 900) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${width}&q=85`;
 
-/* Every category has its own photograph — no repeated imagery across cards. */
+/* Real Lakshmi Agency store photographs for core categories */
 export const categoryImages = {
-  pumps: unsplash('1581092160562-40aa08e78837'),
-  'electric-motors': unsplash('1567789884554-0b844b597180'),
-  'plumbing-hardware': unsplash('1621905251189-08b45d6a269e'),
-  'sanitary-ware': unsplash('1584622650111-993a426fbf0a'),
-  'home-appliances': unsplash('1556911220-e15b29be8c8f'),
-  fans: unsplash('1590725140246-20acdee442be'),
-  lights: unsplash('1540932239986-30128078f3c5'),
-  engines: unsplash('1586864387967-d02ef85d93e8'),
-  'electrical-goods': unsplash('1518770660439-4636190af475'),
-  'gear-boxes': unsplash('1581092918056-0c4c3acd3789'),
-  'power-tools': unsplash('1504148455328-c376907d081c'),
-  generators: unsplash('1581093450021-4a7360e9a6b5'),
-  'air-compressors': unsplash('1581091226825-a6a2a5aee158'),
-  default: unsplash('1565043589221-1a6fd9ae45c7'),
+  pumps: '/products/crompton-monobloc-centrifugal-pump.jpg',
+  'electric-motors': '/products/cast-iron-b5-flange-industrial-induction-motor.jpg',
+  'plumbing-hardware': '/products/waterflo-cpvc-pipes-fittings-range.jpg',
+  'sanitary-ware': '/products/floor-mounted-ceramic-european-water-closet.png',
+  'home-appliances': '/products/industrial-air-curtain.jpg',
+  fans: '/products/crompton-high-speed-ceiling-fan.jpg',
+  lights: '/products/200w-ip66-industrial-led-flood-light.jpg',
+  engines: '/products/diesel-engine-driven-trolley-water-pump-set.jpg',
+  'electrical-goods': '/products/crompton-armor-submersible-pump-control-panel.jpg',
+  'gear-boxes': '/products/rotary-gear-oil-transfer-pump-unit.jpg',
+  'power-tools': '/products/bosch-gws-professional-angle-grinder.jpg',
+  generators: '/products/vertical-chemical-sump-pump.png',
+  'air-compressors': '/products/suguna-pneumatics-air-compressor.jpg',
+  default: '/products/btali-portable-high-pressure-washer.jpg',
 };
 
 /* Editorial imagery used by the homepage and account/admin screens. */
 export const editorialImages = {
-  hero: unsplash('1504917595217-d4dc5ebe6122', 2000),
-  about: unsplash('1565008447742-97f6f38c985c', 1200),
-  process: unsplash('1513828583688-c52646db42da', 1100),
-  brief: unsplash('1504307651254-35680f356dfd', 1400),
-  guidePumps: unsplash('1621905252507-b35492cc74b4'),
-  guideMotors: unsplash('1530124566582-a618bc2615dc'),
-  guidePlumbing: unsplash('1581094794329-c8112a89af12'),
-  login: unsplash('1487958449943-2429e8be8625', 1400),
-  dashboard: unsplash('1552321554-5fefe8c9ef14', 1400),
-  account: unsplash('1541888946425-d81bb19240f5', 1500),
-  welcome: unsplash('1532094349884-543bc11b234d', 1200),
+  hero: '/products/multistage-booster-pump-coupled-motor.jpg',
+  about: '/products/diesel-engine-driven-trolley-water-pump-set.jpg',
+  process: '/products/aspee-htp-triplex-power-sprayer-motor-unit.jpg',
+  brief: '/products/rotary-gear-oil-transfer-pump-unit.jpg',
+  guidePumps: '/products/crompton-monobloc-centrifugal-pump.jpg',
+  guideMotors: '/products/vertical-flange-mounted-agitator-pump-motor.jpg',
+  guidePlumbing: '/products/green-heavy-duty-pvc-suction-hose-pipe.jpg',
+  login: '/products/ambilin-single-phase-digital-pump-control-panel.jpg',
+  dashboard: '/products/bosch-professional-cordless-drill-driver.jpg',
+  account: '/products/bosch-angle-grinder-polishing-sanding-kit.jpg',
+  welcome: '/products/almonard-industrial-pedestal-fan.jpg',
 };
 
 export const services = [
@@ -60,10 +60,103 @@ const hashValue = (value) => String(value || '').split('').reduce((total, char) 
 
 export const brandImageFor = (brand, width = 620) => unsplash(photoPool[hashValue(brand?.slug || brand?.name) % photoPool.length], width);
 export const serviceImageFor = (name, width = 760) => unsplash(photoPool[hashValue(name) % photoPool.length], width);
+const fallbackProductPools = {
+  pumps: [
+    '/products/self-priming-regenerative-domestic-water-pump.jpg',
+    '/products/crompton-monobloc-centrifugal-pump.jpg',
+    '/products/stainless-steel-ss304-centrifugal-monobloc-pump.jpg',
+    '/products/heavy-duty-end-suction-bare-shaft-pump.jpg',
+    '/products/multistage-booster-pump-coupled-motor.jpg',
+    '/products/submersible-borewell-pump-series.jpg',
+    '/products/industrial-submersible-pump-range.jpg',
+    '/products/submersible-sewage-aerator-pump.jpg',
+    '/products/dev-engineers-gear-pump-motor.jpg',
+    '/products/vertical-chemical-sump-pump.png',
+    '/products/monoblock-vacuum-pump-compressor.jpg',
+    '/products/belt-driven-vacuum-pump-unit.jpg',
+    '/products/heavy-duty-triplex-plunger-car-washer-unit.jpg',
+    '/products/btali-portable-high-pressure-washer.jpg',
+    '/products/btali-brass-manifold-pressure-washer.jpg',
+    '/products/aspee-htp-triplex-power-sprayer-motor-unit.jpg',
+    '/products/heavy-duty-triplex-plunger-power-sprayer.jpg',
+    '/products/htp-triplex-power-sprayer-pump-head.jpg',
+    '/products/lubi-vertical-coolant-immersion-pump.jpg',
+    '/products/floating-submersible-surface-aerator-pump.png',
+  ],
+  'electric-motors': [
+    '/products/impel-flange-mounted-electric-motor.png',
+    '/products/industrial-foot-mounted-electric-motor.jpg',
+    '/products/b5-flange-electric-motor-extended-shaft.jpg',
+    '/products/submersible-pump-thrust-washers.jpg',
+    '/products/dev-engineers-gear-pump-motor.jpg',
+  ],
+  'air-compressors': [
+    '/products/three-cylinder-air-compressor-unit.jpg',
+    '/products/suguna-pneumatics-air-compressor.jpg',
+    '/products/btali-oil-free-silent-air-compressor.jpg',
+  ],
+  fans: [
+    '/products/crompton-high-speed-ceiling-fan.jpg',
+    '/products/almonard-airstorm-wall-fan.jpg',
+    '/products/heavy-duty-exhaust-fan.jpg',
+    '/products/almonard-industrial-pedestal-fan.jpg',
+    '/products/heavy-duty-wall-mounting-fan.jpg',
+    '/products/industrial-air-curtain.jpg',
+  ],
+  'plumbing-hardware': [
+    '/products/waterflo-cpvc-pipes-fittings-range.jpg',
+    '/products/supreme-submersible-borewell-upvc-column-pipes.jpg',
+    '/products/cast-iron-wafer-butterfly-valve.jpg',
+    '/products/canvas-rrl-fire-delivery-hose-roll.jpg',
+    '/products/braided-pvc-delivery-hose-pipe.jpg',
+    '/products/borewell-column-pipe-clamps.jpg',
+    '/products/hydro-pneumatic-pressure-tank.png',
+  ],
+  'sanitary-ware': [
+    '/products/floor-mounted-ceramic-european-water-closet.png',
+    '/products/parryware-slimline-bathroom-flush-tank.jpg',
+    '/products/chrome-plated-brass-health-faucet-spray.jpg',
+    '/products/hydro-pneumatic-pressure-tank.png',
+    '/products/waterflo-cpvc-pipes-fittings-range.jpg',
+  ],
+  engines: [
+    '/products/diesel-engine-driven-trolley-water-pump-set.jpg',
+    '/products/kirloskar-style-diesel-engine-centrifugal-pump-set.jpg',
+    '/products/honda-umk435-brush-cutter-engine.jpg',
+    '/products/lifan-petrol-engine-driven-concrete-vibrator.png',
+  ],
+  'power-tools': [
+    '/products/bosch-gws-professional-angle-grinder.jpg',
+    '/products/bosch-angle-grinder-polishing-sanding-kit.jpg',
+    '/products/bosch-professional-cordless-drill-driver.jpg',
+    '/products/electric-impact-drill-machine-with-bit-set.jpg',
+    '/products/rajlaxmi-bench-grinder-polisher.jpg',
+  ],
+  'electrical-goods': [
+    '/products/crompton-armor-submersible-pump-control-panel.jpg',
+    '/products/ambilin-single-phase-digital-pump-control-panel.jpg',
+    '/products/hitech-electronic-motor-starter-pump-controller.jpg',
+    '/products/automatic-liquid-level-float-switch.jpg',
+    '/products/danfoss-kp36-industrial-pressure-switch.jpg',
+  ],
+  lights: [
+    '/products/200w-ip66-industrial-led-flood-light.jpg',
+  ],
+  'gear-boxes': [
+    '/products/rotary-gear-oil-transfer-pump-unit.jpg',
+    '/products/dev-engineers-gear-pump-motor.jpg',
+  ],
+};
+
 export const productImageFor = (product, width = 900) => {
   if (product?.image_url) return assetURL(product.image_url);
-  const key = `${product?.slug || product?.id || ''}-${product?.subcategory_slug || product?.category_slug || ''}`;
-  return unsplash(photoPool[hashValue(key) % photoPool.length], width);
+  if (product?.images?.[0]?.image_url) return assetURL(product.images[0].image_url);
+  const pool = fallbackProductPools[product?.category_slug] || fallbackProductPools.pumps;
+  if (pool && pool.length > 0) {
+    const key = `${product?.slug || product?.name || product?.id || ''}`;
+    return pool[hashValue(key) % pool.length];
+  }
+  return categoryImages[product?.category_slug] || categoryImages.default;
 };
 
 export const brandPalette = [

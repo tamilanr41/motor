@@ -1,10 +1,16 @@
 import catalogueData from '../data/catalogue.json';
 
-const STORAGE_KEY = 'la_admin_store_v2';
+const STORAGE_KEY = 'la_admin_store_v8';
 
-// Clear any legacy v1 store with dummy data
+// Clear any legacy stores
 try {
   localStorage.removeItem('la_admin_store_v1');
+  localStorage.removeItem('la_admin_store_v2');
+  localStorage.removeItem('la_admin_store_v3');
+  localStorage.removeItem('la_admin_store_v4');
+  localStorage.removeItem('la_admin_store_v5');
+  localStorage.removeItem('la_admin_store_v6');
+  localStorage.removeItem('la_admin_store_v7');
 } catch (e) {
   // ignore
 }
@@ -96,7 +102,7 @@ export function getInitialStore() {
       id: 1,
       title: 'Industrial Pumps & Electric Motors in Chennai',
       subtitle: 'Authorised Stockists & Distributors in Parrys. 40+ Years of Engineering Reliability.',
-      image_url: 'https://images.unsplash.com/photo-1581092334651-ddf26d9a09d0?auto=format&fit=crop&w=1600&q=85',
+      image_url: '/products/multistage-booster-pump-coupled-motor.jpg',
       cta_label: 'Explore Catalogue',
       cta_url: '/products',
       display_order: 1,
@@ -104,9 +110,9 @@ export function getInitialStore() {
     },
     {
       id: 2,
-      title: 'Agricultural Submersibles & Monobloc Motors',
-      subtitle: 'Complete Range of Crompton, CRI, Kirloskar, Texmo and Suguna Pumps with Instant Quotation Support.',
-      image_url: 'https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=1600&q=85',
+      title: 'Agricultural Submersibles, Compressors & Fans',
+      subtitle: 'Complete Range of Crompton, CRI, Kirloskar, Almonard and Elgi Equipment with Instant Quotation Support.',
+      image_url: '/products/three-cylinder-air-compressor-unit.jpg',
       cta_label: 'Request Quotation',
       cta_url: '/quote',
       display_order: 2,

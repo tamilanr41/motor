@@ -8,7 +8,7 @@ import { motion, useScroll, useTransform } from 'framer-motion';
 import { api } from '../services/api.js';
 import { categoryImages, editorialImages } from '../utils/content.js';
 import { fallbackCatalogue, fallbackProducts } from '../utils/catalogue.js';
-import { ContactStrip } from '../components/Site.jsx';
+import { ContactStrip, ProductCard } from '../components/Site.jsx';
 
 const reveal = { hidden: { opacity: 0, y: 24 }, show: { opacity: 1, y: 0, transition: { duration: .65, ease: [.2, .7, .2, 1] } } };
 const stagger = { hidden: {}, show: { transition: { staggerChildren: .08 } } };
@@ -33,12 +33,12 @@ export default function HomePage() {
   useEffect(() => {
     Promise.allSettled([
       api.get('/categories'), api.get('/brands'),
-      api.get('/products', { params: { featured: 1, limit: 4 } }),
+      api.get('/products', { params: { featured: 1, limit: 12 } }),
       api.get('/banners'), api.get('/settings/public'),
     ]).then(([c, b, p, bn, s]) => {
       setCategories(c.status === 'fulfilled' ? c.value.data : fallbackCatalogue.categories);
       setBrands(b.status === 'fulfilled' ? b.value.data : fallbackCatalogue.brands);
-      setProducts(p.status === 'fulfilled' ? p.value.data.items : fallbackProducts({ featured: '1', limit: 4 }).items);
+      setProducts(p.status === 'fulfilled' ? p.value.data.items : fallbackProducts({ featured: '1', limit: 12 }).items);
       setBanner(bn.status === 'fulfilled' ? (bn.value.data[0] || null) : (fallbackCatalogue.banners?.[0] || null));
       if (s.status === 'fulfilled') setSettings(s.value.data);
       else if (fallbackCatalogue.settings) setSettings(fallbackCatalogue.settings);
@@ -163,6 +163,29 @@ export default function HomePage() {
         {products.length > 0 && <p className="fab-portfolio__note">Representative category imagery. Confirm the exact product, specifications and availability with our team.</p>}
       </div>
     </section>
+
+    {/* Featured & authentic products spotlight */}
+    {products.length > 0 && (
+      <section className="fab-section fab-featured-products" style={{ background: '#f8fafc', borderTop: '1px solid #e2e8f0', borderBottom: '1px solid #e2e8f0', padding: '64px 0' }}>
+        <div className="wrap">
+          <div className="fab-section-head">
+            <div>
+              <span className="fab-label">FEATURED &amp; RECENT ADDITIONS</span>
+              <h2>Industrial equipment &amp; <em>authentic products.</em></h2>
+            </div>
+            <div>
+              <p>Direct from our warehouse in Parrys, Chennai. Explore our latest machinery, pumps, motors and accessories.</p>
+              <Link className="fab-text-link" to="/products">View all {totalProducts} products <ArrowUpRight size={16} /></Link>
+            </div>
+          </div>
+          <div className="product-grid" style={{ marginTop: '28px' }}>
+            {products.map((p, i) => (
+              <ProductCard key={`home-prod-${p.id || p.slug}-${i}`} product={p} />
+            ))}
+          </div>
+        </div>
+      </section>
+    )}
 
     {/* Dark values section */}
     <section className="fab-values">

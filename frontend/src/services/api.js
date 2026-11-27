@@ -24,7 +24,7 @@ api.interceptors.request.use(config => {
 
   // Real-time synchronization:
   // If local admin store exists in browser (which holds real-time admin additions, updates & deletions)
-  if (isGet && isPublic && typeof window !== 'undefined' && localStorage.getItem('la_admin_store_v2')) {
+  if (isGet && isPublic && typeof window !== 'undefined' && localStorage.getItem('la_admin_store_v8')) {
     config.adapter = async () => {
       const active = getActiveCatalogue();
 

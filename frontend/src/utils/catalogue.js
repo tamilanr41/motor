@@ -10,7 +10,7 @@ const toSlug = (value) => String(value || '').toLowerCase().replace(/[^a-z0-9]+/
  */
 export function getActiveCatalogue() {
   try {
-    const raw = typeof window !== 'undefined' ? localStorage.getItem('la_admin_store_v2') : null;
+    const raw = typeof window !== 'undefined' ? localStorage.getItem('la_admin_store_v8') : null;
     if (raw) {
       const store = JSON.parse(raw);
       if (Array.isArray(store.products) && Array.isArray(store.categories)) {

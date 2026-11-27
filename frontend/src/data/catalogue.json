@@ -9,7 +9,7 @@
       "description": "Pumps and pumping equipment listed in the supplied catalogue.",
       "display_order": 1,
       "is_featured": true,
-      "product_count": 89,
+      "product_count": 116,
       "brands": [
         "SENBA",
         "BESTEN",
@@ -271,7 +271,7 @@
       "description": "Electric motors, drives and motor accessories.",
       "display_order": 2,
       "is_featured": true,
-      "product_count": 2,
+      "product_count": 11,
       "brands": [
         "SENBA",
         "ABB",
@@ -305,7 +305,7 @@
       "description": "Pipes, fittings, valves, hoses and hardware supplies.",
       "display_order": 3,
       "is_featured": true,
-      "product_count": 24,
+      "product_count": 34,
       "brands": [
         "FINOLEX",
         "ASHIRVAD",
@@ -506,7 +506,7 @@
       "description": "Sanitary ware and plumbing fixtures.",
       "display_order": 4,
       "is_featured": true,
-      "product_count": 14,
+      "product_count": 17,
       "brands": [
         "PARRYWARE",
         "HINDWARE",
@@ -658,7 +658,7 @@
       "description": "Ceiling, wall mounted and industrial fans.",
       "display_order": 6,
       "is_featured": true,
-      "product_count": 8,
+      "product_count": 14,
       "brands": [
         "ALMONARD",
         "CROMPTON",
@@ -736,7 +736,7 @@
       "description": "Tube, LED and focus or flood lighting.",
       "display_order": 7,
       "is_featured": true,
-      "product_count": 3,
+      "product_count": 4,
       "brands": [
         "CROMPTON",
         "PHILIPS",
@@ -778,7 +778,7 @@
       "description": "Petrol and diesel engines and engine pump sets.",
       "display_order": 8,
       "is_featured": false,
-      "product_count": 2,
+      "product_count": 6,
       "brands": [
         "SENBA",
         "KIRLOSKAR",
@@ -809,7 +809,7 @@
       "description": "Electrical accessories, controls, panels and drives.",
       "display_order": 9,
       "is_featured": true,
-      "product_count": 7,
+      "product_count": 12,
       "brands": [
         "ORBIT",
         "L&T",
@@ -902,7 +902,7 @@
       "description": "Gear boxes and transmission equipment.",
       "display_order": 10,
       "is_featured": false,
-      "product_count": 2,
+      "product_count": 3,
       "brands": [
         "PREMIER",
         "FENNER",
@@ -935,7 +935,7 @@
       "description": "Power tools and workshop equipment.",
       "display_order": 11,
       "is_featured": true,
-      "product_count": 14,
+      "product_count": 19,
       "brands": [
         "BOSCH",
         "STANLEY",
@@ -1079,7 +1079,7 @@
       "description": "Air compressors and compressor pumps.",
       "display_order": 13,
       "is_featured": false,
-      "product_count": 2,
+      "product_count": 6,
       "brands": [
         "SUGUNA",
         "AEC",
@@ -1106,7 +1106,7 @@
       "id": 108,
       "name": "ABB",
       "slug": "abb",
-      "product_count": 5,
+      "product_count": 6,
       "categories": "Electric Motors, Gear Boxes, Electrical Goods"
     },
     {
@@ -1134,7 +1134,7 @@
       "id": 70,
       "name": "ALMONARD",
       "slug": "almonard",
-      "product_count": 7,
+      "product_count": 12,
       "categories": "Fans"
     },
     {
@@ -1148,7 +1148,7 @@
       "id": 101,
       "name": "AMBILIN",
       "slug": "ambilin",
-      "product_count": 2,
+      "product_count": 3,
       "categories": "Electrical Goods"
     },
     {
@@ -1169,7 +1169,7 @@
       "id": 102,
       "name": "AQUATEX",
       "slug": "aquatex",
-      "product_count": 36,
+      "product_count": 37,
       "categories": "Pumps, Electrical Goods"
     },
     {
@@ -1211,7 +1211,7 @@
       "id": 13,
       "name": "BEST",
       "slug": "best",
-      "product_count": 21,
+      "product_count": 45,
       "categories": "Pumps"
     },
     {
@@ -1239,14 +1239,14 @@
       "id": 108,
       "name": "BOSCH",
       "slug": "bosch",
-      "product_count": 12,
+      "product_count": 17,
       "categories": "Power Tools, Pumps"
     },
     {
       "id": 117,
       "name": "BTALI",
       "slug": "btali",
-      "product_count": 7,
+      "product_count": 11,
       "categories": "Pumps, Air Compressors, Sanitary Ware"
     },
     {
@@ -1267,21 +1267,21 @@
       "id": 101,
       "name": "CRI",
       "slug": "cri",
-      "product_count": 53,
+      "product_count": 58,
       "categories": "Pumps, Engines, Sanitary Ware, Electrical Goods"
     },
     {
       "id": 90,
       "name": "CROMPTON",
       "slug": "crompton",
-      "product_count": 68,
+      "product_count": 83,
       "categories": "Pumps, Electric Motors, Home Appliances, Fans, Lights, Electrical Goods, Sanitary Ware"
     },
     {
       "id": 66,
       "name": "DANFOS",
       "slug": "danfos",
-      "product_count": 1,
+      "product_count": 2,
       "categories": "Sanitary Ware"
     },
     {
@@ -1295,7 +1295,7 @@
       "id": 117,
       "name": "ELGI",
       "slug": "elgi",
-      "product_count": 8,
+      "product_count": 10,
       "categories": "Air Compressors, Pumps"
     },
     {
@@ -1330,7 +1330,7 @@
       "id": 90,
       "name": "FINOLEX",
       "slug": "finolex",
-      "product_count": 7,
+      "product_count": 11,
       "categories": "Plumbing & Hardware, Electrical Goods"
     },
     {
@@ -1365,7 +1365,7 @@
       "id": 88,
       "name": "GM",
       "slug": "gm",
-      "product_count": 1,
+      "product_count": 3,
       "categories": "Electrical Goods"
     },
     {
@@ -1414,7 +1414,7 @@
       "id": 90,
       "name": "HAVELLS",
       "slug": "havells",
-      "product_count": 7,
+      "product_count": 9,
       "categories": "Electric Motors, Electrical Goods, Lights, Fans"
     },
     {
@@ -1456,14 +1456,14 @@
       "id": 59,
       "name": "HINDWARE",
       "slug": "hindware",
-      "product_count": 12,
+      "product_count": 14,
       "categories": "Sanitary Ware"
     },
     {
       "id": 115,
       "name": "HONDA",
       "slug": "honda",
-      "product_count": 2,
+      "product_count": 4,
       "categories": "Engines, Generators"
     },
     {
@@ -1484,7 +1484,7 @@
       "id": 60,
       "name": "JAQUAR",
       "slug": "jaquar",
-      "product_count": 12,
+      "product_count": 13,
       "categories": "Sanitary Ware"
     },
     {
@@ -1505,7 +1505,7 @@
       "id": 115,
       "name": "KIRLOSKAR",
       "slug": "kirloskar",
-      "product_count": 57,
+      "product_count": 63,
       "categories": "Pumps, Electric Motors, Engines, Generators, Plumbing & Hardware"
     },
     {
@@ -1533,7 +1533,7 @@
       "id": 16,
       "name": "KSB",
       "slug": "ksb",
-      "product_count": 13,
+      "product_count": 15,
       "categories": "Pumps"
     },
     {
@@ -1547,7 +1547,7 @@
       "id": 66,
       "name": "LAKSHMI",
       "slug": "lakshmi",
-      "product_count": 40,
+      "product_count": 86,
       "categories": "Pumps, Electric Motors, Sanitary Ware"
     },
     {
@@ -1568,7 +1568,7 @@
       "id": 18,
       "name": "LUBI",
       "slug": "lubi",
-      "product_count": 22,
+      "product_count": 25,
       "categories": "Pumps"
     },
     {
@@ -1638,14 +1638,14 @@
       "id": 70,
       "name": "PARRYWARE",
       "slug": "parryware",
-      "product_count": 13,
+      "product_count": 16,
       "categories": "Sanitary Ware, Home Appliances"
     },
     {
       "id": 90,
       "name": "PHILIPS",
       "slug": "philips",
-      "product_count": 3,
+      "product_count": 4,
       "categories": "Lights, Electrical Goods"
     },
     {
@@ -1729,7 +1729,7 @@
       "id": 73,
       "name": "REMI",
       "slug": "remi",
-      "product_count": 1,
+      "product_count": 5,
       "categories": "Fans"
     },
     {
@@ -1750,7 +1750,7 @@
       "id": 10,
       "name": "SAMUDRA",
       "slug": "samudra",
-      "product_count": 35,
+      "product_count": 36,
       "categories": "Pumps"
     },
     {
@@ -1771,7 +1771,7 @@
       "id": 108,
       "name": "SIEMENS",
       "slug": "siemens",
-      "product_count": 6,
+      "product_count": 7,
       "categories": "Electric Motors, Electrical Goods, Gear Boxes"
     },
     {
@@ -1806,7 +1806,7 @@
       "id": 115,
       "name": "SUGUNA",
       "slug": "suguna",
-      "product_count": 53,
+      "product_count": 55,
       "categories": "Pumps, Electric Motors, Air Compressors, Power Tools"
     },
     {
@@ -1820,7 +1820,7 @@
       "id": 43,
       "name": "SUPREME",
       "slug": "supreme",
-      "product_count": 9,
+      "product_count": 14,
       "categories": "Plumbing & Hardware"
     },
     {
@@ -1848,7 +1848,7 @@
       "id": 7,
       "name": "TEXMO",
       "slug": "texmo",
-      "product_count": 42,
+      "product_count": 48,
       "categories": "Pumps"
     },
     {
@@ -1883,7 +1883,7 @@
       "id": 96,
       "name": "V-GUARD",
       "slug": "v-guard",
-      "product_count": 50,
+      "product_count": 51,
       "categories": "Pumps, Home Appliances, Electric Motors, Electrical Goods, Fans"
     },
     {
@@ -1904,7 +1904,7 @@
       "id": 15,
       "name": "WILO",
       "slug": "wilo",
-      "product_count": 14,
+      "product_count": 16,
       "categories": "Pumps"
     },
     {
@@ -1913,9 +1913,2339 @@
       "slug": "zoloto",
       "product_count": 1,
       "categories": "Plumbing & Hardware"
+    },
+    {
+      "id": 117,
+      "name": "DEV ENGINEERS",
+      "slug": "dev-engineers",
+      "description": "DEV ENGINEERS industrial equipment and pumps distributed by Lakshmi Agency Chennai.",
+      "categories": "Pumps, Motors & Industrial Equipment",
+      "product_count": 3,
+      "is_featured": true,
+      "is_active": true
+    },
+    {
+      "id": 118,
+      "name": "RAJLAXMI",
+      "slug": "rajlaxmi",
+      "description": "RAJLAXMI industrial equipment and pumps distributed by Lakshmi Agency Chennai.",
+      "categories": "Pumps, Motors & Industrial Equipment",
+      "product_count": 1,
+      "is_featured": true,
+      "is_active": true
+    },
+    {
+      "id": 119,
+      "name": "AQUASYSTEM",
+      "slug": "aquasystem",
+      "description": "AQUASYSTEM industrial equipment and pumps distributed by Lakshmi Agency Chennai.",
+      "categories": "Pumps, Motors & Industrial Equipment",
+      "product_count": 1,
+      "is_featured": true,
+      "is_active": true
+    },
+    {
+      "id": 120,
+      "name": "WCR",
+      "slug": "wcr",
+      "description": "WCR industrial equipment and pumps distributed by Lakshmi Agency Chennai.",
+      "categories": "Pumps, Motors & Industrial Equipment",
+      "product_count": 2,
+      "is_featured": true,
+      "is_active": true
+    },
+    {
+      "id": 121,
+      "name": "ANAND",
+      "slug": "anand",
+      "description": "ANAND industrial equipment and pumps distributed by Lakshmi Agency Chennai.",
+      "categories": "Pumps, Motors & Industrial Equipment",
+      "product_count": 1,
+      "is_featured": true,
+      "is_active": true
+    },
+    {
+      "id": 131,
+      "name": "IMPEL",
+      "slug": "impel",
+      "categories": "Electric Motors",
+      "description": "High efficiency industrial flange and foot mounted motors.",
+      "product_count": 3
+    },
+    {
+      "id": 132,
+      "name": "ASPEE",
+      "slug": "aspee",
+      "categories": "Sprayers, Agricultural Equipment",
+      "description": "Agricultural sprayers and high pressure plunger pumps.",
+      "product_count": 3
+    },
+    {
+      "id": 133,
+      "name": "AUDCO",
+      "slug": "audco",
+      "categories": "Valves, Flow Control",
+      "description": "Precision valves for industrial fluid and gas control.",
+      "product_count": 1
+    },
+    {
+      "id": 144,
+      "name": "DANFOSS",
+      "slug": "danfoss",
+      "categories": "Pressure Switches, Controls",
+      "description": "World leading pressure and temperature controls.",
+      "product_count": 1
+    },
+    {
+      "id": 145,
+      "name": "WATERFLO",
+      "slug": "waterflo",
+      "categories": "Plumbing, CPVC Pipes",
+      "description": "High performance CPVC hot and cold plumbing systems.",
+      "product_count": 1
+    },
+    {
+      "id": 146,
+      "name": "LIFAN",
+      "slug": "lifan",
+      "categories": "Engines, Construction Machinery",
+      "description": "Durable petrol engines and construction equipment.",
+      "product_count": 1
+    },
+    {
+      "id": 147,
+      "name": "SIMCA",
+      "slug": "simca",
+      "categories": "Domestic Water Pumps",
+      "description": "Self priming monobloc and regenerative pumps.",
+      "product_count": 1
+    },
+    {
+      "id": 158,
+      "name": "UNICHLOR",
+      "slug": "unichlor",
+      "categories": "Dosing Pumps, Water Treatment",
+      "description": "Electronic dosing pumps and chlorination systems.",
+      "product_count": 1
+    },
+    {
+      "id": 159,
+      "name": "HI-TECH",
+      "slug": "hi-tech",
+      "categories": "Motor Starters, Electrical",
+      "description": "Electronic pump starters and voltage controllers.",
+      "product_count": 1
+    },
+    {
+      "id": 160,
+      "name": "FIELDMARSHAL",
+      "slug": "fieldmarshal",
+      "categories": "Diesel Engines, Pump Sets",
+      "description": "Heavy duty diesel engines and agricultural pump sets.",
+      "product_count": 1
+    },
+    {
+      "id": 171,
+      "name": "SYSKA",
+      "slug": "syska",
+      "categories": "Lights, Electrical",
+      "description": "Energy saving LED lights and fixtures.",
+      "product_count": 4
+    },
+    {
+      "id": 172,
+      "name": "ROOSH",
+      "slug": "roosh",
+      "categories": "Submersible Pumps, Drainage",
+      "description": "Submersible drainage and sump water pumps.",
+      "product_count": 1
     }
   ],
   "products": [
+    {
+      "id": 500,
+      "name": "200W IP66 Heavy Duty Industrial LED Outdoor Flood Light",
+      "slug": "200w-ip66-heavy-duty-industrial-led-outdoor-flood-light",
+      "category_id": 11,
+      "category_name": "Lights",
+      "category_slug": "lights",
+      "subcategory_name": "Flood Lights",
+      "subcategory_slug": "flood-lights",
+      "brands": "PHILIPS, HAVELLS, SYSKA, LAKSHMI",
+      "brand_list": [
+        "PHILIPS",
+        "HAVELLS",
+        "SYSKA",
+        "LAKSHMI"
+      ],
+      "model_number": "FL-LED-200W-IP66",
+      "hp_rating": "200W / 24,000 Lumens",
+      "phase": "Single Phase 85V - 265V AC",
+      "image_url": "/products/200w-ip66-industrial-led-flood-light.jpg",
+      "availability": "In Stock - High Brightness",
+      "is_featured": 1,
+      "description": "High performance 200 Watt IP66 weatherproof outdoor LED flood luminaire with toughened tempered glass lens, multi-array SMD LEDs, die-cast aluminum heat sink body, and adjustable mounting bracket for factories, godowns, and yards.",
+      "created_at": "2026-11-27T07:48:24.421Z"
+    },
+    {
+      "id": 501,
+      "name": "Automatic Liquid Level Float Switch with Counterweight",
+      "slug": "automatic-liquid-level-float-switch-counterweight",
+      "category_id": 4,
+      "category_name": "Electrical Goods",
+      "category_slug": "electrical-goods",
+      "subcategory_name": "Water Level Controllers",
+      "subcategory_slug": "water-level-controllers",
+      "brands": "LAKSHMI, LEADER",
+      "brand_list": [
+        "LAKSHMI",
+        "LEADER"
+      ],
+      "model_number": "FS-AUTO-3M",
+      "hp_rating": "Rated 16A 250V",
+      "phase": "Cable Sensor with Float",
+      "image_url": "/products/automatic-liquid-level-float-switch.jpg",
+      "availability": "In Stock - Parrys Store",
+      "is_featured": 1,
+      "description": "Dual function automatic tank liquid level float sensor switch with 3-meter waterproof submersible cable and adjustable counterweight. Automatically turns pumps on/off to prevent dry-running and tank overflow.",
+      "created_at": "2026-11-27T07:48:23.423Z"
+    },
+    {
+      "id": 502,
+      "name": "Parryware Slimline Dual Flush Bathroom Cistern Tank",
+      "slug": "parryware-slimline-dual-flush-bathroom-cistern-tank",
+      "category_id": 5,
+      "category_name": "Sanitary Ware",
+      "category_slug": "sanitary-ware",
+      "subcategory_name": "Flush Tanks",
+      "subcategory_slug": "flush-tanks",
+      "brands": "PARRYWARE, HINDWARE",
+      "brand_list": [
+        "PARRYWARE",
+        "HINDWARE"
+      ],
+      "model_number": "SLIMLINE-DF-10L",
+      "hp_rating": "10 Litre Capacity",
+      "phase": "Water-Saving Dual Flush Mechanism",
+      "image_url": "/products/parryware-slimline-bathroom-flush-tank.jpg",
+      "availability": "In Stock - Original Parryware",
+      "is_featured": 1,
+      "description": "Original Parryware Slimline durable polypropylene dual-flush toilet cistern tank with high-grade internal siphon fitting, chrome top flush push button, and silent water refill inlet valve.",
+      "created_at": "2026-11-27T07:48:22.423Z"
+    },
+    {
+      "id": 503,
+      "name": "B35 Foot & Flange Dual Mounting Industrial Electric Motor",
+      "slug": "b35-foot-flange-dual-mounting-industrial-electric-motor",
+      "category_id": 2,
+      "category_name": "Electric Motors",
+      "category_slug": "electric-motors",
+      "subcategory_name": "Flange Motors",
+      "subcategory_slug": "flange-motors",
+      "brands": "CROMPTON, BHARAT BIJLEE, LAKSHMI",
+      "brand_list": [
+        "CROMPTON",
+        "BHARAT BIJLEE",
+        "LAKSHMI"
+      ],
+      "model_number": "B35-DF-100L",
+      "hp_rating": "3 HP - 7.5 HP",
+      "phase": "Three Phase 415V",
+      "image_url": "/products/b35-foot-flange-industrial-electric-motor.jpg",
+      "availability": "In Stock - Parrys Warehouse",
+      "is_featured": 1,
+      "description": "Versatile B35 foot-and-flange mounting industrial electric motor with IP55 weatherproof enclosure, dual mounting flexibility for pumps, gearboxes, blowers, and stone crushers.",
+      "created_at": "2026-11-27T07:48:21.423Z"
+    },
+    {
+      "id": 504,
+      "name": "Foot Mounted Cast Iron Industrial Three Phase Induction Motor",
+      "slug": "foot-mounted-cast-iron-industrial-three-phase-induction-motor",
+      "category_id": 2,
+      "category_name": "Electric Motors",
+      "category_slug": "electric-motors",
+      "subcategory_name": "Foot Motors",
+      "subcategory_slug": "foot-motors",
+      "brands": "KIRLOSKAR, CROMPTON, LAKSHMI",
+      "brand_list": [
+        "KIRLOSKAR",
+        "CROMPTON",
+        "LAKSHMI"
+      ],
+      "model_number": "CI-B3-4P-TEFC",
+      "hp_rating": "2 HP - 20 HP",
+      "phase": "Three Phase 415V 50Hz",
+      "image_url": "/products/foot-mounted-cast-iron-induction-motor.jpg",
+      "availability": "In Stock - Ready Dispatch",
+      "is_featured": 1,
+      "description": "Cast iron heavy duty B3 foot-mounted industrial squirrel cage induction motor with dynamic balanced rotor, Class F insulation, eyebolt lifting lug, and side terminal box.",
+      "created_at": "2026-11-27T07:48:20.423Z"
+    },
+    {
+      "id": 505,
+      "name": "Premium High-Efficiency Aluminum Body Induction Motor",
+      "slug": "premium-high-efficiency-aluminum-body-induction-motor",
+      "category_id": 2,
+      "category_name": "Electric Motors",
+      "category_slug": "electric-motors",
+      "subcategory_name": "Foot Motors",
+      "subcategory_slug": "foot-motors",
+      "brands": "SIEMENS, ABB, LAKSHMI",
+      "brand_list": [
+        "SIEMENS",
+        "ABB",
+        "LAKSHMI"
+      ],
+      "model_number": "ALU-EFF-112M",
+      "hp_rating": "1.5 HP - 10 HP",
+      "phase": "Three Phase 415V",
+      "image_url": "/products/premium-aluminum-body-induction-motor.jpg",
+      "availability": "In Stock - Energy Efficient",
+      "is_featured": 1,
+      "description": "Lightweight, corrosion-proof extruded aluminum alloy frame industrial electric motor. Superior heat dissipation, low vibration, and quiet operation for clean-room, food, and precision equipment.",
+      "created_at": "2026-11-27T07:48:19.423Z"
+    },
+    {
+      "id": 506,
+      "name": "Roosh Automatic Submersible Sump Drainage Pump with Float Switch",
+      "slug": "roosh-automatic-submersible-sump-drainage-pump-float-switch",
+      "category_id": 1,
+      "category_name": "Pumps",
+      "category_slug": "pumps",
+      "subcategory_name": "Submersible Pumps",
+      "subcategory_slug": "submersible-pumps",
+      "brands": "ROOSH, LAKSHMI",
+      "brand_list": [
+        "ROOSH",
+        "LAKSHMI"
+      ],
+      "model_number": "ROOSH-SP400",
+      "hp_rating": "0.5 HP / 400W",
+      "phase": "Single Phase 220V",
+      "image_url": "/products/roosh-automatic-submersible-sump-pump.jpg",
+      "availability": "In Stock - Parrys Store",
+      "is_featured": 1,
+      "description": "Roosh portable submersible basement drainage and sump pump with built-in tethered float switch, top carry handle, multi-step hose connector, and thermal overload protector.",
+      "created_at": "2026-11-27T07:48:18.423Z"
+    },
+    {
+      "id": 507,
+      "name": "Heavy Duty Submersible Dewatering & Sewage Pump with Float",
+      "slug": "heavy-duty-submersible-dewatering-sewage-pump-float",
+      "category_id": 1,
+      "category_name": "Pumps",
+      "category_slug": "pumps",
+      "subcategory_name": "Sewage Pumps",
+      "subcategory_slug": "sewage-pumps",
+      "brands": "CRI, TEXMO, LAKSHMI",
+      "brand_list": [
+        "CRI",
+        "TEXMO",
+        "LAKSHMI"
+      ],
+      "model_number": "SW-SUB-750W",
+      "hp_rating": "1 HP / 750W",
+      "phase": "Single Phase 220V",
+      "image_url": "/products/heavy-duty-submersible-sewage-dewatering-pump.jpg",
+      "availability": "In Stock - Ready Dispatch",
+      "is_featured": 1,
+      "description": "Non-clog vortex impeller submersible sewage and storm water dewatering pump with auto level float switch, heavy duty mechanical seal in oil chamber, and wide discharge elbow.",
+      "created_at": "2026-11-27T07:48:17.423Z"
+    },
+    {
+      "id": 508,
+      "name": "Positive Displacement Rotary Gear Oil Transfer Pump Unit",
+      "slug": "positive-displacement-rotary-gear-oil-transfer-pump-unit",
+      "category_id": 10,
+      "category_name": "Gear Boxes & Drives",
+      "category_slug": "gear-boxes",
+      "subcategory_name": "Oil Pumps",
+      "subcategory_slug": "oil-pumps",
+      "brands": "DEV ENGINEERS, LAKSHMI",
+      "brand_list": [
+        "DEV ENGINEERS",
+        "LAKSHMI"
+      ],
+      "model_number": "RGP-HEAVY-1INCH",
+      "hp_rating": "1 HP - 3 HP Coupling",
+      "phase": "Single & Three Phase Motor Driven",
+      "image_url": "/products/rotary-gear-oil-transfer-pump-unit.jpg",
+      "availability": "In Stock - Parrys Warehouse",
+      "is_featured": 1,
+      "description": "Precision-machined helical gear oil pump unit coupled with electric motor on channel skid base. Self-priming positive displacement design for diesel, lube oil, hydraulic fluids, and viscous oils.",
+      "created_at": "2026-11-27T07:48:16.423Z"
+    },
+    {
+      "id": 509,
+      "name": "Green Heavy Duty PVC Spiral Reinforced Suction Hose Pipe",
+      "slug": "green-heavy-duty-pvc-spiral-reinforced-suction-hose-pipe",
+      "category_id": 3,
+      "category_name": "Plumbing & Hardware",
+      "category_slug": "plumbing-hardware",
+      "subcategory_name": "Hoses & Pipes",
+      "subcategory_slug": "hoses-pipes",
+      "brands": "FINOLEX, SUPREME, LAKSHMI",
+      "brand_list": [
+        "FINOLEX",
+        "SUPREME",
+        "LAKSHMI"
+      ],
+      "model_number": "PVC-GRN-SUCT-3INCH",
+      "hp_rating": "Heavy Duty Vacuum Resistant",
+      "phase": "Sizes 1 inch to 6 inch",
+      "image_url": "/products/green-heavy-duty-pvc-suction-hose-pipe.jpg",
+      "availability": "In Stock - 30m Coils",
+      "is_featured": 1,
+      "description": "Non-collapsible rigid PVC helix reinforced green suction hose pipe. Engineered for agriculture dewatering, tanker suction, sewage pumping, construction sites, and flood relief lines.",
+      "created_at": "2026-11-27T07:48:15.423Z"
+    },
+    {
+      "id": 510,
+      "name": "Bosch Professional Angle Grinder with Polishing & Sanding Kit",
+      "slug": "bosch-professional-angle-grinder-polishing-sanding-kit",
+      "category_id": 9,
+      "category_name": "Power Tools",
+      "category_slug": "power-tools",
+      "subcategory_name": "Angle Grinders",
+      "subcategory_slug": "angle-grinders",
+      "brands": "BOSCH",
+      "brand_list": [
+        "BOSCH"
+      ],
+      "model_number": "GWS-670-KIT",
+      "hp_rating": "670W / 11,000 RPM",
+      "phase": "Single Phase 220V",
+      "image_url": "/products/bosch-angle-grinder-polishing-sanding-kit.jpg",
+      "availability": "In Stock - Complete Master Kit",
+      "is_featured": 1,
+      "description": "Bosch 100mm 4-inch angle grinder comprehensive workshop bundle supplied with backing pad, wool polishing bonnet, waffle sponge, 8-hole sanding discs, safety goggles, gloves, and protective mask.",
+      "created_at": "2026-11-27T07:48:14.423Z"
+    },
+    {
+      "id": 511,
+      "name": "Bosch GWS Professional Heavy Duty Angle Grinder Machine",
+      "slug": "bosch-gws-professional-heavy-duty-angle-grinder-machine",
+      "category_id": 9,
+      "category_name": "Power Tools",
+      "category_slug": "power-tools",
+      "subcategory_name": "Angle Grinders",
+      "subcategory_slug": "angle-grinders",
+      "brands": "BOSCH",
+      "brand_list": [
+        "BOSCH"
+      ],
+      "model_number": "GWS-14-125-CIE",
+      "hp_rating": "1400W / 125mm Wheel",
+      "phase": "Single Phase 230V Constant Electronic",
+      "image_url": "/products/bosch-gws-professional-angle-grinder.jpg",
+      "availability": "In Stock - Heavy Duty",
+      "is_featured": 1,
+      "description": "High power 1400W Bosch 5-inch angle grinder with speed preselection dial, Vibration Control auxiliary handle, KickBack Control safety shut-off, and direct cooling for continuous metal cutting and weld dressing.",
+      "created_at": "2026-11-27T07:48:13.423Z"
+    },
+    {
+      "id": 512,
+      "name": "Industrial Grade HDPE Agricultural Irrigation Coil Pipe Rolls",
+      "slug": "industrial-grade-hdpe-agricultural-irrigation-coil-pipe-rolls",
+      "category_id": 3,
+      "category_name": "Plumbing & Hardware",
+      "category_slug": "plumbing-hardware",
+      "subcategory_name": "Hoses & Pipes",
+      "subcategory_slug": "hoses-pipes",
+      "brands": "SUPREME, FINOLEX, LAKSHMI",
+      "brand_list": [
+        "SUPREME",
+        "FINOLEX",
+        "LAKSHMI"
+      ],
+      "model_number": "HDPE-COIL-PE100",
+      "hp_rating": "PN-6 to PN-16",
+      "phase": "Coil Lengths 100m to 500m",
+      "image_url": "/products/hdpe-agricultural-irrigation-coil-pipe-rolls.jpg",
+      "availability": "In Stock - All Diameters Available",
+      "is_featured": 1,
+      "description": "Virgin PE-100 grade high-density polyethylene coil pipe bundles. Extremely flexible, crack resistant, UV stabilized, and corrosion free for agricultural sprinkler systems, micro-irrigation, and borewell lines.",
+      "created_at": "2026-11-27T07:48:12.423Z"
+    },
+    {
+      "id": 513,
+      "name": "HDPE High-Pressure Potable Water Supply Pipeline System",
+      "slug": "hdpe-high-pressure-water-supply-pipeline-system",
+      "category_id": 3,
+      "category_name": "Plumbing & Hardware",
+      "category_slug": "plumbing-hardware",
+      "subcategory_name": "Hoses & Pipes",
+      "subcategory_slug": "hoses-pipes",
+      "brands": "SUPREME, JINDAL, LAKSHMI",
+      "brand_list": [
+        "SUPREME",
+        "JINDAL",
+        "LAKSHMI"
+      ],
+      "model_number": "HDPE-PIPE-BLUELINE",
+      "hp_rating": "PE-100 Potable Water Standard",
+      "phase": "Pressure Class PN10 / PN16",
+      "image_url": "/products/hdpe-high-pressure-water-supply-pipes.jpg",
+      "availability": "In Stock - 6m Lengths & Coils",
+      "is_featured": 1,
+      "description": "Black HDPE pressure delivery pipes with co-extruded blue stripes for underground municipal drinking water distribution, industrial effluent discharge, and civil infrastructure projects.",
+      "created_at": "2026-11-27T07:48:11.423Z"
+    },
+    {
+      "id": 514,
+      "name": "Chrome Plated Brass Health Faucet with Flexible SS Hose",
+      "slug": "chrome-plated-brass-health-faucet-flexible-ss-hose",
+      "category_id": 5,
+      "category_name": "Sanitary Ware",
+      "category_slug": "sanitary-ware",
+      "subcategory_name": "Sanitary Fittings",
+      "subcategory_slug": "sanitary-fittings",
+      "brands": "JAQUAR, PARRYWARE, LAKSHMI",
+      "brand_list": [
+        "JAQUAR",
+        "PARRYWARE",
+        "LAKSHMI"
+      ],
+      "model_number": "HF-CP-SS-1.2M",
+      "hp_rating": "High Pressure Rated",
+      "phase": "Chrome Plated Solid Brass Head",
+      "image_url": "/products/chrome-plated-brass-health-faucet-spray.jpg",
+      "availability": "In Stock - Parrys Store",
+      "is_featured": 1,
+      "description": "Ergonomic heavy brass body health faucet gun with mirror-finish chrome plating, anti-calcification spray face, 1.2-meter braided stainless steel flexible hose pipe, and wall mounting bracket.",
+      "created_at": "2026-11-27T07:48:10.423Z"
+    },
+    {
+      "id": 400,
+      "name": "Heavy Duty Diesel Engine Driven Trolley Water Pump Set",
+      "slug": "heavy-duty-diesel-engine-driven-trolley-water-pump-set",
+      "category_id": 8,
+      "category_name": "Engines",
+      "category_slug": "engines",
+      "subcategory_name": "Diesel Pump Sets",
+      "subcategory_slug": "diesel-pump-sets",
+      "brands": "FIELDMARSHAL, KIRLOSKAR, LAKSHMI",
+      "brand_list": [
+        "FIELDMARSHAL",
+        "KIRLOSKAR",
+        "LAKSHMI"
+      ],
+      "model_number": "DE-TR-10HP",
+      "hp_rating": "8 HP - 10 HP",
+      "phase": "Single Cylinder Water Cooled Diesel",
+      "image_url": "/products/diesel-engine-driven-trolley-water-pump-set.jpg",
+      "availability": "In Stock - Ready Dispatch",
+      "is_featured": 1,
+      "description": "Trolley-mounted heavy duty single-cylinder diesel engine coupled with high-delivery centrifugal dewatering pump, heavy flywheel, gooseneck discharge pipe, and robust 4-wheel transport chassis.",
+      "created_at": "2026-11-27T07:40:23.137Z"
+    },
+    {
+      "id": 401,
+      "name": "Kirloskar Style Diesel Engine Centrifugal Pump Set",
+      "slug": "kirloskar-style-diesel-engine-centrifugal-pump-set",
+      "category_id": 8,
+      "category_name": "Engines",
+      "category_slug": "engines",
+      "subcategory_name": "Diesel Pump Sets",
+      "subcategory_slug": "diesel-pump-sets",
+      "brands": "KIRLOSKAR, LAKSHMI",
+      "brand_list": [
+        "KIRLOSKAR",
+        "LAKSHMI"
+      ],
+      "model_number": "KDL-ENG-6.5HP",
+      "hp_rating": "5 HP - 8 HP",
+      "phase": "Air & Water Cooled Diesel",
+      "image_url": "/products/kirloskar-style-diesel-engine-centrifugal-pump-set.jpg",
+      "availability": "In Stock - Parrys Warehouse",
+      "is_featured": 1,
+      "description": "Agricultural and construction site diesel engine water pumping set with hand crank starter, flanged centrifugal pump, heavy duty oil bath air filter, and rubber-tired wheel cart.",
+      "created_at": "2026-11-27T07:40:22.139Z"
+    },
+    {
+      "id": 402,
+      "name": "Ambilin Single Phase Digital Pump Control Panel",
+      "slug": "ambilin-single-phase-digital-pump-control-panel",
+      "category_id": 4,
+      "category_name": "Electrical Goods",
+      "category_slug": "electrical-goods",
+      "subcategory_name": "Panel Boards",
+      "subcategory_slug": "panel-boards",
+      "brands": "AMBILIN, LAKSHMI",
+      "brand_list": [
+        "AMBILIN",
+        "LAKSHMI"
+      ],
+      "model_number": "AMB-DIGI-1PH",
+      "hp_rating": "0.5 HP - 3 HP",
+      "phase": "Single Phase 230V",
+      "image_url": "/products/ambilin-single-phase-digital-pump-control-panel.jpg",
+      "availability": "In Stock - Parrys Store",
+      "is_featured": 1,
+      "description": "Digital microcontroller based pump starter control panel with dual LED voltmeter and ammeter display, dry-run protection, overload trip, auto-manual selector, and cyclic timer.",
+      "created_at": "2026-11-27T07:40:21.139Z"
+    },
+    {
+      "id": 403,
+      "name": "Unichlor Electronic Chemical & Chlorine Dosing Diaphragm Pump",
+      "slug": "unichlor-electronic-chemical-chlorine-dosing-diaphragm-pump",
+      "category_id": 1,
+      "category_name": "Pumps",
+      "category_slug": "pumps",
+      "subcategory_name": "Dosing Pumps",
+      "subcategory_slug": "dosing-pumps",
+      "brands": "UNICHLOR, MILTON ROY",
+      "brand_list": [
+        "UNICHLOR",
+        "MILTON ROY"
+      ],
+      "model_number": "UC-11-230V",
+      "hp_rating": "0 - 100% Stroke Speed",
+      "phase": "Single Phase 230V 50Hz",
+      "image_url": "/products/unichlor-electronic-chemical-dosing-diaphragm-pump.jpg",
+      "availability": "In Stock - Ready Dispatch",
+      "is_featured": 1,
+      "description": "Unichlor electronic solenoid driven diaphragm chemical metering pump. Precise stroke speed adjustment for chlorine, acid, coagulant, and antiscalant dosing in RO water treatment and swimming pools.",
+      "created_at": "2026-11-27T07:40:20.139Z"
+    },
+    {
+      "id": 404,
+      "name": "Bosch Professional Cordless Drill Driver",
+      "slug": "bosch-professional-cordless-drill-driver",
+      "category_id": 9,
+      "category_name": "Power Tools",
+      "category_slug": "power-tools",
+      "subcategory_name": "Cordless Drills",
+      "subcategory_slug": "cordless-drills",
+      "brands": "BOSCH",
+      "brand_list": [
+        "BOSCH"
+      ],
+      "model_number": "GSR-14.4V-LI",
+      "hp_rating": "14.4V Li-Ion / 2.6Ah",
+      "phase": "Cordless Battery Powered",
+      "image_url": "/products/bosch-professional-cordless-drill-driver.jpg",
+      "availability": "In Stock - Original Bosch",
+      "is_featured": 1,
+      "description": "Original Bosch Professional heavy duty cordless drill driver with 20+1 clutch torque settings, keyless Auto-Lock chuck, variable speed trigger, and long-life Electronic Cell Protection (ECP) lithium-ion battery.",
+      "created_at": "2026-11-27T07:40:19.139Z"
+    },
+    {
+      "id": 405,
+      "name": "Heavy Duty Electric Impact Drill Machine with Bit Set",
+      "slug": "heavy-duty-electric-impact-drill-machine-bit-set",
+      "category_id": 9,
+      "category_name": "Power Tools",
+      "category_slug": "power-tools",
+      "subcategory_name": "Impact Drills",
+      "subcategory_slug": "impact-drills",
+      "brands": "BOSCH, HITACHI, LAKSHMI",
+      "brand_list": [
+        "BOSCH",
+        "HITACHI",
+        "LAKSHMI"
+      ],
+      "model_number": "ED-13MM-SET",
+      "hp_rating": "650W / 2800 RPM",
+      "phase": "Single Phase 220V",
+      "image_url": "/products/electric-impact-drill-machine-with-bit-set.jpg",
+      "availability": "In Stock - Complete Kit",
+      "is_featured": 1,
+      "description": "Versatile 13mm keyed chuck electric impact drill tool kit supplied with high-speed steel (HSS) twist drill bits, masonry bits, and multiple hole saw cutters for metal, wood, and concrete.",
+      "created_at": "2026-11-27T07:40:18.139Z"
+    },
+    {
+      "id": 406,
+      "name": "Crompton Armor Single Phase Submersible Pump Control Panel",
+      "slug": "crompton-armor-single-phase-submersible-pump-control-panel",
+      "category_id": 4,
+      "category_name": "Electrical Goods",
+      "category_slug": "electrical-goods",
+      "subcategory_name": "Panel Boards",
+      "subcategory_slug": "panel-boards",
+      "brands": "CROMPTON",
+      "brand_list": [
+        "CROMPTON"
+      ],
+      "model_number": "ARMOR1-3-COU",
+      "hp_rating": "0.75 HP to 1.5 HP",
+      "phase": "Single Phase 140V - 280V",
+      "image_url": "/products/crompton-armor-submersible-pump-control-panel.jpg",
+      "availability": "In Stock - Parrys Store",
+      "is_featured": 1,
+      "description": "Crompton Armor digital control panel for water-filled deep well submersible pumps. Features wide operating voltage range, digital LED voltage/amp display, low/high voltage cut-off, and heavy run capacitor.",
+      "created_at": "2026-11-27T07:40:17.139Z"
+    },
+    {
+      "id": 407,
+      "name": "Liquid Ring Vacuum Pump Coupled with Electric Motor",
+      "slug": "liquid-ring-vacuum-pump-coupled-electric-motor",
+      "category_id": 1,
+      "category_name": "Pumps",
+      "category_slug": "pumps",
+      "subcategory_name": "Vacuum Pumps",
+      "subcategory_slug": "vacuum-pumps",
+      "brands": "LAKSHMI, GMP",
+      "brand_list": [
+        "LAKSHMI",
+        "GMP"
+      ],
+      "model_number": "LR-VP-50C",
+      "hp_rating": "3 HP - 5 HP",
+      "phase": "Three Phase 415V",
+      "image_url": "/products/liquid-ring-vacuum-pump-coupled-motor-skid.png",
+      "availability": "In Stock - Parrys Warehouse",
+      "is_featured": 1,
+      "description": "Industrial water-ring vacuum pump directly coupled with 3-phase electric motor on rigid cast iron bedplate. Suitable for distillation, vacuum drying, priming, filtration, and pharmaceutical applications.",
+      "created_at": "2026-11-27T07:40:16.139Z"
+    },
+    {
+      "id": 408,
+      "name": "Industrial Heavy Duty Liquid Ring Vacuum Pump Unit",
+      "slug": "industrial-heavy-duty-liquid-ring-vacuum-pump-unit",
+      "category_id": 1,
+      "category_name": "Pumps",
+      "category_slug": "pumps",
+      "subcategory_name": "Vacuum Pumps",
+      "subcategory_slug": "vacuum-pumps",
+      "brands": "DEV ENGINEERS, LAKSHMI",
+      "brand_list": [
+        "DEV ENGINEERS",
+        "LAKSHMI"
+      ],
+      "model_number": "LR-HD-100",
+      "hp_rating": "5 HP - 15 HP",
+      "phase": "Three Phase 415V",
+      "image_url": "/products/industrial-heavy-duty-liquid-ring-vacuum-pump.jpg",
+      "availability": "In Stock - Ready Dispatch",
+      "is_featured": 1,
+      "description": "High displacement cast iron dual port liquid ring vacuum pump unit mounted on heavy structural steel base with flexible tyre coupling for heavy industrial air and vapor extraction.",
+      "created_at": "2026-11-27T07:40:15.139Z"
+    },
+    {
+      "id": 409,
+      "name": "Hi-Tech Electronic Motor Starter & Pump Controller",
+      "slug": "hitech-electronic-motor-starter-pump-controller",
+      "category_id": 4,
+      "category_name": "Electrical Goods",
+      "category_slug": "electrical-goods",
+      "subcategory_name": "Switches & Controllers",
+      "subcategory_slug": "switches-controllers",
+      "brands": "HI-TECH, LAKSHMI",
+      "brand_list": [
+        "HI-TECH",
+        "LAKSHMI"
+      ],
+      "model_number": "ST-03-AUTO",
+      "hp_rating": "4A to 25A Adjustable",
+      "phase": "Single Phase 230V",
+      "image_url": "/products/hitech-electronic-motor-starter-pump-controller.jpg",
+      "availability": "In Stock - Ready Dispatch",
+      "is_featured": 1,
+      "description": "Hi-Tech microprocessor AC and motor starter with rotary current setting knob (4A - 25A), high/low voltage protection LED indicators, auto-start switch, and motor overload trip protection.",
+      "created_at": "2026-11-27T07:40:14.139Z"
+    },
+    {
+      "id": 410,
+      "name": "Floor Mounted Ceramic European Water Closet (EWC)",
+      "slug": "floor-mounted-ceramic-european-water-closet-ewc",
+      "category_id": 5,
+      "category_name": "Sanitary Ware",
+      "category_slug": "sanitary-ware",
+      "subcategory_name": "Water Closets",
+      "subcategory_slug": "water-closets",
+      "brands": "PARRYWARE, HINDWARE, LAKSHMI",
+      "brand_list": [
+        "PARRYWARE",
+        "HINDWARE",
+        "LAKSHMI"
+      ],
+      "model_number": "EWC-S-TRAP",
+      "hp_rating": "Vitreous China Grade A",
+      "phase": "S-Trap / P-Trap Floor Mount",
+      "image_url": "/products/floor-mounted-ceramic-european-water-closet.png",
+      "availability": "In Stock - Parrys Store",
+      "is_featured": 1,
+      "description": "Glossy white vitreous china floor-mounted European water closet with efficient siphonic flushing trapway, anti-stain glazed surface, and dual hole mounting for soft-close seat covers.",
+      "created_at": "2026-11-27T07:40:13.139Z"
+    },
+    {
+      "id": 411,
+      "name": "Cast Iron B5 Flange Industrial Induction Electric Motor",
+      "slug": "cast-iron-b5-flange-industrial-induction-motor",
+      "category_id": 2,
+      "category_name": "Electric Motors",
+      "category_slug": "electric-motors",
+      "subcategory_name": "Flange Motors",
+      "subcategory_slug": "flange-motors",
+      "brands": "BHARAT BIJLEE, CROMPTON, LAKSHMI",
+      "brand_list": [
+        "BHARAT BIJLEE",
+        "CROMPTON",
+        "LAKSHMI"
+      ],
+      "model_number": "CI-FL-B5-SERIES",
+      "hp_rating": "2 HP - 10 HP",
+      "phase": "Three Phase 415V 50Hz",
+      "image_url": "/products/cast-iron-b5-flange-industrial-induction-motor.jpg",
+      "availability": "In Stock - Parrys Warehouse",
+      "is_featured": 1,
+      "description": "High torque cast iron TEFC B5 flange industrial electric motor. Designed for direct mounting to pumps, blowers, industrial stirrers, and machine gear reducers.",
+      "created_at": "2026-11-27T07:40:12.139Z"
+    },
+    {
+      "id": 412,
+      "name": "Mini Submersible Desert Cooler & Fountain Pump",
+      "slug": "mini-submersible-desert-cooler-fountain-pump",
+      "category_id": 1,
+      "category_name": "Pumps",
+      "category_slug": "pumps",
+      "subcategory_name": "Submersible Pumps",
+      "subcategory_slug": "submersible-pumps",
+      "brands": "TEXMO, LAKSHMI",
+      "brand_list": [
+        "TEXMO",
+        "LAKSHMI"
+      ],
+      "model_number": "COOL-PUMP-18W",
+      "hp_rating": "18W / 1000 LPH",
+      "phase": "Single Phase 220V",
+      "image_url": "/products/mini-submersible-desert-cooler-fountain-pump.png",
+      "availability": "In Stock - High Demand",
+      "is_featured": 1,
+      "description": "Compact submersible water pump with barbed stepped outlet nozzle, pure copper winding motor, suction cup mounting base, and thermal protection for desert air coolers, fountains, and aquarium tanks.",
+      "created_at": "2026-11-27T07:40:11.139Z"
+    },
+    {
+      "id": 413,
+      "name": "Compact Submersible Aquarium & Water Display Pump",
+      "slug": "compact-submersible-aquarium-water-display-pump",
+      "category_id": 1,
+      "category_name": "Pumps",
+      "category_slug": "pumps",
+      "subcategory_name": "Submersible Pumps",
+      "subcategory_slug": "submersible-pumps",
+      "brands": "SOBO, LAKSHMI",
+      "brand_list": [
+        "SOBO",
+        "LAKSHMI"
+      ],
+      "model_number": "AQ-SUB-15W",
+      "hp_rating": "15W / 800 LPH",
+      "phase": "Single Phase 220V",
+      "image_url": "/products/compact-submersible-aquarium-water-display-pump.jpg",
+      "availability": "In Stock - Parrys Store",
+      "is_featured": 1,
+      "description": "Ultra quiet epoxy encapsulated submersible water pump with adjustable flow rate controller. Ideal for indoor decorative tabletop fountains, hydro-systems, fish tanks, and miniature waterfalls.",
+      "created_at": "2026-11-27T07:40:10.139Z"
+    },
+    {
+      "id": 414,
+      "name": "Vertical Flange Mounted Agitator & Pump Electric Motor",
+      "slug": "vertical-flange-mounted-agitator-pump-motor",
+      "category_id": 2,
+      "category_name": "Electric Motors",
+      "category_slug": "electric-motors",
+      "subcategory_name": "Flange Motors",
+      "subcategory_slug": "flange-motors",
+      "brands": "IMPEL, BHARAT BIJLEE, LAKSHMI",
+      "brand_list": [
+        "IMPEL",
+        "BHARAT BIJLEE",
+        "LAKSHMI"
+      ],
+      "model_number": "V1-VERT-MOTOR",
+      "hp_rating": "3 HP - 15 HP",
+      "phase": "Three Phase 415V",
+      "image_url": "/products/vertical-flange-mounted-agitator-pump-motor.jpg",
+      "availability": "In Stock - Ready Dispatch",
+      "is_featured": 1,
+      "description": "Vertical V1 mounting flange electric motor with heavy duty deep groove ball bearings designed to support axial thrust loads in vertical slurry pumps, chemical reactor agitators, and mixing tanks.",
+      "created_at": "2026-11-27T07:40:09.139Z"
+    },
+    {
+      "id": 300,
+      "name": "Heavy Duty Triplex Plunger Car Washer Unit with Motor",
+      "slug": "heavy-duty-triplex-plunger-car-washer-unit-motor",
+      "category_id": 1,
+      "category_name": "Pumps",
+      "category_slug": "pumps",
+      "subcategory_name": "Pressure Washers",
+      "subcategory_slug": "pressure-washers",
+      "brands": "Lakshmi Agency Verified, HTP",
+      "brand_list": [
+        "Lakshmi Agency Verified",
+        "HTP"
+      ],
+      "model_number": "LA-CW-3HP",
+      "hp_rating": "3 HP - 5 HP",
+      "phase": "Single & Three Phase",
+      "image_url": "/products/heavy-duty-triplex-plunger-car-washer-unit.jpg",
+      "availability": "In Stock - Parrys Warehouse",
+      "is_featured": 1,
+      "description": "Industrial grade heavy duty triplex plunger car washer unit coupled with heavy induction electric motor and belt guard on steel base frame. Includes high pressure hose and trigger spray nozzle.",
+      "created_at": "2026-11-27T07:19:42.590Z"
+    },
+    {
+      "id": 301,
+      "name": "HTP Triplex Power Sprayer High Pressure Pump Head",
+      "slug": "htp-triplex-power-sprayer-high-pressure-pump-head",
+      "category_id": 1,
+      "category_name": "Pumps",
+      "category_slug": "pumps",
+      "subcategory_name": "Sprayer Pumps",
+      "subcategory_slug": "sprayer-pumps",
+      "brands": "ASPEE, LAKSHMI",
+      "brand_list": [
+        "ASPEE",
+        "LAKSHMI"
+      ],
+      "model_number": "HTP-HEAD-35",
+      "hp_rating": "2 HP - 3 HP Required",
+      "phase": "Bare Pump Head",
+      "image_url": "/products/htp-triplex-power-sprayer-pump-head.jpg",
+      "availability": "In Stock - Ready Dispatch",
+      "is_featured": 1,
+      "description": "High pressure HTP triplex piston sprayer bare pump head with stainless steel pressure dampener chamber, brass manifold, pressure control regulator valve, and dual outlet control cocks.",
+      "created_at": "2026-11-27T07:19:41.592Z"
+    },
+    {
+      "id": 302,
+      "name": "Aspee HTP Triplex Plunger Power Sprayer Unit with Motor",
+      "slug": "aspee-htp-triplex-power-sprayer-unit-motor",
+      "category_id": 1,
+      "category_name": "Pumps",
+      "category_slug": "pumps",
+      "subcategory_name": "Sprayer Pumps",
+      "subcategory_slug": "sprayer-pumps",
+      "brands": "ASPEE, CROMPTON",
+      "brand_list": [
+        "ASPEE",
+        "CROMPTON"
+      ],
+      "model_number": "ASPEE-HTP-50U",
+      "hp_rating": "3 HP",
+      "phase": "Three Phase 415V",
+      "image_url": "/products/aspee-htp-triplex-power-sprayer-motor-unit.jpg",
+      "availability": "In Stock - Parrys Store",
+      "is_featured": 1,
+      "description": "Genuine Aspee high pressure triplex power sprayer unit coupled to Crompton induction motor with cast iron pulleys and V-belt on channel mounting base with vibration dampers.",
+      "created_at": "2026-11-27T07:19:40.592Z"
+    },
+    {
+      "id": 303,
+      "name": "Crompton High-Speed Industrial & Domestic Ceiling Fan",
+      "slug": "crompton-high-speed-industrial-domestic-ceiling-fan",
+      "category_id": 6,
+      "category_name": "Fans",
+      "category_slug": "fans",
+      "subcategory_name": "Ceiling Fans",
+      "subcategory_slug": "ceiling-fans",
+      "brands": "CROMPTON",
+      "brand_list": [
+        "CROMPTON"
+      ],
+      "model_number": "HS-PLUS-1200",
+      "hp_rating": "72W / 380 RPM",
+      "phase": "Single Phase 230V",
+      "image_url": "/products/crompton-high-speed-ceiling-fan.jpg",
+      "availability": "In Stock - Bulk Available",
+      "is_featured": 1,
+      "description": "Crompton high-speed brown 1200mm (48-inch) aerodynamically balanced 3-blade ceiling fan with 100% copper winding motor, double ball bearings, and corrosion-resistant powder coated finish.",
+      "created_at": "2026-11-27T07:19:39.592Z"
+    },
+    {
+      "id": 304,
+      "name": "Crompton Cast Iron High Flow Monobloc Centrifugal Pump",
+      "slug": "crompton-cast-iron-high-flow-monobloc-centrifugal-pump",
+      "category_id": 1,
+      "category_name": "Pumps",
+      "category_slug": "pumps",
+      "subcategory_name": "Centrifugal Pumps",
+      "subcategory_slug": "centrifugal-pumps",
+      "brands": "CROMPTON",
+      "brand_list": [
+        "CROMPTON"
+      ],
+      "model_number": "MBG-SERIES-CI",
+      "hp_rating": "1.5 HP - 5 HP",
+      "phase": "Three Phase / Single Phase",
+      "image_url": "/products/crompton-monobloc-centrifugal-pump.jpg",
+      "availability": "In Stock - Ready Dispatch",
+      "is_featured": 1,
+      "description": "Crompton heavy duty cast iron flanged centrifugal monobloc pump for civil construction, agricultural dewatering, cooling towers, and commercial building water boosting.",
+      "created_at": "2026-11-27T07:19:38.592Z"
+    },
+    {
+      "id": 305,
+      "name": "Stainless Steel SS-304 Hygienic Centrifugal Monobloc Pump",
+      "slug": "stainless-steel-ss304-hygienic-centrifugal-monobloc-pump",
+      "category_id": 1,
+      "category_name": "Pumps",
+      "category_slug": "pumps",
+      "subcategory_name": "Centrifugal Pumps",
+      "subcategory_slug": "centrifugal-pumps",
+      "brands": "KIRLOSKAR, LAKSHMI",
+      "brand_list": [
+        "KIRLOSKAR",
+        "LAKSHMI"
+      ],
+      "model_number": "SS-CMP-304",
+      "hp_rating": "1 HP - 3 HP",
+      "phase": "Single & Three Phase",
+      "image_url": "/products/stainless-steel-ss304-centrifugal-monobloc-pump.jpg",
+      "availability": "In Stock - Parrys Store",
+      "is_featured": 1,
+      "description": "Precision pressed stainless steel SS-304 casing and impeller centrifugal pump. Sanitary grade water handling for RO drinking water plants, pharmaceutical liquids, beverage processing, and chemical transfer.",
+      "created_at": "2026-11-27T07:19:37.592Z"
+    },
+    {
+      "id": 306,
+      "name": "Self-Priming Regenerative Monobloc Domestic Water Pump",
+      "slug": "self-priming-regenerative-monobloc-domestic-water-pump",
+      "category_id": 1,
+      "category_name": "Pumps",
+      "category_slug": "pumps",
+      "subcategory_name": "Monobloc Pumps",
+      "subcategory_slug": "monobloc-pumps",
+      "brands": "SIMCA, TEXMO, LAKSHMI",
+      "brand_list": [
+        "SIMCA",
+        "TEXMO",
+        "LAKSHMI"
+      ],
+      "model_number": "SP-REGEN-05HP",
+      "hp_rating": "0.5 HP - 1 HP",
+      "phase": "Single Phase 220V",
+      "image_url": "/products/self-priming-regenerative-domestic-water-pump.jpg",
+      "availability": "In Stock - High Demand",
+      "is_featured": 1,
+      "description": "High suction lift self-priming regenerative monobloc water pump with brass impeller, built-in carry handle, thermal overload protector (TOP), and extruded aluminum motor body.",
+      "created_at": "2026-11-27T07:19:36.592Z"
+    },
+    {
+      "id": 307,
+      "name": "Supreme Submersible Borewell uPVC Column Pipes",
+      "slug": "supreme-submersible-borewell-upvc-column-pipes",
+      "category_id": 3,
+      "category_name": "Plumbing & Hardware",
+      "category_slug": "plumbing-hardware",
+      "subcategory_name": "Hoses & Pipes",
+      "subcategory_slug": "hoses-pipes",
+      "brands": "SUPREME",
+      "brand_list": [
+        "SUPREME"
+      ],
+      "model_number": "SUP-COL-1.5INCH",
+      "hp_rating": "Heavy Duty",
+      "phase": "15 to 35 Kg/cm² Rated",
+      "image_url": "/products/supreme-submersible-borewell-upvc-column-pipes.jpg",
+      "availability": "In Stock - 3m Lengths",
+      "is_featured": 1,
+      "description": "Supreme high-impact square threaded rigid uPVC column pipes with bi-axial locking system for deep borewell submersible pump installations. 100% rust-free and lightweight alternative to GI pipes.",
+      "created_at": "2026-11-27T07:19:35.592Z"
+    },
+    {
+      "id": 308,
+      "name": "Petrol Engine Driven Portable Concrete Vibrator Unit",
+      "slug": "petrol-engine-driven-portable-concrete-vibrator-unit",
+      "category_id": 8,
+      "category_name": "Engines",
+      "category_slug": "engines",
+      "subcategory_name": "Construction Equipment",
+      "subcategory_slug": "construction-equipment",
+      "brands": "LIFAN, HONDA",
+      "brand_list": [
+        "LIFAN",
+        "HONDA"
+      ],
+      "model_number": "LF-CV-5.5HP",
+      "hp_rating": "5.5 HP Petrol Engine",
+      "phase": "4-Stroke Air Cooled",
+      "image_url": "/products/lifan-petrol-engine-driven-concrete-vibrator.png",
+      "availability": "In Stock - Ready Dispatch",
+      "is_featured": 1,
+      "description": "Portable 5.5 HP 4-stroke petrol engine powered needle concrete vibrator unit mounted on round swivel base frame with quick-action dog drive coupling for site foundation casting.",
+      "created_at": "2026-11-27T07:19:34.592Z"
+    },
+    {
+      "id": 309,
+      "name": "Lubi Vertical Machine Tool Coolant & Cutting Fluid Pump",
+      "slug": "lubi-vertical-machine-tool-coolant-cutting-fluid-pump",
+      "category_id": 1,
+      "category_name": "Pumps",
+      "category_slug": "pumps",
+      "subcategory_name": "Coolant Pumps",
+      "subcategory_slug": "coolant-pumps",
+      "brands": "LUBI",
+      "brand_list": [
+        "LUBI"
+      ],
+      "model_number": "LUBI-LCS-SERIES",
+      "hp_rating": "0.12 HP - 0.5 HP",
+      "phase": "Three Phase 415V",
+      "image_url": "/products/lubi-vertical-coolant-immersion-pump.jpg",
+      "availability": "In Stock - Parrys Store",
+      "is_featured": 1,
+      "description": "Lubi immersion type vertical multi-stage coolant pump for CNC lathes, grinding machines, spark erosion equipment, and milling machines. Circulates water-soluble cutting oils and cooling fluids.",
+      "created_at": "2026-11-27T07:19:33.592Z"
+    },
+    {
+      "id": 310,
+      "name": "B5 Flange Mounted Electric Motor with Extended Shaft",
+      "slug": "b5-flange-mounted-electric-motor-extended-shaft",
+      "category_id": 2,
+      "category_name": "Electric Motors",
+      "category_slug": "electric-motors",
+      "subcategory_name": "Flange Motors",
+      "subcategory_slug": "flange-motors",
+      "brands": "CROMPTON, IMPEL, LAKSHMI",
+      "brand_list": [
+        "CROMPTON",
+        "IMPEL",
+        "LAKSHMI"
+      ],
+      "model_number": "EXT-SHAFT-B5",
+      "hp_rating": "1.5 HP - 5 HP",
+      "phase": "Three Phase 415V",
+      "image_url": "/products/b5-flange-electric-motor-extended-shaft.jpg",
+      "availability": "In Stock - Ready Dispatch",
+      "is_featured": 1,
+      "description": "Customized B5 flange electric motor with precision machined extended threaded shaft. Ideal for monobloc water pumps, agitators, liquid churners, and direct-mount chemical impellers.",
+      "created_at": "2026-11-27T07:19:32.592Z"
+    },
+    {
+      "id": 311,
+      "name": "Waterflo CPVC High Pressure Plumbing Pipes & Fittings Range",
+      "slug": "waterflo-cpvc-high-pressure-plumbing-pipes-fittings-range",
+      "category_id": 3,
+      "category_name": "Plumbing & Hardware",
+      "category_slug": "plumbing-hardware",
+      "subcategory_name": "Pipes & Fittings",
+      "subcategory_slug": "pipes-fittings",
+      "brands": "WATERFLO, FINOLEX",
+      "brand_list": [
+        "WATERFLO",
+        "FINOLEX"
+      ],
+      "model_number": "CPVC-SDR11-SERIES",
+      "hp_rating": "Plumbing Standard",
+      "phase": "Hot & Cold Water Rated",
+      "image_url": "/products/waterflo-cpvc-pipes-fittings-range.jpg",
+      "availability": "In Stock - Complete Fittings Range",
+      "is_featured": 1,
+      "description": "Complete SDR-11 / SCH-40 chlorinated polyvinyl chloride (CPVC) pipe and fittings system for residential and commercial hot and cold water distribution. Includes solvent cement and brass transition adapters.",
+      "created_at": "2026-11-27T07:19:31.592Z"
+    },
+    {
+      "id": 312,
+      "name": "Danfoss KP36 High Precision Industrial Pressure Switch",
+      "slug": "danfoss-kp36-high-precision-industrial-pressure-switch",
+      "category_id": 4,
+      "category_name": "Electrical Goods",
+      "category_slug": "electrical-goods",
+      "subcategory_name": "Switches & Controllers",
+      "subcategory_slug": "switches-controllers",
+      "brands": "DANFOSS",
+      "brand_list": [
+        "DANFOSS"
+      ],
+      "model_number": "KP-36-060-110866",
+      "hp_rating": "SPDT Switch Rated 16A",
+      "phase": "Range 2 to 14 Bar",
+      "image_url": "/products/danfoss-kp36-industrial-pressure-switch.jpg",
+      "availability": "In Stock - Parrys Warehouse",
+      "is_featured": 1,
+      "description": "Original Danfoss KP36 pressure switch with IP44 enclosure and SPDT electrical contact system. Designed for regulation, monitoring, and alarm systems in industrial booster pumps and air compressors.",
+      "created_at": "2026-11-27T07:19:30.592Z"
+    },
+    {
+      "id": 313,
+      "name": "Heavy Duty End Suction Bare Shaft Centrifugal Pump",
+      "slug": "heavy-duty-end-suction-bare-shaft-centrifugal-pump",
+      "category_id": 1,
+      "category_name": "Pumps",
+      "category_slug": "pumps",
+      "subcategory_name": "Centrifugal Pumps",
+      "subcategory_slug": "centrifugal-pumps",
+      "brands": "KIRLOSKAR, CROMPTON, LAKSHMI",
+      "brand_list": [
+        "KIRLOSKAR",
+        "CROMPTON",
+        "LAKSHMI"
+      ],
+      "model_number": "ES-BARE-SHAFT-80",
+      "hp_rating": "5 HP - 30 HP Coupling",
+      "phase": "Bare Shaft Unit",
+      "image_url": "/products/heavy-duty-end-suction-bare-shaft-pump.jpg",
+      "availability": "In Stock - Ready Dispatch",
+      "is_featured": 1,
+      "description": "Heavy duty back-pull-out end suction bare shaft centrifugal pump with grease lubricated deep groove ball bearings and mechanical seal. Suitable for motor or diesel engine belt/direct drive coupling.",
+      "created_at": "2026-11-27T07:19:29.592Z"
+    },
+    {
+      "id": 314,
+      "name": "Floating Submersible Surface Aerator Pump for STP & Aquaculture",
+      "slug": "floating-submersible-surface-aerator-pump-stp-aquaculture",
+      "category_id": 1,
+      "category_name": "Pumps",
+      "category_slug": "pumps",
+      "subcategory_name": "Aerator Pumps",
+      "subcategory_slug": "aerator-pumps",
+      "brands": "WCR, LAKSHMI",
+      "brand_list": [
+        "WCR",
+        "LAKSHMI"
+      ],
+      "model_number": "AERO-FLOAT-3HP",
+      "hp_rating": "2 HP - 5 HP",
+      "phase": "Three Phase 415V",
+      "image_url": "/products/floating-submersible-surface-aerator-pump.png",
+      "availability": "In Stock - Parrys Warehouse",
+      "is_featured": 1,
+      "description": "High oxygen transfer floating surface aerator pump unit with high buoyancy UV-stabilized FRP float body and stainless steel submersible motor. Essential for STP/ETP waste water treatment and fish farming.",
+      "created_at": "2026-11-27T07:19:28.592Z"
+    },
+    {
+      "id": 200,
+      "name": "Heavy Duty Belt Driven Liquid Ring Vacuum Pump Unit",
+      "slug": "heavy-duty-belt-driven-liquid-ring-vacuum-pump-unit",
+      "category_id": 1,
+      "category_name": "Pumps",
+      "category_slug": "pumps",
+      "subcategory_name": "Vacuum Pumps",
+      "subcategory_slug": "vacuum-pumps",
+      "brands": "Lakshmi Agency Verified, GMP",
+      "brand_list": [
+        "GMP",
+        "Lakshmi Agency Verified"
+      ],
+      "model_number": "LAV-100V",
+      "hp_rating": "3 HP - 7.5 HP",
+      "phase": "Three Phase",
+      "image_url": "/products/belt-driven-vacuum-pump-unit.jpg",
+      "availability": "In Stock - Parrys Warehouse",
+      "is_featured": 1,
+      "description": "Heavy duty industrial monoblock and belt-driven liquid ring vacuum pump unit mounted on channel base. Built for chemical, pharmaceutical, paper, textile, and vacuum priming systems.",
+      "created_at": "2026-11-27T07:13:12.583Z"
+    },
+    {
+      "id": 201,
+      "name": "High Head Multi-Stage Submersible Borewell Pump Series",
+      "slug": "high-head-multi-stage-submersible-borewell-pump-series",
+      "category_id": 1,
+      "category_name": "Pumps",
+      "category_slug": "pumps",
+      "subcategory_name": "Submersible Pumps",
+      "subcategory_slug": "submersible-pumps",
+      "brands": "CRI, TEXMO, CROMPTON",
+      "brand_list": [
+        "CRI",
+        "TEXMO",
+        "CROMPTON"
+      ],
+      "model_number": "LSS-4B-SERIES",
+      "hp_rating": "1 HP - 15 HP",
+      "phase": "Single & Three Phase",
+      "image_url": "/products/submersible-borewell-pump-series.jpg",
+      "availability": "In Stock - Parrys Warehouse",
+      "is_featured": 1,
+      "description": "Stainless steel multi-stage water-filled and oil-filled deep well submersible borewell pumps. Engineered for high head residential apartments, farm irrigation, and commercial complexes.",
+      "created_at": "2026-11-27T07:13:11.585Z"
+    },
+    {
+      "id": 202,
+      "name": "Suguna Pneumatics Heavy Duty Reciprocating Air Compressor",
+      "slug": "suguna-pneumatics-heavy-duty-reciprocating-air-compressor",
+      "category_id": 7,
+      "category_name": "Air Compressors",
+      "category_slug": "air-compressors",
+      "subcategory_name": "Piston Compressors",
+      "subcategory_slug": "piston-compressors",
+      "brands": "SUGUNA",
+      "brand_list": [
+        "SUGUNA"
+      ],
+      "model_number": "SP-AC-160L",
+      "hp_rating": "3 HP - 5 HP",
+      "phase": "Three Phase",
+      "image_url": "/products/suguna-pneumatics-air-compressor.jpg",
+      "availability": "In Stock - Ready Dispatch",
+      "is_featured": 1,
+      "description": "Suguna Pneumatics heavy duty industrial piston air compressor unit with horizontal receiver air tank, protective belt guard, pressure switch, and high displacement cylinder head.",
+      "created_at": "2026-11-27T07:13:10.585Z"
+    },
+    {
+      "id": 203,
+      "name": "Stainless Steel Submersible Deep Well Water Pump Range",
+      "slug": "stainless-steel-submersible-deep-well-water-pump-range",
+      "category_id": 1,
+      "category_name": "Pumps",
+      "category_slug": "pumps",
+      "subcategory_name": "Submersible Pumps",
+      "subcategory_slug": "submersible-pumps",
+      "brands": "KIRLOSKAR, TEXMO, LAKSHMI",
+      "brand_list": [
+        "KIRLOSKAR",
+        "TEXMO",
+        "LAKSHMI"
+      ],
+      "model_number": "SS-DWP-6INCH",
+      "hp_rating": "3 HP - 20 HP",
+      "phase": "Three Phase",
+      "image_url": "/products/industrial-submersible-pump-range.jpg",
+      "availability": "In Stock - Ready Dispatch",
+      "is_featured": 1,
+      "description": "Precision engineered corrosion-resistant 100% SS jacket submersible pumps for 4-inch, 6-inch, and 8-inch borewells. Features sand resistance design and heavy duty thrust bearings.",
+      "created_at": "2026-11-27T07:13:09.585Z"
+    },
+    {
+      "id": 204,
+      "name": "Heavy Duty Braided Reinforced PVC Suction & Delivery Hose",
+      "slug": "heavy-duty-braided-reinforced-pvc-suction-delivery-hose",
+      "category_id": 3,
+      "category_name": "Plumbing & Hardware",
+      "category_slug": "plumbing-hardware",
+      "subcategory_name": "Hoses & Pipes",
+      "subcategory_slug": "hoses-pipes",
+      "brands": "FINOLEX, SUPREME, LAKSHMI",
+      "brand_list": [
+        "FINOLEX",
+        "SUPREME",
+        "LAKSHMI"
+      ],
+      "model_number": "PVC-BR-HOSE",
+      "hp_rating": "Heavy Duty",
+      "phase": "Industrial Grade",
+      "image_url": "/products/braided-pvc-delivery-hose-pipe.jpg",
+      "availability": "In Stock - Rolls Available",
+      "is_featured": 1,
+      "description": "High tensile synthetic yarn braided transparent and colored PVC delivery hoses. Withstands high working pressure for agricultural discharge, chemical lines, and construction dewatering.",
+      "created_at": "2026-11-27T07:13:08.585Z"
+    },
+    {
+      "id": 205,
+      "name": "Impel B5 Flange Mounted Industrial Induction Electric Motor",
+      "slug": "impel-b5-flange-mounted-industrial-induction-electric-motor",
+      "category_id": 2,
+      "category_name": "Electric Motors",
+      "category_slug": "electric-motors",
+      "subcategory_name": "Flange Motors",
+      "subcategory_slug": "flange-motors",
+      "brands": "IMPEL",
+      "brand_list": [
+        "IMPEL"
+      ],
+      "model_number": "IMP-FL-100L",
+      "hp_rating": "2 HP - 10 HP",
+      "phase": "Three Phase",
+      "image_url": "/products/impel-flange-mounted-electric-motor.png",
+      "availability": "In Stock - Ready Dispatch",
+      "is_featured": 1,
+      "description": "Impel Motors premium energy efficient flange mounted (B5/B14) 3-phase induction motor with IP55 protection, Class F insulation, and precision cast iron housing for pump and gearbox coupling.",
+      "created_at": "2026-11-27T07:13:07.585Z"
+    },
+    {
+      "id": 206,
+      "name": "Bharat Bijlee Foot Mounted Cast Iron TEFC Electric Motor",
+      "slug": "bharat-bijlee-foot-mounted-cast-iron-tefc-electric-motor",
+      "category_id": 2,
+      "category_name": "Electric Motors",
+      "category_slug": "electric-motors",
+      "subcategory_name": "Foot Motors",
+      "subcategory_slug": "foot-motors",
+      "brands": "BHARAT BIJLEE, CROMPTON",
+      "brand_list": [
+        "BHARAT BIJLEE",
+        "CROMPTON"
+      ],
+      "model_number": "BB-TEFC-4P",
+      "hp_rating": "1 HP - 25 HP",
+      "phase": "Three Phase",
+      "image_url": "/products/industrial-foot-mounted-electric-motor.jpg",
+      "availability": "In Stock - Parrys Store",
+      "is_featured": 1,
+      "description": "High torque cast iron TEFC foot mounted (B3) industrial motor. Suited for harsh environments, continuous industrial duty, machine tools, blowers, and air compressors.",
+      "created_at": "2026-11-27T07:13:06.585Z"
+    },
+    {
+      "id": 207,
+      "name": "Honda UMK435T 4-Stroke Engine Heavy Duty Brush Cutter",
+      "slug": "honda-umk435t-4-stroke-engine-heavy-duty-brush-cutter",
+      "category_id": 8,
+      "category_name": "Engines",
+      "category_slug": "engines",
+      "subcategory_name": "Brush Cutters",
+      "subcategory_slug": "brush-cutters",
+      "brands": "HONDA",
+      "brand_list": [
+        "HONDA"
+      ],
+      "model_number": "UMK435T-GX35",
+      "hp_rating": "1.3 HP",
+      "phase": "4-Stroke OHC Petrol",
+      "image_url": "/products/honda-umk435-brush-cutter-engine.jpg",
+      "availability": "In Stock - Ready Dispatch",
+      "is_featured": 1,
+      "description": "Genuine Honda GX35 35.8cc 4-stroke overhead cam commercial grade petrol engine brush cutter with 2-teeth blade and nylon line head. Low vibration, high fuel economy, and 360-degree inclinable operation.",
+      "created_at": "2026-11-27T07:13:05.585Z"
+    },
+    {
+      "id": 208,
+      "name": "BTALI 130 Bar Portable Heavy Duty Car Washer & High Pressure Pump",
+      "slug": "btali-130-bar-portable-heavy-duty-car-washer-high-pressure-pump",
+      "category_id": 1,
+      "category_name": "Pumps",
+      "category_slug": "pumps",
+      "subcategory_name": "Pressure Washers",
+      "subcategory_slug": "pressure-washers",
+      "brands": "BTALI",
+      "brand_list": [
+        "BTALI"
+      ],
+      "model_number": "BT-PW-130B",
+      "hp_rating": "1800W / 2.5 HP",
+      "phase": "Single Phase 220V",
+      "image_url": "/products/btali-portable-high-pressure-washer.jpg",
+      "availability": "In Stock - Best Seller",
+      "is_featured": 1,
+      "description": "BTALI high performance compact 130 Bar induction motor portable car washer. Equipped with auto-stop system, pressure gauge, thermal protection, and robust carry handle.",
+      "created_at": "2026-11-27T07:13:04.585Z"
+    },
+    {
+      "id": 209,
+      "name": "BTALI Commercial Induction Motor High Pressure Washer with Brass Manifold",
+      "slug": "btali-commercial-induction-motor-high-pressure-washer-brass-manifold",
+      "category_id": 1,
+      "category_name": "Pumps",
+      "category_slug": "pumps",
+      "subcategory_name": "Pressure Washers",
+      "subcategory_slug": "pressure-washers",
+      "brands": "BTALI",
+      "brand_list": [
+        "BTALI"
+      ],
+      "model_number": "BT-PRO-150B",
+      "hp_rating": "2200W / 3 HP",
+      "phase": "Single Phase 220V",
+      "image_url": "/products/btali-brass-manifold-pressure-washer.jpg",
+      "availability": "In Stock - Ready Dispatch",
+      "is_featured": 1,
+      "description": "Commercial heavy duty pressure washer with forged solid brass pump head manifold and stainless steel ceramic-coated pistons. Delivers continuous washing power for automotive workshops and factories.",
+      "created_at": "2026-11-27T07:13:03.585Z"
+    },
+    {
+      "id": 210,
+      "name": "BTALI Silent Oil-Free Portable Direct Drive Air Compressor",
+      "slug": "btali-silent-oil-free-portable-direct-drive-air-compressor",
+      "category_id": 7,
+      "category_name": "Air Compressors",
+      "category_slug": "air-compressors",
+      "subcategory_name": "Oil-Free Compressors",
+      "subcategory_slug": "oil-free-compressors",
+      "brands": "BTALI",
+      "brand_list": [
+        "BTALI"
+      ],
+      "model_number": "BT-AC-30L-OF",
+      "hp_rating": "1.5 HP",
+      "phase": "Single Phase 230V",
+      "image_url": "/products/btali-oil-free-silent-air-compressor.jpg",
+      "availability": "In Stock - Parrys Store",
+      "is_featured": 1,
+      "description": "Super silent oil-free twin cylinder direct drive air compressor with wheeled portable tank. Ideal for dental clinics, food packaging, spray painting, pneumatic nailers, and electronic labs.",
+      "created_at": "2026-11-27T07:13:02.585Z"
+    },
+    {
+      "id": 211,
+      "name": "BTALI Complete High Pressure Washer Kit with Foam Cannon & Steel Lance",
+      "slug": "btali-complete-high-pressure-washer-kit-foam-cannon-steel-lance",
+      "category_id": 1,
+      "category_name": "Pumps",
+      "category_slug": "pumps",
+      "subcategory_name": "Pressure Washers",
+      "subcategory_slug": "pressure-washers",
+      "brands": "BTALI",
+      "brand_list": [
+        "BTALI"
+      ],
+      "model_number": "BT-KIT-130BAR",
+      "hp_rating": "1800W",
+      "phase": "Single Phase 220V",
+      "image_url": "/products/btali-pressure-washer-kit-accessories.jpg",
+      "availability": "In Stock - Complete Set",
+      "is_featured": 1,
+      "description": "All-in-one car wash pressure package including 130 bar machine, heavy duty pressure gun, extension lance, 8-meter high pressure hose, quick connect inlet filter, foam cannon, and tap adapters.",
+      "created_at": "2026-11-27T07:13:01.585Z"
+    },
+    {
+      "id": 212,
+      "name": "Industrial Cast Iron Wafer Type Butterfly Valve with Lever",
+      "slug": "industrial-cast-iron-wafer-type-butterfly-valve-lever",
+      "category_id": 3,
+      "category_name": "Plumbing & Hardware",
+      "category_slug": "plumbing-hardware",
+      "subcategory_name": "Valves",
+      "subcategory_slug": "valves",
+      "brands": "LEADER, AUDCO, LAKSHMI",
+      "brand_list": [
+        "LEADER",
+        "AUDCO",
+        "LAKSHMI"
+      ],
+      "model_number": "BFV-CI-PN16",
+      "hp_rating": "Heavy Duty",
+      "phase": "Manual Lever Operated",
+      "image_url": "/products/cast-iron-wafer-butterfly-valve.jpg",
+      "availability": "In Stock - All Sizes 40mm to 300mm",
+      "is_featured": 1,
+      "description": "Cast iron body wafer type butterfly valve with stainless steel disc, EPDM replaceable liner seat, and multi-position locking hand lever. Rated PN16 for water lines, HVAC, and industrial pipelines.",
+      "created_at": "2026-11-27T07:13:00.585Z"
+    },
+    {
+      "id": 213,
+      "name": "Reinforced RRL Fire Fighting & Industrial Canvas Layflat Delivery Hose",
+      "slug": "reinforced-rrl-fire-fighting-industrial-canvas-layflat-delivery-hose",
+      "category_id": 3,
+      "category_name": "Plumbing & Hardware",
+      "category_slug": "plumbing-hardware",
+      "subcategory_name": "Hoses & Pipes",
+      "subcategory_slug": "hoses-pipes",
+      "brands": "NEWAGE, JYOTI, LAKSHMI",
+      "brand_list": [
+        "NEWAGE",
+        "JYOTI",
+        "LAKSHMI"
+      ],
+      "model_number": "RRL-CANVAS-63MM",
+      "hp_rating": "Heavy Duty",
+      "phase": "Burst Pressure 35 Bar",
+      "image_url": "/products/canvas-rrl-fire-delivery-hose-roll.jpg",
+      "availability": "In Stock - 15m & 30m Rolls",
+      "is_featured": 1,
+      "description": "Type-2 RRL (Rubber Reinforced Lined) circular woven synthetic jacket fire fighting and industrial water delivery hose. Heat and rot resistant with heavy duty aluminum instantaneous couplings.",
+      "created_at": "2026-11-27T07:12:59.585Z"
+    },
+    {
+      "id": 214,
+      "name": "Industrial Triplex Plunger HTP Power Sprayer Pump Unit with Motor",
+      "slug": "industrial-triplex-plunger-htp-power-sprayer-pump-unit-motor",
+      "category_id": 1,
+      "category_name": "Pumps",
+      "category_slug": "pumps",
+      "subcategory_name": "Sprayer Pumps",
+      "subcategory_slug": "sprayer-pumps",
+      "brands": "ASPEE, CROMPTON, LAKSHMI",
+      "brand_list": [
+        "ASPEE",
+        "CROMPTON",
+        "LAKSHMI"
+      ],
+      "model_number": "HTP-50-TRIPLEX",
+      "hp_rating": "3 HP - 5 HP",
+      "phase": "Three Phase 415V",
+      "image_url": "/products/heavy-duty-triplex-plunger-power-sprayer.jpg",
+      "availability": "In Stock - Ready Dispatch",
+      "is_featured": 1,
+      "description": "Skid mounted high pressure triplex plunger HTP power sprayer coupled with heavy duty electric motor and V-belt pulley. Built for agricultural orchards, industrial pesticide spraying, and floor washing.",
+      "created_at": "2026-11-27T07:12:58.585Z"
+    },
+    {
+      "id": 1001,
+      "name": "Dev Engineers Positive Displacement Gear Pump with Electric Motor",
+      "slug": "dev-engineers-positive-displacement-gear-pump-with-motor",
+      "category_id": 1,
+      "category_name": "Pumps",
+      "category_slug": "pumps",
+      "subcategory_id": null,
+      "subcategory_name": "Rotary Gear Pumps",
+      "subcategory_slug": "rotary-gear-pumps",
+      "model_number": "RGF-100",
+      "description": "Dev Engineers heavy duty rotary gear pump directly coupled with industrial electric motor. Ideal for oil transfer, lubricating liquids, diesel, and viscous chemical fluid handling.",
+      "hp_rating": "2 HP / 3 HP",
+      "phase": "Three Phase",
+      "body_material": "Graded Cast Iron",
+      "stage_type": "Positive Displacement Gear",
+      "application_type": "Industrial Lubrication & Fuel Transfer",
+      "availability": "In Stock at Parrys Showroom",
+      "brands": "DEV ENGINEERS, CROMPTON, BEST, LAKSHMI",
+      "brand_list": [
+        "DEV ENGINEERS",
+        "CROMPTON",
+        "BEST",
+        "LAKSHMI"
+      ],
+      "specifications": [
+        {
+          "name": "Capacity",
+          "value": "50 LPM"
+        },
+        {
+          "name": "Operating Pressure",
+          "value": "10 kg/cm²"
+        },
+        {
+          "name": "Inlet / Outlet Size",
+          "value": "1\" x 1\" BSP"
+        },
+        {
+          "name": "Operating Speed",
+          "value": "1440 RPM"
+        },
+        {
+          "name": "Power Rating",
+          "value": "2 HP / 3 HP 3-Phase"
+        }
+      ],
+      "image_url": "/products/dev-engineers-gear-pump-motor.jpg",
+      "images": [
+        {
+          "id": 1,
+          "image_url": "/products/dev-engineers-gear-pump-motor.jpg",
+          "is_primary": true
+        }
+      ],
+      "is_featured": true,
+      "is_active": true
+    },
+    {
+      "id": 1002,
+      "name": "Horizontal Multistage High Pressure Boiler Feed Booster Pump",
+      "slug": "horizontal-multistage-high-pressure-booster-pump",
+      "category_id": 1,
+      "category_name": "Pumps",
+      "category_slug": "pumps",
+      "subcategory_id": null,
+      "subcategory_name": "Horizontal Multistage Pumps",
+      "subcategory_slug": "horizontal-multistage-pumps",
+      "model_number": "HMS-504",
+      "description": "High head multi-stage horizontal centrifugal pump coupled with heavy duty motor on fabricated steel base channel. Engineered for RO plants, boiler feed, and high pressure boosting.",
+      "hp_rating": "3 HP - 5 HP",
+      "phase": "Three Phase",
+      "body_material": "Cast Iron / Bronze Impellers",
+      "stage_type": "Multistage Centrifugal",
+      "application_type": "Boiler Feed, RO Plants & Pressure Boosting",
+      "availability": "Ready in Stock",
+      "brands": "KSB, WILO, CRI, LUBI, LAKSHMI",
+      "brand_list": [
+        "KSB",
+        "WILO",
+        "CRI",
+        "LUBI",
+        "LAKSHMI"
+      ],
+      "specifications": [
+        {
+          "name": "Total Head",
+          "value": "60 - 120 Meters"
+        },
+        {
+          "name": "Discharge Capacity",
+          "value": "80 - 250 LPM"
+        },
+        {
+          "name": "Number of Stages",
+          "value": "4 to 8 Stages"
+        },
+        {
+          "name": "Base Frame",
+          "value": "Heavy MS Channel Base with Guard"
+        }
+      ],
+      "image_url": "/products/multistage-booster-pump-coupled-motor.jpg",
+      "images": [
+        {
+          "id": 2,
+          "image_url": "/products/multistage-booster-pump-coupled-motor.jpg",
+          "is_primary": true
+        }
+      ],
+      "is_featured": true,
+      "is_active": true
+    },
+    {
+      "id": 1003,
+      "name": "Submersible Heavy Duty Sewage Jet Aerator & Drainage Pump (WCR)",
+      "slug": "submersible-sewage-jet-aerator-drainage-pump-wcr",
+      "category_id": 1,
+      "category_name": "Pumps",
+      "category_slug": "pumps",
+      "subcategory_id": null,
+      "subcategory_name": "Sewage & Drainage Pumps",
+      "subcategory_slug": "sewage-drainage-pumps",
+      "model_number": "WCR-AER-50",
+      "description": "Submersible sewage cutter pump fitted with Venturi jet aerator ejector. Delivers high oxygen transfer efficiency and strong agitation for effluent treatment plants (ETP) and sewage pits.",
+      "hp_rating": "2 HP / 3 HP",
+      "phase": "Three Phase",
+      "body_material": "SS 304 Casing & CI Volute",
+      "stage_type": "Submersible Aerator",
+      "application_type": "STP, ETP & Industrial Waste Water",
+      "availability": "Ready in Stock",
+      "brands": "WCR, CRI, KSB, AQUATEX, LAKSHMI",
+      "brand_list": [
+        "WCR",
+        "CRI",
+        "KSB",
+        "AQUATEX",
+        "LAKSHMI"
+      ],
+      "specifications": [
+        {
+          "name": "Air Intake Volume",
+          "value": "25 - 45 m³/hr"
+        },
+        {
+          "name": "Oxygen Transfer",
+          "value": "High Efficiency Venturi Ejector"
+        },
+        {
+          "name": "Impeller",
+          "value": "Tungsten Carbide Cutter Impeller"
+        },
+        {
+          "name": "Cable",
+          "value": "Double Sheathed Submersible Cable"
+        }
+      ],
+      "image_url": "/products/submersible-sewage-aerator-pump.jpg",
+      "images": [
+        {
+          "id": 3,
+          "image_url": "/products/submersible-sewage-aerator-pump.jpg",
+          "is_primary": true
+        }
+      ],
+      "is_featured": true,
+      "is_active": true
+    },
+    {
+      "id": 1004,
+      "name": "Almonard Heavy Duty Commercial Industrial Air Curtain",
+      "slug": "almonard-heavy-duty-commercial-industrial-air-curtain",
+      "category_id": 6,
+      "category_name": "Fans",
+      "category_slug": "fans",
+      "subcategory_id": null,
+      "subcategory_name": "Air Curtains",
+      "subcategory_slug": "air-curtains",
+      "model_number": "ALM-AC-1200",
+      "description": "Almonard high-velocity air curtain creates an invisible air barrier at doorways to prevent air conditioning loss, insect ingress, dust, and fumes. Available in 3ft, 4ft, 5ft, and 6ft widths.",
+      "hp_rating": "350W - 550W",
+      "phase": "Single Phase 230V",
+      "body_material": "Powder Coated Metal Cabinet",
+      "stage_type": "Cross-Flow Centrifugal Blower",
+      "application_type": "Commercial Entrances, Cold Storages, Clean Rooms",
+      "availability": "Available at Parrys Store",
+      "brands": "ALMONARD",
+      "brand_list": [
+        "ALMONARD"
+      ],
+      "specifications": [
+        {
+          "name": "Air Velocity",
+          "value": "18 - 21 m/sec"
+        },
+        {
+          "name": "Standard Lengths",
+          "value": "900mm (3ft), 1200mm (4ft), 1500mm (5ft)"
+        },
+        {
+          "name": "Blower Type",
+          "value": "Dynamically Balanced Aluminum Impellers"
+        },
+        {
+          "name": "Noise Level",
+          "value": "< 58 dB Low Noise"
+        }
+      ],
+      "image_url": "/products/industrial-air-curtain.jpg",
+      "images": [
+        {
+          "id": 4,
+          "image_url": "/products/industrial-air-curtain.jpg",
+          "is_primary": true
+        }
+      ],
+      "is_featured": true,
+      "is_active": true
+    },
+    {
+      "id": 1005,
+      "name": "Almonard Airstorm High Speed Industrial Cabin Wall Fan",
+      "slug": "almonard-airstorm-high-speed-industrial-wall-fan",
+      "category_id": 6,
+      "category_name": "Fans",
+      "category_slug": "fans",
+      "subcategory_id": null,
+      "subcategory_name": "Industrial Wall Fans",
+      "subcategory_slug": "industrial-wall-fans",
+      "model_number": "AIRSTORM-450",
+      "description": "Almonard Airstorm heavy duty industrial wall mounted fan featuring 3 aerodynamic blue metallic blades, heavy close-mesh guard, and 1400 RPM continuous duty copper motor.",
+      "hp_rating": "120W",
+      "phase": "Single Phase 230V",
+      "body_material": "Heavy Wire Mesh & Stamped Base",
+      "stage_type": "Axial Aerodynamic",
+      "application_type": "Workshops, Factories, Warehouses, Commercial Offices",
+      "availability": "In Stock at Showroom",
+      "brands": "ALMONARD",
+      "brand_list": [
+        "ALMONARD"
+      ],
+      "specifications": [
+        {
+          "name": "Sweep / Size",
+          "value": "450 mm (18 Inch)"
+        },
+        {
+          "name": "Speed",
+          "value": "1400 RPM High Speed"
+        },
+        {
+          "name": "Air Delivery",
+          "value": "120 m³/min"
+        },
+        {
+          "name": "Blades",
+          "value": "3 Metallic Aerodynamic Curved Blades"
+        }
+      ],
+      "image_url": "/products/almonard-airstorm-wall-fan.jpg",
+      "images": [
+        {
+          "id": 5,
+          "image_url": "/products/almonard-airstorm-wall-fan.jpg",
+          "is_primary": true
+        }
+      ],
+      "is_featured": true,
+      "is_active": true
+    },
+    {
+      "id": 1006,
+      "name": "Industrial Heavy Duty Ventilating Exhaust Fan",
+      "slug": "industrial-heavy-duty-ventilating-exhaust-fan",
+      "category_id": 6,
+      "category_name": "Fans",
+      "category_slug": "fans",
+      "subcategory_id": null,
+      "subcategory_name": "Industrial Exhaust Fans",
+      "subcategory_slug": "industrial-exhaust-fans",
+      "model_number": "HEX-380",
+      "description": "Industrial heavy duty exhaust ventilation fan with rigid pressed steel mounting frame and aerodynamic stamped impeller. Suitable for chemical sheds, kitchens, generator rooms, and production plants.",
+      "hp_rating": "0.25 HP - 0.5 HP",
+      "phase": "Single / Three Phase",
+      "body_material": "Pressed Heavy Gauge Steel",
+      "stage_type": "Axial Exhaust",
+      "application_type": "Industrial Ventilation, Air Extraction & Fume Removal",
+      "availability": "In Stock at Parrys",
+      "brands": "ALMONARD, CROMPTON, HAVELLS",
+      "brand_list": [
+        "ALMONARD",
+        "CROMPTON",
+        "HAVELLS"
+      ],
+      "specifications": [
+        {
+          "name": "Sweep Sizes",
+          "value": "300 mm (12\"), 380 mm (15\"), 450 mm (18\"), 600 mm (24\")"
+        },
+        {
+          "name": "Air Displacement",
+          "value": "1800 - 8000 m³/hr"
+        },
+        {
+          "name": "Motor Enclosure",
+          "value": "Totally Enclosed TEFC IP55"
+        }
+      ],
+      "image_url": "/products/heavy-duty-exhaust-fan.jpg",
+      "images": [
+        {
+          "id": 6,
+          "image_url": "/products/heavy-duty-exhaust-fan.jpg",
+          "is_primary": true
+        }
+      ],
+      "is_featured": true,
+      "is_active": true
+    },
+    {
+      "id": 1007,
+      "name": "Almonard Heavy Duty Industrial Pedestal Man Cooler Fan",
+      "slug": "almonard-heavy-duty-industrial-pedestal-fan",
+      "category_id": 6,
+      "category_name": "Fans",
+      "category_slug": "fans",
+      "subcategory_id": null,
+      "subcategory_name": "Industrial Pedestal Fans",
+      "subcategory_slug": "industrial-pedestal-fans",
+      "model_number": "ALM-PED-600",
+      "description": "Almonard heavy duty pedestal fan with adjustable telescopic stand, heavy circular cast base, close-mesh finger proof safety guard, and high performance 3-blade impeller.",
+      "hp_rating": "180W / 250W",
+      "phase": "Single Phase 230V",
+      "body_material": "Heavy Cast Iron Base & Steel Column",
+      "stage_type": "Man Cooler Air Circulator",
+      "application_type": "Assembly Lines, Large Sheds, Auditoriums, Foundries",
+      "availability": "In Stock",
+      "brands": "ALMONARD",
+      "brand_list": [
+        "ALMONARD"
+      ],
+      "specifications": [
+        {
+          "name": "Sweep Size",
+          "value": "600 mm (24 Inch) & 750 mm (30 Inch)"
+        },
+        {
+          "name": "Height Adjustment",
+          "value": "1350 mm to 1650 mm Telescopic"
+        },
+        {
+          "name": "Air Delivery",
+          "value": "280 m³/min"
+        },
+        {
+          "name": "Speed Control",
+          "value": "3-Speed Rotary Switch on Column"
+        }
+      ],
+      "image_url": "/products/almonard-industrial-pedestal-fan.jpg",
+      "images": [
+        {
+          "id": 7,
+          "image_url": "/products/almonard-industrial-pedestal-fan.jpg",
+          "is_primary": true
+        }
+      ],
+      "is_featured": true,
+      "is_active": true
+    },
+    {
+      "id": 1008,
+      "name": "Almonard Heavy Duty Oscillating Industrial Wall Mounting Fan",
+      "slug": "almonard-heavy-duty-oscillating-industrial-wall-mounting-fan",
+      "category_id": 6,
+      "category_name": "Fans",
+      "category_slug": "fans",
+      "subcategory_id": null,
+      "subcategory_name": "Industrial Wall Fans",
+      "subcategory_slug": "industrial-wall-fans",
+      "model_number": "ALM-WALL-600",
+      "description": "Almonard 600mm heavy duty wall mounting air circulator with gear driven 90-degree oscillation, heavy cast bracket, robust motor, and high air throw suitable for large industrial spaces.",
+      "hp_rating": "180W",
+      "phase": "Single Phase 230V",
+      "body_material": "Rigid Cast Iron Wall Bracket & Steel Guard",
+      "stage_type": "Oscillating Air Circulator",
+      "application_type": "Factories, Mills, Textile Units & Commercial Warehouses",
+      "availability": "Ready in Stock",
+      "brands": "ALMONARD",
+      "brand_list": [
+        "ALMONARD"
+      ],
+      "specifications": [
+        {
+          "name": "Blade Sweep",
+          "value": "600 mm (24 Inch)"
+        },
+        {
+          "name": "Oscillation Angle",
+          "value": "90° Smooth Gear Driven Oscillation"
+        },
+        {
+          "name": "Air Delivery",
+          "value": "250 m³/min"
+        },
+        {
+          "name": "Speed",
+          "value": "1400 RPM"
+        }
+      ],
+      "image_url": "/products/heavy-duty-wall-mounting-fan.jpg",
+      "images": [
+        {
+          "id": 8,
+          "image_url": "/products/heavy-duty-wall-mounting-fan.jpg",
+          "is_primary": true
+        }
+      ],
+      "is_featured": true,
+      "is_active": true
+    },
+    {
+      "id": 1009,
+      "name": "Rajlaxmi Heavy Duty Industrial Bench Grinder & Tool Polisher",
+      "slug": "rajlaxmi-heavy-duty-industrial-bench-grinder-polisher",
+      "category_id": 11,
+      "category_name": "Power Tools",
+      "category_slug": "power-tools",
+      "subcategory_id": null,
+      "subcategory_name": "Bench Grinders",
+      "subcategory_slug": "bench-grinders",
+      "model_number": "RL-BG-200",
+      "description": "Rajlaxmi industrial double-ended bench grinder with dual grinding wheels, adjustable tool rests, eye-shield guards, and heavy vibration-absorbing cast iron base. Ideal for fabrication workshops and tool sharpening.",
+      "hp_rating": "0.5 HP / 1 HP",
+      "phase": "Single Phase / Three Phase",
+      "body_material": "Cast Iron Base & Motor Body",
+      "stage_type": "Double-Ended Bench Machine",
+      "application_type": "Tool Sharpening, Deburring, Grinding & Polishing",
+      "availability": "In Stock at Parrys Showroom",
+      "brands": "RAJLAXMI, BOSCH",
+      "brand_list": [
+        "RAJLAXMI",
+        "BOSCH"
+      ],
+      "specifications": [
+        {
+          "name": "Wheel Size",
+          "value": "200 mm (8\") x 25 mm & 250 mm (10\")"
+        },
+        {
+          "name": "Operating Speed",
+          "value": "2880 RPM"
+        },
+        {
+          "name": "Switch Type",
+          "value": "Heavy Rotary Cam Switch (On/Off)"
+        },
+        {
+          "name": "Safety Guards",
+          "value": "Steel Spark Guards with Adjustable Tool Rest"
+        }
+      ],
+      "image_url": "/products/rajlaxmi-bench-grinder-polisher.jpg",
+      "images": [
+        {
+          "id": 9,
+          "image_url": "/products/rajlaxmi-bench-grinder-polisher.jpg",
+          "is_primary": true
+        }
+      ],
+      "is_featured": true,
+      "is_active": true
+    },
+    {
+      "id": 1010,
+      "name": "Vertical Extended Shaft Chemical Sump & Effluent Pump",
+      "slug": "vertical-extended-shaft-chemical-sump-effluent-pump",
+      "category_id": 1,
+      "category_name": "Pumps",
+      "category_slug": "pumps",
+      "subcategory_id": null,
+      "subcategory_name": "Vertical Sump Pumps",
+      "subcategory_slug": "vertical-sump-pumps",
+      "model_number": "VSP-65",
+      "description": "Long column vertical immersion sump pump with top-mounted motor and semi-open impeller for pumping chemical effluents, contaminated slurry, and drainage from deep pits without submerged seals.",
+      "hp_rating": "3 HP - 7.5 HP",
+      "phase": "Three Phase",
+      "body_material": "Heavy Cast Iron / CI with Polypropylene Lining",
+      "stage_type": "Vertical Semi-Open Impeller",
+      "application_type": "Chemical Pits, ETP, Neutralization Tanks, Sump Drainage",
+      "availability": "Manufactured & Stocked to Column Length",
+      "brands": "SAMUDRA, DEV, LUBI, LAKSHMI",
+      "brand_list": [
+        "SAMUDRA",
+        "DEV",
+        "LUBI",
+        "LAKSHMI"
+      ],
+      "specifications": [
+        {
+          "name": "Immersion Depth",
+          "value": "1 Meter to 3 Meters Extended Shaft"
+        },
+        {
+          "name": "Delivery Size",
+          "value": "50 mm & 65 mm Flanged"
+        },
+        {
+          "name": "Discharge Capacity",
+          "value": "150 - 450 LPM"
+        },
+        {
+          "name": "Bearing",
+          "value": "Self-lubricating Bush Bearings"
+        }
+      ],
+      "image_url": "/products/vertical-chemical-sump-pump.png",
+      "images": [
+        {
+          "id": 10,
+          "image_url": "/products/vertical-chemical-sump-pump.png",
+          "is_primary": true
+        }
+      ],
+      "is_featured": true,
+      "is_active": true
+    },
+    {
+      "id": 1011,
+      "name": "Vertical Hydro-Pneumatic Membrane Pressure Expansion Tank",
+      "slug": "vertical-hydro-pneumatic-membrane-pressure-expansion-tank",
+      "category_id": 3,
+      "category_name": "Plumbing & Hardware",
+      "category_slug": "plumbing-hardware",
+      "subcategory_id": null,
+      "subcategory_name": "Pressure Booster Tanks",
+      "subcategory_slug": "pressure-booster-tanks",
+      "model_number": "HPN-100V",
+      "description": "Heavy gauge vertical hydro-pneumatic pressure vessel with replaceable food-grade EPDM membrane bladder. Essential for automatic multi-pump pressure boosting systems in apartments and commercial buildings.",
+      "hp_rating": "100 Litres - 500 Litres",
+      "phase": "Pre-charged Nitrogen Chamber",
+      "body_material": "Deep Drawn Carbon Steel with Epoxy Coating",
+      "stage_type": "Diaphragm Pressure Vessel",
+      "application_type": "Hydro-Pneumatic Booster Systems & Water Distribution",
+      "availability": "Available in 50L, 100L, 200L, 300L, 500L",
+      "brands": "AQUASYSTEM, V-GUARD, WILO, LAKSHMI",
+      "brand_list": [
+        "AQUASYSTEM",
+        "V-GUARD",
+        "WILO",
+        "LAKSHMI"
+      ],
+      "specifications": [
+        {
+          "name": "Capacity Options",
+          "value": "50L, 100L, 200L, 300L, 500L"
+        },
+        {
+          "name": "Max Working Pressure",
+          "value": "10 Bar / 16 Bar"
+        },
+        {
+          "name": "Flange Connection",
+          "value": "1\" / 1.5\" Stainless Steel Flange"
+        },
+        {
+          "name": "Membrane Material",
+          "value": "Replaceable High Elasticity EPDM"
+        }
+      ],
+      "image_url": "/products/hydro-pneumatic-pressure-tank.png",
+      "images": [
+        {
+          "id": 11,
+          "image_url": "/products/hydro-pneumatic-pressure-tank.png",
+          "is_primary": true
+        }
+      ],
+      "is_featured": true,
+      "is_active": true
+    },
+    {
+      "id": 1012,
+      "name": "Heavy Duty Mild Steel Submersible Borewell Column Pipe Clamps",
+      "slug": "heavy-duty-mild-steel-borewell-column-pipe-clamps",
+      "category_id": 3,
+      "category_name": "Plumbing & Hardware",
+      "category_slug": "plumbing-hardware",
+      "subcategory_id": null,
+      "subcategory_name": "Pipe Clamps & Supports",
+      "subcategory_slug": "pipe-clamps-supports",
+      "model_number": "MS-CLAMP-SET",
+      "description": "High tensile mild steel dual-piece column pipe clamps designed to support heavy submersible pump and column pipe assemblies at borewell head. Available in 1\", 1.25\", 1.5\", and 2\" diameters with zinc bolts.",
+      "hp_rating": "Supports 1 HP - 20 HP Borewell Installations",
+      "phase": "Universal Borewell Hardware",
+      "body_material": "Heavy 10mm - 12mm Mild Steel Strip",
+      "stage_type": "Pipe Clamping Bracket",
+      "application_type": "Borewell Pump Installation & Suspension Support",
+      "availability": "Bulk Stock at Parrys Hardware Store",
+      "brands": "LAKSHMI, TATA, MS HEAVY",
+      "brand_list": [
+        "LAKSHMI",
+        "TATA",
+        "MS HEAVY"
+      ],
+      "specifications": [
+        {
+          "name": "Available Pipe Diameters",
+          "value": "1\", 1.25\", 1.5\", 2\" BSP"
+        },
+        {
+          "name": "Plate Thickness",
+          "value": "10 mm & 12 mm Heavy Gauge"
+        },
+        {
+          "name": "Fasteners",
+          "value": "Grade 8.8 High Tensile Zinc-plated Studs & Double Nuts"
+        },
+        {
+          "name": "Finish",
+          "value": "Anti-Corrosive Red Oxide / Zinc Primer"
+        }
+      ],
+      "image_url": "/products/borewell-column-pipe-clamps.jpg",
+      "images": [
+        {
+          "id": 12,
+          "image_url": "/products/borewell-column-pipe-clamps.jpg",
+          "is_primary": true
+        }
+      ],
+      "is_featured": true,
+      "is_active": true
+    },
+    {
+      "id": 1013,
+      "name": "Precision Submersible Pump Motor Thrust Bearings & Guide Washers",
+      "slug": "submersible-pump-motor-thrust-bearings-guide-washers",
+      "category_id": 2,
+      "category_name": "Electric Motors",
+      "category_slug": "electric-motors",
+      "subcategory_id": null,
+      "subcategory_name": "Submersible Motor Components & Spares",
+      "subcategory_slug": "motor-spares",
+      "model_number": "TBW-75",
+      "description": "Precision CNC-machined anti-friction thrust bearing plates and guide discs with yellow zinc passivation. Critical replacement components for water-filled submersible pump motors to withstand high axial hydraulic thrust.",
+      "hp_rating": "3 HP - 15 HP Motors",
+      "phase": "Single / Three Phase Submersible Motors",
+      "body_material": "High Carbon Steel & Phosphor Bronze Base",
+      "stage_type": "Thrust Bearing Assembly",
+      "application_type": "Submersible Motor Rewinding, Maintenance & Overhauling",
+      "availability": "Readily Available in All Standard Sizes",
+      "brands": "LAKSHMI, TEXMO, CRI, SUGUNA",
+      "brand_list": [
+        "LAKSHMI",
+        "TEXMO",
+        "CRI",
+        "SUGUNA"
+      ],
+      "specifications": [
+        {
+          "name": "Outer Diameter",
+          "value": "65 mm to 95 mm Standard Bore"
+        },
+        {
+          "name": "Surface Treatment",
+          "value": "Hardened, Ground & Zinc Passivated"
+        },
+        {
+          "name": "Axial Load Capacity",
+          "value": "Up to 5500 N Continuous Hydraulic Thrust"
+        },
+        {
+          "name": "Segment Type",
+          "value": "Tilting Pad / Segmented Oil Grooves"
+        }
+      ],
+      "image_url": "/products/submersible-pump-thrust-washers.jpg",
+      "images": [
+        {
+          "id": 13,
+          "image_url": "/products/submersible-pump-thrust-washers.jpg",
+          "is_primary": true
+        }
+      ],
+      "is_featured": true,
+      "is_active": true
+    },
+    {
+      "id": 1014,
+      "name": "Heavy Duty Three-Cylinder Two-Stage Industrial Reciprocating Air Compressor",
+      "slug": "three-cylinder-two-stage-industrial-air-compressor",
+      "category_id": 13,
+      "category_name": "Air Compressors",
+      "category_slug": "air-compressors",
+      "subcategory_id": null,
+      "subcategory_name": "Reciprocating Air Compressors",
+      "subcategory_slug": "reciprocating-air-compressors",
+      "model_number": "TAC-3075",
+      "description": "Heavy duty 3-cylinder two-stage cast iron air compressor block coupled to an induction motor. Features deep finned cast iron cylinders, copper intercooler, and heavy flywheel for reliable high-pressure compressed air.",
+      "hp_rating": "5 HP / 7.5 HP / 10 HP",
+      "phase": "Three Phase 415V",
+      "body_material": "Graded Cast Iron Crankcase & Cylinders",
+      "stage_type": "2-Stage 3-Cylinder Reciprocating",
+      "application_type": "Automotive Workshops, Pneumatic Tools, Spray Painting, CNC Machinery",
+      "availability": "Available in Bare Pump & Tank Mounted Units",
+      "brands": "ELGI, ANAND, CROMPTON, LAKSHMI",
+      "brand_list": [
+        "ELGI",
+        "ANAND",
+        "CROMPTON",
+        "LAKSHMI"
+      ],
+      "specifications": [
+        {
+          "name": "Working Pressure",
+          "value": "12 to 14 kg/cm² (175 - 200 PSI)"
+        },
+        {
+          "name": "Piston Displacement",
+          "value": "18 - 32 CFM"
+        },
+        {
+          "name": "Number of Cylinders",
+          "value": "3 Cylinders (2 Low Pressure + 1 High Pressure)"
+        },
+        {
+          "name": "Cooling",
+          "value": "Air-cooled with High Velocity Fan Pulley"
+        }
+      ],
+      "image_url": "/products/three-cylinder-air-compressor-unit.jpg",
+      "images": [
+        {
+          "id": 14,
+          "image_url": "/products/three-cylinder-air-compressor-unit.jpg",
+          "is_primary": true
+        }
+      ],
+      "is_featured": true,
+      "is_active": true
+    },
+    {
+      "id": 1015,
+      "name": "Industrial Monobloc Water Ring Vacuum Pump & Compressor",
+      "slug": "industrial-monobloc-water-ring-vacuum-pump-compressor",
+      "category_id": 13,
+      "category_name": "Air Compressors",
+      "category_slug": "air-compressors",
+      "subcategory_id": null,
+      "subcategory_name": "Vacuum Pumps & Compressors",
+      "subcategory_slug": "vacuum-pumps-compressors",
+      "model_number": "MVP-200",
+      "description": "Close-coupled monobloc water ring vacuum pump for moisture extraction, priming of large centrifugal pumps, laboratory vacuum, packaging, and process industries. Vibration-free pulsation-free operation.",
+      "hp_rating": "1 HP - 3 HP",
+      "phase": "Single / Three Phase",
+      "body_material": "Heavy Ribbed Cast Iron Casing & Bronze Impeller",
+      "stage_type": "Liquid Ring Vacuum Mechanism",
+      "application_type": "Pump Priming, Plastic Extrusion, Chemical Distillation, Packaging",
+      "availability": "In Stock at Parrys Store",
+      "brands": "BEST, DEV, ELGI, LAKSHMI",
+      "brand_list": [
+        "BEST",
+        "DEV",
+        "ELGI",
+        "LAKSHMI"
+      ],
+      "specifications": [
+        {
+          "name": "Ultimate Vacuum",
+          "value": "710 mm of Hg"
+        },
+        {
+          "name": "Air Suction Capacity",
+          "value": "30 - 90 m³/hr"
+        },
+        {
+          "name": "Motor Speed",
+          "value": "2880 RPM High Efficiency"
+        },
+        {
+          "name": "Sealing Liquid",
+          "value": "Water Circulated (No Lubricating Oil Required)"
+        }
+      ],
+      "image_url": "/products/monoblock-vacuum-pump-compressor.jpg",
+      "images": [
+        {
+          "id": 15,
+          "image_url": "/products/monoblock-vacuum-pump-compressor.jpg",
+          "is_primary": true
+        }
+      ],
+      "is_featured": true,
+      "is_active": true
+    },
     {
       "id": 1,
       "name": "Mini Pump — Self Priming Monobloc — 0.5 HP",
@@ -1965,7 +4295,7 @@
           "value": "SENBA, BESTEN, CRI, CROMPTON, KIRLOSKAR, SUGUNA, TEXMO, AQUATEX, TARRO, SAMUDRA, V-GUARD, RAMESH, BEST, LAKSHMI, WILO, KSB, LUBI, ALGO"
         }
       ],
-      "image_url": "",
+      "image_url": "/products/self-priming-regenerative-domestic-water-pump.jpg",
       "images": [],
       "is_featured": true,
       "is_active": true
@@ -2019,7 +4349,7 @@
           "value": "SENBA, BESTEN, CRI, CROMPTON, KIRLOSKAR, SUGUNA, TEXMO, AQUATEX, TARRO, SAMUDRA, V-GUARD, RAMESH, BEST, LAKSHMI, WILO, KSB, LUBI, ALGO"
         }
       ],
-      "image_url": "",
+      "image_url": "/products/dev-engineers-gear-pump-motor.jpg",
       "images": [],
       "is_featured": true,
       "is_active": true
@@ -2060,7 +4390,7 @@
           "value": "SENBA, CROMPTON, KIRLOSKAR, RAMESH, ALGO"
         }
       ],
-      "image_url": "",
+      "image_url": "/products/self-priming-regenerative-domestic-water-pump.jpg",
       "images": [],
       "is_featured": true,
       "is_active": true
@@ -2098,7 +4428,7 @@
           "value": "SENBA, CROMPTON"
         }
       ],
-      "image_url": "",
+      "image_url": "/products/crompton-monobloc-centrifugal-pump.jpg",
       "images": [],
       "is_featured": true,
       "is_active": true
@@ -2153,7 +4483,7 @@
           "value": "SENBA, BESTEN, CRI, CROMPTON, KIRLOSKAR, SUGUNA, TEXMO, AQUATEX, TARRO, SAMUDRA, V-GUARD, RAMESH, BEST, LAKSHMI, ALGO"
         }
       ],
-      "image_url": "",
+      "image_url": "/products/multistage-booster-pump-coupled-motor.jpg",
       "images": [],
       "is_featured": true,
       "is_active": true
@@ -2208,7 +4538,7 @@
           "value": "SENBA, BESTEN, CRI, CROMPTON, KIRLOSKAR, SUGUNA, TEXMO, AQUATEX, TARRO, SAMUDRA, V-GUARD, RAMESH, BEST, LAKSHMI, ALGO"
         }
       ],
-      "image_url": "",
+      "image_url": "/products/stainless-steel-ss304-centrifugal-monobloc-pump.jpg",
       "images": [],
       "is_featured": true,
       "is_active": true
@@ -2263,7 +4593,7 @@
           "value": "SENBA, BESTEN, CRI, CROMPTON, KIRLOSKAR, SUGUNA, TEXMO, AQUATEX, TARRO, SAMUDRA, V-GUARD, RAMESH, BEST, LAKSHMI, ALGO"
         }
       ],
-      "image_url": "",
+      "image_url": "/products/crompton-monobloc-centrifugal-pump.jpg",
       "images": [],
       "is_featured": true,
       "is_active": true
@@ -2318,7 +4648,7 @@
           "value": "SENBA, BESTEN, CRI, CROMPTON, KIRLOSKAR, SUGUNA, TEXMO, AQUATEX, TARRO, SAMUDRA, V-GUARD, RAMESH, BEST, LAKSHMI, ALGO"
         }
       ],
-      "image_url": "",
+      "image_url": "/products/multistage-booster-pump-coupled-motor.jpg",
       "images": [],
       "is_featured": true,
       "is_active": true
@@ -2367,7 +4697,7 @@
           "value": "KIRLOSKAR, CROMPTON, SENBA, SUGUNA, TEXMO, KSB, WILO, LUBI, ALGO"
         }
       ],
-      "image_url": "",
+      "image_url": "/products/crompton-monobloc-centrifugal-pump.jpg",
       "images": [],
       "is_featured": false,
       "is_active": true
@@ -2414,7 +4744,7 @@
           "value": "SENBA, BESTEN, CRI, CROMPTON, RAMESH, SUGUNA, TEXMO, V-GUARD, LAKSHMI, KIRLOSKAR, ALGO"
         }
       ],
-      "image_url": "",
+      "image_url": "/products/heavy-duty-end-suction-bare-shaft-pump.jpg",
       "images": [],
       "is_featured": false,
       "is_active": true
@@ -2461,7 +4791,7 @@
           "value": "SENBA, BESTEN, CRI, CROMPTON, RAMESH, SUGUNA, TEXMO, V-GUARD, LAKSHMI, KIRLOSKAR, ALGO"
         }
       ],
-      "image_url": "",
+      "image_url": "/products/stainless-steel-ss304-centrifugal-monobloc-pump.jpg",
       "images": [],
       "is_featured": false,
       "is_active": true
@@ -2506,7 +4836,7 @@
           "value": "SENBA, SUGUNA, CROMPTON, CRI, TEXMO, V-GUARD, LAKSHMI, ALGO, KIRLOSKAR"
         }
       ],
-      "image_url": "",
+      "image_url": "/products/self-priming-regenerative-domestic-water-pump.jpg",
       "images": [],
       "is_featured": false,
       "is_active": true
@@ -2551,7 +4881,7 @@
           "value": "SENBA, SUGUNA, CROMPTON, CRI, TEXMO, V-GUARD, LAKSHMI, ALGO, KIRLOSKAR"
         }
       ],
-      "image_url": "",
+      "image_url": "/products/crompton-monobloc-centrifugal-pump.jpg",
       "images": [],
       "is_featured": false,
       "is_active": true
@@ -2605,7 +4935,7 @@
           "value": "SENBA, BESTEN, CRI, CROMPTON, KIRLOSKAR, RAMESH, SUGUNA, TEXMO, AQUATEX, TARRO, SAMUDRA, V-GUARD, LAKSHMI, ALGO"
         }
       ],
-      "image_url": "",
+      "image_url": "/products/stainless-steel-ss304-centrifugal-monobloc-pump.jpg",
       "images": [],
       "is_featured": false,
       "is_active": true
@@ -2659,7 +4989,7 @@
           "value": "SENBA, BESTEN, CRI, CROMPTON, KIRLOSKAR, RAMESH, SUGUNA, TEXMO, AQUATEX, TARRO, SAMUDRA, V-GUARD, LAKSHMI, ALGO"
         }
       ],
-      "image_url": "",
+      "image_url": "/products/dev-engineers-gear-pump-motor.jpg",
       "images": [],
       "is_featured": false,
       "is_active": true
@@ -2705,7 +5035,7 @@
           "value": "SENBA, SUGUNA"
         }
       ],
-      "image_url": "",
+      "image_url": "/products/multistage-booster-pump-coupled-motor.jpg",
       "images": [],
       "is_featured": false,
       "is_active": true
@@ -2747,7 +5077,7 @@
           "value": "SENBA, SUGUNA"
         }
       ],
-      "image_url": "",
+      "image_url": "/products/dev-engineers-gear-pump-motor.jpg",
       "images": [],
       "is_featured": false,
       "is_active": true
@@ -2789,7 +5119,7 @@
           "value": "SENBA, SUGUNA"
         }
       ],
-      "image_url": "",
+      "image_url": "/products/crompton-monobloc-centrifugal-pump.jpg",
       "images": [],
       "is_featured": false,
       "is_active": true
@@ -2834,7 +5164,7 @@
           "value": "CROMPTON, KIRLOSKAR, SUGUNA, TEXMO, SENBA"
         }
       ],
-      "image_url": "",
+      "image_url": "/products/dev-engineers-gear-pump-motor.jpg",
       "images": [],
       "is_featured": false,
       "is_active": true
@@ -2893,7 +5223,7 @@
           "value": "SENBA, BESTEN, CRI, CROMPTON, KIRLOSKAR, SUGUNA, TEXMO, AQUATEX, TARRO, SAMUDRA, V-GUARD, RAMESH, BEST, LAKSHMI, WILO, KSB, GRUNDFOS, LUBI, ALGO"
         }
       ],
-      "image_url": "",
+      "image_url": "/products/submersible-pump-thrust-washers.jpg",
       "images": [],
       "is_featured": false,
       "is_active": true
@@ -2952,7 +5282,7 @@
           "value": "SENBA, BESTEN, CRI, CROMPTON, KIRLOSKAR, SUGUNA, TEXMO, AQUATEX, TARRO, SAMUDRA, V-GUARD, RAMESH, BEST, LAKSHMI, WILO, KSB, GRUNDFOS, LUBI, ALGO"
         }
       ],
-      "image_url": "",
+      "image_url": "/products/submersible-borewell-pump-series.jpg",
       "images": [],
       "is_featured": false,
       "is_active": true
@@ -3011,7 +5341,7 @@
           "value": "SENBA, BESTEN, CRI, CROMPTON, KIRLOSKAR, SUGUNA, TEXMO, AQUATEX, TARRO, SAMUDRA, V-GUARD, RAMESH, BEST, LAKSHMI, WILO, KSB, GRUNDFOS, LUBI, ALGO"
         }
       ],
-      "image_url": "",
+      "image_url": "/products/industrial-submersible-pump-range.jpg",
       "images": [],
       "is_featured": false,
       "is_active": true
@@ -3070,7 +5400,7 @@
           "value": "SENBA, BESTEN, CRI, CROMPTON, KIRLOSKAR, SUGUNA, TEXMO, AQUATEX, TARRO, SAMUDRA, V-GUARD, RAMESH, BEST, LAKSHMI, WILO, KSB, GRUNDFOS, LUBI, ALGO"
         }
       ],
-      "image_url": "",
+      "image_url": "/products/submersible-pump-thrust-washers.jpg",
       "images": [],
       "is_featured": false,
       "is_active": true
@@ -3126,7 +5456,7 @@
           "value": "SENBA, BESTEN, CRI, CROMPTON, KIRLOSKAR, SUGUNA, TEXMO, AQUATEX, TARRO, SAMUDRA, LAKSHMI, WILO, KSB, GRUNDFOS, LUBI, ALGO"
         }
       ],
-      "image_url": "",
+      "image_url": "/products/heavy-duty-end-suction-bare-shaft-pump.jpg",
       "images": [],
       "is_featured": false,
       "is_active": true
@@ -3171,7 +5501,7 @@
           "value": "SENBA, BESTEN, RAMESH, BEST, LAKSHMI"
         }
       ],
-      "image_url": "",
+      "image_url": "/products/crompton-monobloc-centrifugal-pump.jpg",
       "images": [],
       "is_featured": false,
       "is_active": true
@@ -3217,7 +5547,7 @@
           "value": "SENBA, BESTEN, RAMESH, BEST, LAKSHMI, CRI"
         }
       ],
-      "image_url": "",
+      "image_url": "/products/heavy-duty-end-suction-bare-shaft-pump.jpg",
       "images": [],
       "is_featured": false,
       "is_active": true
@@ -3266,7 +5596,7 @@
           "value": "SENBA, BESTEN, CRI, V-GUARD, CROMPTON"
         }
       ],
-      "image_url": "",
+      "image_url": "/products/vertical-chemical-sump-pump.png",
       "images": [],
       "is_featured": false,
       "is_active": true
@@ -3309,7 +5639,7 @@
           "value": "SENBA, BEST, CRI"
         }
       ],
-      "image_url": "",
+      "image_url": "/products/heavy-duty-end-suction-bare-shaft-pump.jpg",
       "images": [],
       "is_featured": false,
       "is_active": true
@@ -3355,7 +5685,7 @@
           "value": "SENBA, BEST"
         }
       ],
-      "image_url": "",
+      "image_url": "/products/belt-driven-vacuum-pump-unit.jpg",
       "images": [],
       "is_featured": false,
       "is_active": true
@@ -3390,7 +5720,7 @@
           "value": "AL body"
         }
       ],
-      "image_url": "",
+      "image_url": "/products/crompton-monobloc-centrifugal-pump.jpg",
       "images": [],
       "is_featured": false,
       "is_active": true
@@ -3429,7 +5759,7 @@
           "value": "2 Stage"
         }
       ],
-      "image_url": "",
+      "image_url": "/products/heavy-duty-end-suction-bare-shaft-pump.jpg",
       "images": [],
       "is_featured": false,
       "is_active": true
@@ -3476,7 +5806,7 @@
           "value": "SENBA, CROMPTON, BESTEN"
         }
       ],
-      "image_url": "",
+      "image_url": "/products/self-priming-regenerative-domestic-water-pump.jpg",
       "images": [],
       "is_featured": false,
       "is_active": true
@@ -3523,7 +5853,7 @@
           "value": "SENBA, BESTEN, SUGUNA, BEST, KIRLOSKAR, RAMESH, TEXMO"
         }
       ],
-      "image_url": "",
+      "image_url": "/products/multistage-booster-pump-coupled-motor.jpg",
       "images": [],
       "is_featured": false,
       "is_active": true
@@ -3577,7 +5907,7 @@
           "value": "SENBA, BESTEN, CRI, CROMPTON, KIRLOSKAR, TEXMO, AQUATEX, TARRO, SAMUDRA, RAMESH, SUGUNA, V-GUARD, LAKSHMI, KOEL"
         }
       ],
-      "image_url": "",
+      "image_url": "/products/crompton-monobloc-centrifugal-pump.jpg",
       "images": [],
       "is_featured": false,
       "is_active": true
@@ -3631,7 +5961,7 @@
           "value": "SENBA, CROMPTON, KIRLOSKAR, RAMESH, SUGUNA, TEXMO, AQUATEX, TARRO, SAMUDRA, LAKSHMI"
         }
       ],
-      "image_url": "",
+      "image_url": "/products/multistage-booster-pump-coupled-motor.jpg",
       "images": [],
       "is_featured": false,
       "is_active": true
@@ -3684,7 +6014,7 @@
           "value": "SENBA, BESTEN, SUGUNA, BEST, KIRLOSKAR, TEXMO, AQUATEX, TARRO, SAMUDRA, CROMPTON, RAMESH, CRI, V-GUARD"
         }
       ],
-      "image_url": "",
+      "image_url": "/products/crompton-monobloc-centrifugal-pump.jpg",
       "images": [],
       "is_featured": false,
       "is_active": true
@@ -3737,7 +6067,7 @@
           "value": "SENBA, SUGUNA, BEST, CRI, RAMESH, TEXMO, AQUATEX, TARRO, SAMUDRA"
         }
       ],
-      "image_url": "",
+      "image_url": "/products/industrial-submersible-pump-range.jpg",
       "images": [],
       "is_featured": false,
       "is_active": true
@@ -3783,7 +6113,7 @@
           "value": "SENBA, RAMESH, TEXMO, AQUATEX, TARRO, SAMUDRA"
         }
       ],
-      "image_url": "",
+      "image_url": "/products/multistage-booster-pump-coupled-motor.jpg",
       "images": [],
       "is_featured": false,
       "is_active": true
@@ -3834,7 +6164,7 @@
           "value": "SENBA, RAMESH, CRI, TEXMO, AQUATEX, TARRO, SAMUDRA"
         }
       ],
-      "image_url": "",
+      "image_url": "/products/heavy-duty-end-suction-bare-shaft-pump.jpg",
       "images": [],
       "is_featured": false,
       "is_active": true
@@ -3873,7 +6203,7 @@
           "value": "Multistage"
         }
       ],
-      "image_url": "",
+      "image_url": "/products/crompton-monobloc-centrifugal-pump.jpg",
       "images": [],
       "is_featured": false,
       "is_active": true
@@ -3927,7 +6257,7 @@
           "value": "SENBA, BESTEN, CRI, CROMPTON, ELGI, TEXMO, AQUATEX, TARRO, SAMUDRA, SUGUNA, RAMESH, V-GUARD, LAKSHMI, ALGO"
         }
       ],
-      "image_url": "",
+      "image_url": "/products/submersible-borewell-pump-series.jpg",
       "images": [],
       "is_featured": false,
       "is_active": true
@@ -3981,7 +6311,7 @@
           "value": "SENBA, BESTEN, CRI, CROMPTON, ELGI, TEXMO, AQUATEX, TARRO, SAMUDRA, SUGUNA, RAMESH, V-GUARD, LAKSHMI, ALGO"
         }
       ],
-      "image_url": "",
+      "image_url": "/products/submersible-pump-thrust-washers.jpg",
       "images": [],
       "is_featured": false,
       "is_active": true
@@ -4030,7 +6360,7 @@
           "value": "SENBA, BESTEN, CRI, TEXMO, AQUATEX, TARRO, SAMUDRA, SUGUNA, LAKSHMI"
         }
       ],
-      "image_url": "",
+      "image_url": "/products/submersible-sewage-aerator-pump.jpg",
       "images": [],
       "is_featured": false,
       "is_active": true
@@ -4082,7 +6412,7 @@
           "value": "SENBA, BESTEN, ELGI, TEXMO, AQUATEX, TARRO, SAMUDRA, SUGUNA, RAMESH, V-GUARD, LAKSHMI, ALGO"
         }
       ],
-      "image_url": "",
+      "image_url": "/products/submersible-borewell-pump-series.jpg",
       "images": [],
       "is_featured": false,
       "is_active": true
@@ -4136,7 +6466,7 @@
           "value": "SENBA, BESTEN, CRI, CROMPTON, ELGI, TEXMO, AQUATEX, TARRO, SAMUDRA, SUGUNA, RAMESH, V-GUARD, LAKSHMI, ALGO"
         }
       ],
-      "image_url": "",
+      "image_url": "/products/industrial-submersible-pump-range.jpg",
       "images": [],
       "is_featured": false,
       "is_active": true
@@ -4190,7 +6520,7 @@
           "value": "SENBA, BESTEN, CRI, CROMPTON, ELGI, TEXMO, AQUATEX, TARRO, SAMUDRA, SUGUNA, RAMESH, V-GUARD, LAKSHMI, ALGO"
         }
       ],
-      "image_url": "",
+      "image_url": "/products/vertical-chemical-sump-pump.png",
       "images": [],
       "is_featured": false,
       "is_active": true
@@ -4238,7 +6568,7 @@
           "value": "SENBA, BESTEN, CRI, ELGI, SUGUNA, RAMESH, V-GUARD, LAKSHMI"
         }
       ],
-      "image_url": "",
+      "image_url": "/products/industrial-submersible-pump-range.jpg",
       "images": [],
       "is_featured": false,
       "is_active": true
@@ -4281,7 +6611,7 @@
           "value": "SENBA, SUGUNA, LAKSHMI"
         }
       ],
-      "image_url": "",
+      "image_url": "/products/submersible-borewell-pump-series.jpg",
       "images": [],
       "is_featured": false,
       "is_active": true
@@ -4326,7 +6656,7 @@
           "value": "SENBA, BESTEN, CRI, CROMPTON, V-GUARD"
         }
       ],
-      "image_url": "",
+      "image_url": "/products/industrial-submersible-pump-range.jpg",
       "images": [],
       "is_featured": false,
       "is_active": true
@@ -4370,7 +6700,7 @@
           "value": "SENBA, CRI, CROMPTON, V-GUARD"
         }
       ],
-      "image_url": "",
+      "image_url": "/products/submersible-borewell-pump-series.jpg",
       "images": [],
       "is_featured": false,
       "is_active": true
@@ -4411,7 +6741,7 @@
           "value": "SENBA"
         }
       ],
-      "image_url": "",
+      "image_url": "/products/self-priming-regenerative-domestic-water-pump.jpg",
       "images": [],
       "is_featured": false,
       "is_active": true
@@ -4464,7 +6794,7 @@
           "value": "SENBA, BESTEN, CRI, CROMPTON, KIRLOSKAR, TEXMO, AQUATEX, TARRO, SAMUDRA, RAMESH, SUGUNA, V-GUARD, ALGO"
         }
       ],
-      "image_url": "",
+      "image_url": "/products/submersible-pump-thrust-washers.jpg",
       "images": [],
       "is_featured": false,
       "is_active": true
@@ -4517,7 +6847,7 @@
           "value": "SENBA, BESTEN, CRI, CROMPTON, KIRLOSKAR, TEXMO, AQUATEX, TARRO, SAMUDRA, RAMESH, SUGUNA, V-GUARD, ALGO"
         }
       ],
-      "image_url": "",
+      "image_url": "/products/submersible-borewell-pump-series.jpg",
       "images": [],
       "is_featured": false,
       "is_active": true
@@ -4570,7 +6900,7 @@
           "value": "SENBA, BESTEN, CRI, CROMPTON, KIRLOSKAR, TEXMO, AQUATEX, TARRO, SAMUDRA, RAMESH, SUGUNA, V-GUARD, ALGO"
         }
       ],
-      "image_url": "",
+      "image_url": "/products/submersible-pump-thrust-washers.jpg",
       "images": [],
       "is_featured": false,
       "is_active": true
@@ -4620,7 +6950,7 @@
           "value": "SENBA, CRI, CROMPTON, KIRLOSKAR, TEXMO, AQUATEX, TARRO, SAMUDRA, RAMESH, SUGUNA"
         }
       ],
-      "image_url": "",
+      "image_url": "/products/submersible-borewell-pump-series.jpg",
       "images": [],
       "is_featured": false,
       "is_active": true
@@ -4671,7 +7001,7 @@
           "value": "SENBA, BESTEN, CRI, CROMPTON, KIRLOSKAR, TEXMO, AQUATEX, TARRO, SAMUDRA, RAMESH, SUGUNA"
         }
       ],
-      "image_url": "",
+      "image_url": "/products/industrial-submersible-pump-range.jpg",
       "images": [],
       "is_featured": false,
       "is_active": true
@@ -4714,7 +7044,7 @@
           "value": "SENBA, CROMPTON, KIRLOSKAR"
         }
       ],
-      "image_url": "",
+      "image_url": "/products/submersible-sewage-aerator-pump.jpg",
       "images": [],
       "is_featured": false,
       "is_active": true
@@ -4770,7 +7100,7 @@
           "value": "SENBA, BESTEN, CRI, CROMPTON, KIRLOSKAR, SUGUNA, TEXMO, AQUATEX, TARRO, SAMUDRA, V-GUARD, RAMESH, BEST, LAKSHMI, WILO, KSB, GRUNDFOS, LUBI, CNP, ALGO"
         }
       ],
-      "image_url": "",
+      "image_url": "/products/heavy-duty-triplex-plunger-car-washer-unit.jpg",
       "images": [],
       "is_featured": false,
       "is_active": true
@@ -4826,7 +7156,7 @@
           "value": "SENBA, BESTEN, CRI, CROMPTON, KIRLOSKAR, SUGUNA, TEXMO, AQUATEX, TARRO, SAMUDRA, V-GUARD, RAMESH, BEST, LAKSHMI, WILO, KSB, GRUNDFOS, LUBI, CNP, ALGO"
         }
       ],
-      "image_url": "",
+      "image_url": "/products/btali-pressure-washer-kit-accessories.jpg",
       "images": [],
       "is_featured": false,
       "is_active": true
@@ -4881,7 +7211,7 @@
           "value": "SENBA, BESTEN, CRI, CROMPTON, KIRLOSKAR, TEXMO, AQUATEX, TARRO, SAMUDRA, V-GUARD, RAMESH, BEST, LAKSHMI, WILO, KSB, GRUNDFOS, LUBI, CNP, ALGO"
         }
       ],
-      "image_url": "",
+      "image_url": "/products/btali-portable-high-pressure-washer.jpg",
       "images": [],
       "is_featured": false,
       "is_active": true
@@ -4927,7 +7257,7 @@
           "value": "SENBA, BESTEN, RAMESH, BEST, LAKSHMI, WILO, GRUNDFOS, LUBI, CNP, ALGO"
         }
       ],
-      "image_url": "",
+      "image_url": "/products/heavy-duty-triplex-plunger-car-washer-unit.jpg",
       "images": [],
       "is_featured": false,
       "is_active": true
@@ -4965,7 +7295,7 @@
           "value": "SENBA, BTALI, V-GUARD, BOSCH, KARCHER, CROMPTON"
         }
       ],
-      "image_url": "",
+      "image_url": "/products/hydro-pneumatic-pressure-tank.png",
       "images": [],
       "is_featured": false,
       "is_active": true
@@ -5003,7 +7333,7 @@
           "value": "SENBA, BTALI, CROMPTON, SUGUNA, V-GUARD, KIRLOSKAR"
         }
       ],
-      "image_url": "",
+      "image_url": "/products/self-priming-regenerative-domestic-water-pump.jpg",
       "images": [],
       "is_featured": false,
       "is_active": true
@@ -5047,7 +7377,7 @@
           "value": "SENBA, ALGO, KIRLOSKAR, CNP"
         }
       ],
-      "image_url": "",
+      "image_url": "/products/crompton-monobloc-centrifugal-pump.jpg",
       "images": [],
       "is_featured": false,
       "is_active": true
@@ -5092,7 +7422,7 @@
           "value": "SENBA, ALGO, KIRLOSKAR, CRI, CNP"
         }
       ],
-      "image_url": "",
+      "image_url": "/products/dev-engineers-gear-pump-motor.jpg",
       "images": [],
       "is_featured": false,
       "is_active": true
@@ -5136,7 +7466,7 @@
           "value": "SENBA, ALGO, KIRLOSKAR, CNP"
         }
       ],
-      "image_url": "",
+      "image_url": "/products/self-priming-regenerative-domestic-water-pump.jpg",
       "images": [],
       "is_featured": false,
       "is_active": true
@@ -5180,7 +7510,7 @@
           "value": "SENBA, ALGO, KIRLOSKAR, CNP"
         }
       ],
-      "image_url": "",
+      "image_url": "/products/crompton-monobloc-centrifugal-pump.jpg",
       "images": [],
       "is_featured": false,
       "is_active": true
@@ -5225,7 +7555,7 @@
           "value": "ALGO, KIRLOSKAR, CNP, SENBA, LUBI"
         }
       ],
-      "image_url": "",
+      "image_url": "/products/floating-submersible-surface-aerator-pump.png",
       "images": [],
       "is_featured": false,
       "is_active": true
@@ -5269,7 +7599,7 @@
           "value": "CRI, KIRLOSKAR, LUBI, CNP, ADELENO, GENVIK, ALGO, GRUNDFOS"
         }
       ],
-      "image_url": "",
+      "image_url": "/products/hydro-pneumatic-pressure-tank.png",
       "images": [],
       "is_featured": false,
       "is_active": true
@@ -5318,7 +7648,7 @@
           "value": "SENBA, BESTEN, CRI, CROMPTON, KIRLOSKAR, RAMESH, TEXMO, AQUATEX, TARRO, SAMUDRA, SUGUNA, LAKSHMI, ALGO, CNP, KSB, WILO, GRUNDFOS"
         }
       ],
-      "image_url": "",
+      "image_url": "/products/industrial-submersible-pump-range.jpg",
       "images": [],
       "is_featured": false,
       "is_active": true
@@ -5355,7 +7685,7 @@
           "value": "KIRLOSKAR"
         }
       ],
-      "image_url": "",
+      "image_url": "/products/belt-driven-vacuum-pump-unit.jpg",
       "images": [],
       "is_featured": false,
       "is_active": true
@@ -5397,7 +7727,7 @@
           "value": "KIRLOSKAR, ALGO, KSB, WILO, SUGUNA, LUBI"
         }
       ],
-      "image_url": "",
+      "image_url": "/products/multistage-booster-pump-coupled-motor.jpg",
       "images": [],
       "is_featured": false,
       "is_active": true
@@ -5435,7 +7765,7 @@
           "value": "RAJAMANNE, SENBA"
         }
       ],
-      "image_url": "",
+      "image_url": "/products/lubi-vertical-coolant-immersion-pump.jpg",
       "images": [],
       "is_featured": false,
       "is_active": true
@@ -5475,7 +7805,7 @@
           "value": "MILTONROY, LUBI, SENBA, ALGO"
         }
       ],
-      "image_url": "",
+      "image_url": "/products/submersible-borewell-pump-series.jpg",
       "images": [],
       "is_featured": false,
       "is_active": true
@@ -5517,7 +7847,7 @@
           "value": "KIRLOSKAR, CROMPTON, V-GUARD, ALGO, CRI, SENBA"
         }
       ],
-      "image_url": "",
+      "image_url": "/products/self-priming-regenerative-domestic-water-pump.jpg",
       "images": [],
       "is_featured": false,
       "is_active": true
@@ -5573,7 +7903,7 @@
           "value": "SENBA, BESTEN, CRI, CROMPTON, RAMESH, TEXMO, AQUATEX, TARRO, SAMUDRA, KIRLOSKAR, V-GUARD, FALCON, LAKSHMI, LUBI, GRUNDFOS, BTALI"
         }
       ],
-      "image_url": "",
+      "image_url": "/products/submersible-pump-thrust-washers.jpg",
       "images": [],
       "is_featured": false,
       "is_active": true
@@ -5621,7 +7951,7 @@
           "value": "CROMPTON, V-GUARD, KIRLOSKAR, LUBI, CRI, GRUNDFOS, FALCON, SENBA"
         }
       ],
-      "image_url": "",
+      "image_url": "/products/submersible-borewell-pump-series.jpg",
       "images": [],
       "is_featured": false,
       "is_active": true
@@ -5666,7 +7996,7 @@
           "value": "SENBA, V-GUARD, CRI, CROMPTON, KIRLOSKAR, FALCON, LUBI, ALGO, GRUNDFOS"
         }
       ],
-      "image_url": "",
+      "image_url": "/products/lubi-vertical-coolant-immersion-pump.jpg",
       "images": [],
       "is_featured": false,
       "is_active": true
@@ -5710,7 +8040,7 @@
           "value": "CRI, CROMPTON, KIRLOSKAR, FALCON, GRUNDFOS, LUBI, ALGO, SENBA"
         }
       ],
-      "image_url": "",
+      "image_url": "/products/submersible-pump-thrust-washers.jpg",
       "images": [],
       "is_featured": false,
       "is_active": true
@@ -5754,7 +8084,7 @@
           "value": "SENBA, CRI, CROMPTON, KIRLOSKAR, SUGUNA, V-GUARD, ALGO, LAKSHMI"
         }
       ],
-      "image_url": "",
+      "image_url": "/products/stainless-steel-ss304-centrifugal-monobloc-pump.jpg",
       "images": [],
       "is_featured": false,
       "is_active": true
@@ -5798,7 +8128,7 @@
           "value": "SENBA, CRI, CROMPTON, KIRLOSKAR, SUGUNA, V-GUARD, ALGO, LAKSHMI"
         }
       ],
-      "image_url": "",
+      "image_url": "/products/heavy-duty-end-suction-bare-shaft-pump.jpg",
       "images": [],
       "is_featured": false,
       "is_active": true
@@ -5838,7 +8168,7 @@
           "value": "KIRLOSKAR, POINT, LUBI, CROMPTON"
         }
       ],
-      "image_url": "",
+      "image_url": "/products/multistage-booster-pump-coupled-motor.jpg",
       "images": [],
       "is_featured": false,
       "is_active": true
@@ -5878,7 +8208,7 @@
           "value": "SENBA, KIRLOSKAR, CROMPTON, LUBI"
         }
       ],
-      "image_url": "",
+      "image_url": "/products/heavy-duty-end-suction-bare-shaft-pump.jpg",
       "images": [],
       "is_featured": false,
       "is_active": true
@@ -5909,7 +8239,7 @@
           "value": "As per customer requirement"
         }
       ],
-      "image_url": "",
+      "image_url": "/products/hydro-pneumatic-pressure-tank.png",
       "images": [],
       "is_featured": false,
       "is_active": true
@@ -5940,7 +8270,7 @@
           "value": "As per customer requirement"
         }
       ],
-      "image_url": "",
+      "image_url": "/products/self-priming-regenerative-domestic-water-pump.jpg",
       "images": [],
       "is_featured": false,
       "is_active": true
@@ -5971,7 +8301,7 @@
           "value": "As per customer requirement"
         }
       ],
-      "image_url": "",
+      "image_url": "/products/submersible-pump-thrust-washers.jpg",
       "images": [],
       "is_featured": false,
       "is_active": true
@@ -6002,7 +8332,7 @@
           "value": "As per customer requirement"
         }
       ],
-      "image_url": "",
+      "image_url": "/products/multistage-booster-pump-coupled-motor.jpg",
       "images": [],
       "is_featured": false,
       "is_active": true
@@ -6033,7 +8363,7 @@
           "value": "As per customer requirement"
         }
       ],
-      "image_url": "",
+      "image_url": "/products/hydro-pneumatic-pressure-tank.png",
       "images": [],
       "is_featured": false,
       "is_active": true
@@ -6064,7 +8394,7 @@
           "value": "As per customer requirement"
         }
       ],
-      "image_url": "",
+      "image_url": "/products/industrial-submersible-pump-range.jpg",
       "images": [],
       "is_featured": false,
       "is_active": true
@@ -6109,7 +8439,7 @@
           "value": "SENBA, HONDA, KIRLOSKAR, CRI, ALGO"
         }
       ],
-      "image_url": "",
+      "image_url": "/products/honda-umk435-brush-cutter-engine.jpg",
       "images": [],
       "is_featured": false,
       "is_active": true
@@ -6156,7 +8486,7 @@
           "value": "SENBA, KIRLOSKAR, FIELD MARSHAL, FIELD SHAKTHI, USHA, GRAVES, KOEL"
         }
       ],
-      "image_url": "",
+      "image_url": "/products/rajlaxmi-bench-grinder-polisher.jpg",
       "images": [],
       "is_featured": false,
       "is_active": true
@@ -6207,7 +8537,7 @@
           "value": "SENBA, BTALI, SUGUNA, AEC, MEC, PREMIER, ELGI"
         }
       ],
-      "image_url": "",
+      "image_url": "/products/btali-oil-free-silent-air-compressor.jpg",
       "images": [],
       "is_featured": false,
       "is_active": true
@@ -6258,7 +8588,7 @@
           "value": "SENBA, BTALI, SUGUNA, AEC, MEC, PREMIER, ELGI"
         }
       ],
-      "image_url": "",
+      "image_url": "/products/suguna-pneumatics-air-compressor.jpg",
       "images": [],
       "is_featured": false,
       "is_active": true
@@ -6304,7 +8634,7 @@
           "value": "SENBA, LAKSHMI, SUGUNA, CROMPTON, V-GUARD, LHP"
         }
       ],
-      "image_url": "",
+      "image_url": "/products/impel-flange-mounted-electric-motor.png",
       "images": [],
       "is_featured": false,
       "is_active": true
@@ -6354,7 +8684,7 @@
           "value": "ABB, BHARATH BIJILEE, CROMPTON, KIRLOSKAR, SIEMENS, HINDUSTAN, MARATHON, HAVELLS, SENBA, LAKSHMI"
         }
       ],
-      "image_url": "",
+      "image_url": "/products/impel-flange-mounted-electric-motor.png",
       "images": [],
       "is_featured": false,
       "is_active": true
@@ -6392,7 +8722,7 @@
           "value": "BONFIGLIOLI, PREMIER, FENNER, SENBA, ABB, SIEMENS"
         }
       ],
-      "image_url": "",
+      "image_url": "/products/waterflo-cpvc-pipes-fittings-range.jpg",
       "images": [],
       "is_featured": false,
       "is_active": true
@@ -6430,7 +8760,7 @@
           "value": "BONFIGLIOLI, PREMIER, FENNER, SENBA, ABB, SIEMENS"
         }
       ],
-      "image_url": "",
+      "image_url": "/products/borewell-column-pipe-clamps.jpg",
       "images": [],
       "is_featured": false,
       "is_active": true
@@ -6467,7 +8797,7 @@
           "value": "CROMPTON"
         }
       ],
-      "image_url": "",
+      "image_url": "/products/crompton-high-speed-ceiling-fan.jpg",
       "images": [],
       "is_featured": false,
       "is_active": true
@@ -6505,7 +8835,7 @@
           "value": "SUGUNA, SENBA"
         }
       ],
-      "image_url": "",
+      "image_url": "/products/rajlaxmi-bench-grinder-polisher.jpg",
       "images": [],
       "is_featured": false,
       "is_active": true
@@ -6543,7 +8873,7 @@
           "value": "SUGUNA, SENBA"
         }
       ],
-      "image_url": "",
+      "image_url": "/products/honda-umk435-brush-cutter-engine.jpg",
       "images": [],
       "is_featured": false,
       "is_active": true
@@ -6580,7 +8910,7 @@
           "value": "SUGUNA"
         }
       ],
-      "image_url": "",
+      "image_url": "/products/danfoss-kp36-industrial-pressure-switch.jpg",
       "images": [],
       "is_featured": false,
       "is_active": true
@@ -6622,7 +8952,7 @@
           "value": "HONDA, SENBA"
         }
       ],
-      "image_url": "",
+      "image_url": "/products/hydro-pneumatic-pressure-tank.png",
       "images": [],
       "is_featured": false,
       "is_active": true
@@ -6664,7 +8994,7 @@
           "value": "KIRLOSKAR, SENBA"
         }
       ],
-      "image_url": "",
+      "image_url": "/products/braided-pvc-delivery-hose-pipe.jpg",
       "images": [],
       "is_featured": false,
       "is_active": true
@@ -6703,7 +9033,7 @@
           "value": "BOSCH, DEWALT, STANLEY, HIKOKIO, POLYMAK, MAKITA, RALLI WOLF"
         }
       ],
-      "image_url": "",
+      "image_url": "/products/danfoss-kp36-industrial-pressure-switch.jpg",
       "images": [],
       "is_featured": false,
       "is_active": true
@@ -6742,7 +9072,7 @@
           "value": "BOSCH, DEWALT, STANLEY, HIKOKIO, POLYMAK, MAKITA, RALLI WOLF"
         }
       ],
-      "image_url": "",
+      "image_url": "/products/lifan-petrol-engine-driven-concrete-vibrator.png",
       "images": [],
       "is_featured": false,
       "is_active": true
@@ -6781,7 +9111,7 @@
           "value": "BOSCH, DEWALT, STANLEY, HIKOKIO, POLYMAK, MAKITA, RALLI WOLF"
         }
       ],
-      "image_url": "",
+      "image_url": "/products/danfoss-kp36-industrial-pressure-switch.jpg",
       "images": [],
       "is_featured": false,
       "is_active": true
@@ -6820,7 +9150,7 @@
           "value": "BOSCH, DEWALT, STANLEY, HIKOKIO, POLYMAK, MAKITA, RALLI WOLF"
         }
       ],
-      "image_url": "",
+      "image_url": "/products/honda-umk435-brush-cutter-engine.jpg",
       "images": [],
       "is_featured": false,
       "is_active": true
@@ -6859,7 +9189,7 @@
           "value": "BOSCH, DEWALT, STANLEY, HIKOKIO, POLYMAK, MAKITA, RALLI WOLF"
         }
       ],
-      "image_url": "",
+      "image_url": "/products/honda-umk435-brush-cutter-engine.jpg",
       "images": [],
       "is_featured": false,
       "is_active": true
@@ -6898,7 +9228,7 @@
           "value": "BOSCH, DEWALT, STANLEY, HIKOKIO, POLYMAK, MAKITA, RALLI WOLF"
         }
       ],
-      "image_url": "",
+      "image_url": "/products/lifan-petrol-engine-driven-concrete-vibrator.png",
       "images": [],
       "is_featured": false,
       "is_active": true
@@ -6937,7 +9267,7 @@
           "value": "BOSCH, DEWALT, STANLEY, HIKOKIO, POLYMAK, MAKITA, RALLI WOLF"
         }
       ],
-      "image_url": "",
+      "image_url": "/products/danfoss-kp36-industrial-pressure-switch.jpg",
       "images": [],
       "is_featured": false,
       "is_active": true
@@ -6976,7 +9306,7 @@
           "value": "BOSCH, DEWALT, STANLEY, HIKOKIO, POLYMAK, MAKITA, RALLI WOLF"
         }
       ],
-      "image_url": "",
+      "image_url": "/products/honda-umk435-brush-cutter-engine.jpg",
       "images": [],
       "is_featured": false,
       "is_active": true
@@ -7015,7 +9345,7 @@
           "value": "BOSCH, DEWALT, STANLEY, HIKOKIO, POLYMAK, MAKITA, RALLI WOLF"
         }
       ],
-      "image_url": "",
+      "image_url": "/products/lifan-petrol-engine-driven-concrete-vibrator.png",
       "images": [],
       "is_featured": false,
       "is_active": true
@@ -7054,7 +9384,7 @@
           "value": "BOSCH, DEWALT, STANLEY, HIKOKIO, POLYMAK, MAKITA, RALLI WOLF"
         }
       ],
-      "image_url": "",
+      "image_url": "/products/honda-umk435-brush-cutter-engine.jpg",
       "images": [],
       "is_featured": false,
       "is_active": true
@@ -7093,7 +9423,7 @@
           "value": "BOSCH, DEWALT, STANLEY, HIKOKIO, POLYMAK, MAKITA, RALLI WOLF"
         }
       ],
-      "image_url": "",
+      "image_url": "/products/honda-umk435-brush-cutter-engine.jpg",
       "images": [],
       "is_featured": false,
       "is_active": true
@@ -7131,7 +9461,7 @@
           "value": "ASTRAL, FINOLEX, PRINCE, ASHIRVAD, SUPREME, STAR"
         }
       ],
-      "image_url": "",
+      "image_url": "/products/hydro-pneumatic-pressure-tank.png",
       "images": [],
       "is_featured": false,
       "is_active": true
@@ -7169,7 +9499,7 @@
           "value": "ASTRAL, FINOLEX, PRINCE, ASHIRVAD, SUPREME, STAR"
         }
       ],
-      "image_url": "",
+      "image_url": "/products/waterflo-cpvc-pipes-fittings-range.jpg",
       "images": [],
       "is_featured": false,
       "is_active": true
@@ -7207,7 +9537,7 @@
           "value": "ASTRAL, FINOLEX, PRINCE, ASHIRVAD, SUPREME, STAR"
         }
       ],
-      "image_url": "",
+      "image_url": "/products/canvas-rrl-fire-delivery-hose-roll.jpg",
       "images": [],
       "is_featured": false,
       "is_active": true
@@ -7245,7 +9575,7 @@
           "value": "ASTRAL, FINOLEX, PRINCE, ASHIRVAD, SUPREME, STAR"
         }
       ],
-      "image_url": "",
+      "image_url": "/products/supreme-submersible-borewell-upvc-column-pipes.jpg",
       "images": [],
       "is_featured": false,
       "is_active": true
@@ -7283,7 +9613,7 @@
           "value": "ASTRAL, FINOLEX, PRINCE, ASHIRVAD, SUPREME, STAR"
         }
       ],
-      "image_url": "",
+      "image_url": "/products/cast-iron-wafer-butterfly-valve.jpg",
       "images": [],
       "is_featured": false,
       "is_active": true
@@ -7321,7 +9651,7 @@
           "value": "ASTRAL, FINOLEX, PRINCE, ASHIRVAD, SUPREME, STAR"
         }
       ],
-      "image_url": "",
+      "image_url": "/products/waterflo-cpvc-pipes-fittings-range.jpg",
       "images": [],
       "is_featured": false,
       "is_active": true
@@ -7359,7 +9689,7 @@
           "value": "RELIANCE, JANANI, SUPREME, SUPER FLEX, ALPHA, GODAVARI"
         }
       ],
-      "image_url": "",
+      "image_url": "/products/supreme-submersible-borewell-upvc-column-pipes.jpg",
       "images": [],
       "is_featured": false,
       "is_active": true
@@ -7392,7 +9722,7 @@
           "value": "KAVERI"
         }
       ],
-      "image_url": "",
+      "image_url": "/products/borewell-column-pipe-clamps.jpg",
       "images": [],
       "is_featured": false,
       "is_active": true
@@ -7425,7 +9755,7 @@
           "value": "ALPHA"
         }
       ],
-      "image_url": "",
+      "image_url": "/products/braided-pvc-delivery-hose-pipe.jpg",
       "images": [],
       "is_featured": false,
       "is_active": true
@@ -7451,7 +9781,7 @@
       "brands": "",
       "brand_list": [],
       "specifications": [],
-      "image_url": "",
+      "image_url": "/products/canvas-rrl-fire-delivery-hose-roll.jpg",
       "images": [],
       "is_featured": false,
       "is_active": true
@@ -7484,7 +9814,7 @@
           "value": "SENBA"
         }
       ],
-      "image_url": "",
+      "image_url": "/products/supreme-submersible-borewell-upvc-column-pipes.jpg",
       "images": [],
       "is_featured": false,
       "is_active": true
@@ -7517,7 +9847,7 @@
           "value": "SENBA"
         }
       ],
-      "image_url": "",
+      "image_url": "/products/waterflo-cpvc-pipes-fittings-range.jpg",
       "images": [],
       "is_featured": false,
       "is_active": true
@@ -7551,7 +9881,7 @@
           "value": "SKY, APOLLO"
         }
       ],
-      "image_url": "",
+      "image_url": "/products/canvas-rrl-fire-delivery-hose-roll.jpg",
       "images": [],
       "is_featured": false,
       "is_active": true
@@ -7577,7 +9907,7 @@
       "brands": "",
       "brand_list": [],
       "specifications": [],
-      "image_url": "",
+      "image_url": "/products/cast-iron-wafer-butterfly-valve.jpg",
       "images": [],
       "is_featured": false,
       "is_active": true
@@ -7610,7 +9940,7 @@
           "value": "SENBA"
         }
       ],
-      "image_url": "",
+      "image_url": "/products/braided-pvc-delivery-hose-pipe.jpg",
       "images": [],
       "is_featured": false,
       "is_active": true
@@ -7643,7 +9973,7 @@
           "value": "SENBA"
         }
       ],
-      "image_url": "",
+      "image_url": "/products/cast-iron-wafer-butterfly-valve.jpg",
       "images": [],
       "is_featured": false,
       "is_active": true
@@ -7676,7 +10006,7 @@
           "value": "SENBA"
         }
       ],
-      "image_url": "",
+      "image_url": "/products/hydro-pneumatic-pressure-tank.png",
       "images": [],
       "is_featured": false,
       "is_active": true
@@ -7710,7 +10040,7 @@
           "value": "ZOLOTO, KIRLOSKAR"
         }
       ],
-      "image_url": "",
+      "image_url": "/products/supreme-submersible-borewell-upvc-column-pipes.jpg",
       "images": [],
       "is_featured": false,
       "is_active": true
@@ -7736,7 +10066,7 @@
       "brands": "",
       "brand_list": [],
       "specifications": [],
-      "image_url": "",
+      "image_url": "/products/hydro-pneumatic-pressure-tank.png",
       "images": [],
       "is_featured": false,
       "is_active": true
@@ -7769,7 +10099,7 @@
           "value": "KRINTI"
         }
       ],
-      "image_url": "",
+      "image_url": "/products/hydro-pneumatic-pressure-tank.png",
       "images": [],
       "is_featured": false,
       "is_active": true
@@ -7806,7 +10136,7 @@
           "value": "PARRYWARE, HINDWARE, JAQUAR, WATERMAN, METRO"
         }
       ],
-      "image_url": "",
+      "image_url": "/products/braided-pvc-delivery-hose-pipe.jpg",
       "images": [],
       "is_featured": false,
       "is_active": true
@@ -7843,7 +10173,7 @@
           "value": "PARRYWARE, HINDWARE, JAQUAR, WATERMAN, METRO"
         }
       ],
-      "image_url": "",
+      "image_url": "/products/braided-pvc-delivery-hose-pipe.jpg",
       "images": [],
       "is_featured": false,
       "is_active": true
@@ -7880,7 +10210,7 @@
           "value": "PARRYWARE, HINDWARE, JAQUAR, WATERMAN, METRO"
         }
       ],
-      "image_url": "",
+      "image_url": "/products/cast-iron-wafer-butterfly-valve.jpg",
       "images": [],
       "is_featured": false,
       "is_active": true
@@ -7917,7 +10247,7 @@
           "value": "PARRYWARE, HINDWARE, JAQUAR, WATERMAN, METRO"
         }
       ],
-      "image_url": "",
+      "image_url": "/products/supreme-submersible-borewell-upvc-column-pipes.jpg",
       "images": [],
       "is_featured": false,
       "is_active": true
@@ -7954,7 +10284,7 @@
           "value": "PARRYWARE, HINDWARE, JAQUAR, WATERMAN, METRO"
         }
       ],
-      "image_url": "",
+      "image_url": "/products/hydro-pneumatic-pressure-tank.png",
       "images": [],
       "is_featured": false,
       "is_active": true
@@ -7991,7 +10321,7 @@
           "value": "PARRYWARE, HINDWARE, JAQUAR, WATERMAN, METRO"
         }
       ],
-      "image_url": "",
+      "image_url": "/products/borewell-column-pipe-clamps.jpg",
       "images": [],
       "is_featured": false,
       "is_active": true
@@ -8028,7 +10358,7 @@
           "value": "PARRYWARE, HINDWARE, JAQUAR, WATERMAN, METRO"
         }
       ],
-      "image_url": "",
+      "image_url": "/products/supreme-submersible-borewell-upvc-column-pipes.jpg",
       "images": [],
       "is_featured": false,
       "is_active": true
@@ -8065,7 +10395,7 @@
           "value": "PARRYWARE, HINDWARE, JAQUAR, WATERMAN, METRO"
         }
       ],
-      "image_url": "",
+      "image_url": "/products/waterflo-cpvc-pipes-fittings-range.jpg",
       "images": [],
       "is_featured": false,
       "is_active": true
@@ -8102,7 +10432,7 @@
           "value": "PARRYWARE, HINDWARE, JAQUAR, WATERMAN, METRO"
         }
       ],
-      "image_url": "",
+      "image_url": "/products/supreme-submersible-borewell-upvc-column-pipes.jpg",
       "images": [],
       "is_featured": false,
       "is_active": true
@@ -8139,7 +10469,7 @@
           "value": "PARRYWARE, HINDWARE, JAQUAR, WATERMAN, METRO"
         }
       ],
-      "image_url": "",
+      "image_url": "/products/borewell-column-pipe-clamps.jpg",
       "images": [],
       "is_featured": false,
       "is_active": true
@@ -8176,7 +10506,7 @@
           "value": "PARRYWARE, HINDWARE, JAQUAR, WATERMAN, METRO"
         }
       ],
-      "image_url": "",
+      "image_url": "/products/canvas-rrl-fire-delivery-hose-roll.jpg",
       "images": [],
       "is_featured": false,
       "is_active": true
@@ -8213,7 +10543,7 @@
           "value": "PARRYWARE, HINDWARE, JAQUAR, WATERMAN, METRO"
         }
       ],
-      "image_url": "",
+      "image_url": "/products/canvas-rrl-fire-delivery-hose-roll.jpg",
       "images": [],
       "is_featured": false,
       "is_active": true
@@ -8250,7 +10580,7 @@
           "value": "GLOBAL, TURBO PRESS, SENBA, LAKSHMI, BTALI"
         }
       ],
-      "image_url": "",
+      "image_url": "/products/cast-iron-wafer-butterfly-valve.jpg",
       "images": [],
       "is_featured": false,
       "is_active": true
@@ -8288,7 +10618,7 @@
           "value": "DANFOS, CROMPTON, CRI, BTALI, ALGO, SENBA"
         }
       ],
-      "image_url": "",
+      "image_url": "/products/canvas-rrl-fire-delivery-hose-roll.jpg",
       "images": [],
       "is_featured": false,
       "is_active": true
@@ -8325,7 +10655,7 @@
           "value": "SINTEX, SUPREME, ASHIRVAD, GANGA, SENBA"
         }
       ],
-      "image_url": "",
+      "image_url": "/products/canvas-rrl-fire-delivery-hose-roll.jpg",
       "images": [],
       "is_featured": false,
       "is_active": true
@@ -8361,7 +10691,7 @@
           "value": "SINTEX, SUPREME, ASHIRVAD, SENBA"
         }
       ],
-      "image_url": "",
+      "image_url": "/products/braided-pvc-delivery-hose-pipe.jpg",
       "images": [],
       "is_featured": false,
       "is_active": true
@@ -8395,7 +10725,7 @@
           "value": "SINTEX, SENBA"
         }
       ],
-      "image_url": "",
+      "image_url": "/products/canvas-rrl-fire-delivery-hose-roll.jpg",
       "images": [],
       "is_featured": false,
       "is_active": true
@@ -8429,7 +10759,7 @@
           "value": "SINTEX, SENBA"
         }
       ],
-      "image_url": "",
+      "image_url": "/products/supreme-submersible-borewell-upvc-column-pipes.jpg",
       "images": [],
       "is_featured": false,
       "is_active": true
@@ -8468,7 +10798,7 @@
           "value": "PHILIPS, CROMPTON, SURYA, SYSKA LED, SENBA, HAVELLS, HIFI"
         }
       ],
-      "image_url": "",
+      "image_url": "/products/canvas-rrl-fire-delivery-hose-roll.jpg",
       "images": [],
       "is_featured": false,
       "is_active": true
@@ -8507,7 +10837,7 @@
           "value": "PHILIPS, CROMPTON, ORBIT, SYSKA LED, SENBA, HAVELLS, HIFI"
         }
       ],
-      "image_url": "",
+      "image_url": "/products/supreme-submersible-borewell-upvc-column-pipes.jpg",
       "images": [],
       "is_featured": false,
       "is_active": true
@@ -8545,7 +10875,7 @@
           "value": "PHILIPS, CROMPTON, ORBIT, SYSKA LED, SENBA, HAVELLS"
         }
       ],
-      "image_url": "",
+      "image_url": "/products/cast-iron-wafer-butterfly-valve.jpg",
       "images": [],
       "is_featured": false,
       "is_active": true
@@ -8586,7 +10916,7 @@
           "value": "ORBIT, FYBROS, FINOLEX, POLYCAB, RR CABLE, POLYDAX, GREAT WHITE, HILLS, V-GUARD"
         }
       ],
-      "image_url": "",
+      "image_url": "/products/submersible-pump-thrust-washers.jpg",
       "images": [],
       "is_featured": false,
       "is_active": true
@@ -8627,7 +10957,7 @@
           "value": "ANCHOR, ROMA, GM, HAVELLS, HIFI, FYBROS, ORBIT, HELLO, V-GUARD"
         }
       ],
-      "image_url": "",
+      "image_url": "/products/crompton-high-speed-ceiling-fan.jpg",
       "images": [],
       "is_featured": false,
       "is_active": true
@@ -8673,7 +11003,7 @@
           "value": "ANCHOR, ROMA, HAVELLS, HIFI, ORBIT, V-GUARD, HELLO, L&T, SIEMENS, C&S, SCHNEIDER, BCH, ABB, LEGRAND"
         }
       ],
-      "image_url": "",
+      "image_url": "/products/crompton-high-speed-ceiling-fan.jpg",
       "images": [],
       "is_featured": false,
       "is_active": true
@@ -8715,7 +11045,7 @@
           "value": "CROMPTON, V-GUARD, CRI, AMBILIN, AQUATEX, SENBA, BCH, L&T, SIEMENS, C&S"
         }
       ],
-      "image_url": "",
+      "image_url": "/products/heavy-duty-wall-mounting-fan.jpg",
       "images": [],
       "is_featured": false,
       "is_active": true
@@ -8749,7 +11079,7 @@
           "value": "SENBA, AMBILIN"
         }
       ],
-      "image_url": "",
+      "image_url": "/products/heavy-duty-wall-mounting-fan.jpg",
       "images": [],
       "is_featured": false,
       "is_active": true
@@ -8787,7 +11117,7 @@
           "value": "CROMPTON, V-GUARD, VENUS, RACOLD, HAIER, PARRYWARE"
         }
       ],
-      "image_url": "",
+      "image_url": "/products/heavy-duty-exhaust-fan.jpg",
       "images": [],
       "is_featured": false,
       "is_active": true
@@ -8830,7 +11160,7 @@
           "value": "CROMPTON, L&T, MEX, MILLBORN, BCH, C&S, SENBA, UNITEX, SIEMENS, ABB, SCHNEIDER"
         }
       ],
-      "image_url": "",
+      "image_url": "/products/heavy-duty-wall-mounting-fan.jpg",
       "images": [],
       "is_featured": false,
       "is_active": true
@@ -8869,7 +11199,7 @@
           "value": "CROMPTON, ATOMBERG, V-GUARD, USHA, BAJAJ, REMI, ORIENT"
         }
       ],
-      "image_url": "",
+      "image_url": "/products/almonard-industrial-pedestal-fan.jpg",
       "images": [],
       "is_featured": false,
       "is_active": true
@@ -8904,7 +11234,7 @@
           "value": "CROMPTON, ALMONARD, V-GUARD"
         }
       ],
-      "image_url": "",
+      "image_url": "/products/crompton-high-speed-ceiling-fan.jpg",
       "images": [],
       "is_featured": false,
       "is_active": true
@@ -8937,7 +11267,7 @@
           "value": "ALMONARD"
         }
       ],
-      "image_url": "",
+      "image_url": "/products/almonard-industrial-pedestal-fan.jpg",
       "images": [],
       "is_featured": false,
       "is_active": true
@@ -8971,7 +11301,7 @@
           "value": "ALMONARD, CROMPTON"
         }
       ],
-      "image_url": "",
+      "image_url": "/products/heavy-duty-exhaust-fan.jpg",
       "images": [],
       "is_featured": false,
       "is_active": true
@@ -9006,7 +11336,7 @@
           "value": "ALMONARD, CROMPTON, HAVELLS"
         }
       ],
-      "image_url": "",
+      "image_url": "/products/heavy-duty-exhaust-fan.jpg",
       "images": [],
       "is_featured": false,
       "is_active": true
@@ -9039,7 +11369,7 @@
           "value": "ALMONARD"
         }
       ],
-      "image_url": "",
+      "image_url": "/products/almonard-industrial-pedestal-fan.jpg",
       "images": [],
       "is_featured": false,
       "is_active": true
@@ -9073,7 +11403,7 @@
           "value": "ALMONARD, CROMPTON"
         }
       ],
-      "image_url": "",
+      "image_url": "/products/almonard-airstorm-wall-fan.jpg",
       "images": [],
       "is_featured": false,
       "is_active": true
@@ -9106,7 +11436,7 @@
           "value": "ALMONARD"
         }
       ],
-      "image_url": "",
+      "image_url": "/products/crompton-high-speed-ceiling-fan.jpg",
       "images": [],
       "is_featured": false,
       "is_active": true
@@ -9139,7 +11469,7 @@
           "value": "V-GUARD"
         }
       ],
-      "image_url": "",
+      "image_url": "/products/almonard-industrial-pedestal-fan.jpg",
       "images": [],
       "is_featured": false,
       "is_active": true
