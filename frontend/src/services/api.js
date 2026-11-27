@@ -12,7 +12,18 @@ const apiOrigin = API_BASE_URL === '/api' ? '' : API_BASE_URL.replace(/\/api$/, 
 export const assetURL = (value) => {
   if (!value) return '';
   if (/^https?:\/\//i.test(value) || value.startsWith('data:')) return value;
-  return `${apiOrigin}${value.startsWith('/') ? '' : '/'}${value}`;
+  const clean = value.startsWith('/') ? value : `/${value}`;
+  // Frontend public static assets must never be prefixed with external apiOrigin on deployment
+  if (
+    clean.startsWith('/products/') ||
+    clean.startsWith('/images/') ||
+    clean.startsWith('/placeholder') ||
+    clean.startsWith('/favicon') ||
+    clean.startsWith('/assets/')
+  ) {
+    return clean;
+  }
+  return `${apiOrigin}${clean}`;
 };
 
 export const api = axios.create({ baseURL: API_BASE_URL, timeout: 20000 });
