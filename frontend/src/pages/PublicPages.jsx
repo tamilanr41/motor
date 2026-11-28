@@ -34,13 +34,159 @@ export function Products(){
   const [params,setParams]=useSearchParams(),[data,setData]=useState({items:[],pages:0,total:0}),[categories,setCategories]=useState([]),[brands,setBrands]=useState([]),[q,setQ]=useState(params.get('q')||''),[loading,setLoading]=useState(true);
   const category=params.get('category')||'',brand=params.get('brand')||'',subcategory=params.get('subcategory')||'',page=Number(params.get('page')||1);
   const availableSubcategories=category?categories.find(c=>c.slug===category)?.subcategories||[]:[];
+
+  const primaryCategories = [
+    { slug: '', name: 'All Products', icon: '📦' },
+    { slug: 'pumps-motors', name: 'Pumps & Motors', icon: '⚙️' },
+    { slug: 'electrical-items', name: 'Electrical Items', icon: '⚡' },
+    { slug: 'sanitary', name: 'Sanitary', icon: '🚿' },
+    { slug: 'pipes', name: 'Pipes & Plumbing', icon: '🔧' },
+  ];
+
+  const isPumpsAndMotors = category === 'pumps-motors' || category === 'pumps' || category === 'electric-motors';
+
   useEffect(()=>{Promise.allSettled([api.get('/categories'),api.get('/brands')]).then(([c,b])=>{setCategories(c.status==='fulfilled'?c.value.data:fallbackCatalogue.categories);setBrands(b.status==='fulfilled'?b.value.data:fallbackCatalogue.brands);});},[]);
   useEffect(()=>{const query=Object.fromEntries(params.entries());setLoading(true);api.get('/products',{params:query}).then(r=>setData(r.data)).catch(()=>setData(fallbackProducts(query))).finally(()=>setLoading(false));},[params.toString()]);
   const update=(key,value)=>{const next=new URLSearchParams(params);if(value)next.set(key,value);else next.delete(key);if(key==='category')next.delete('subcategory');if(key!=='page')next.delete('page');setParams(next);if(key==='page')window.scrollTo({top:260,behavior:'smooth'});};
   const submit=e=>{e.preventDefault();update('q',q.trim());};
-  return <><PageTitle eyebrow="PRODUCT CATALOGUE" title="Industrial products, selected for your work." body="Search our product catalogue or filter by category and brand. Product specifications are shown when confirmed."/>
-    <section className="catalog-section"><div className="wrap catalog-layout"><aside className="catalog-sidebar"><div className="sidebar-title"><span>REFINE PRODUCTS</span><SlidersHorizontal size={16}/></div><form className="search-box" onSubmit={submit}><Search size={17}/><input value={q} onChange={e=>setQ(e.target.value)} placeholder="Search catalogue"/><button aria-label="Search"><ArrowRight size={15}/></button></form><div className="mobile-filters"><select value={category} onChange={e=>update('category',e.target.value)}><option value="">All categories</option>{categories.map((c,i)=><option key={`m-cat-${c.id||c.slug}-${i}`} value={c.slug}>{c.name}</option>)}</select><select value={subcategory} disabled={!category} onChange={e=>update('subcategory',e.target.value)}><option value="">All subcategories</option>{availableSubcategories.map((s,i)=><option key={`m-sub-${s.id||s.slug}-${i}`} value={s.slug}>{s.name}</option>)}</select><select value={brand} onChange={e=>update('brand',e.target.value)}><option value="">All brands</option>{brands.map((b,i)=><option key={`m-br-${b.id||b.slug}-${i}`} value={b.slug}>{b.name}</option>)}</select></div><div className="filter-group"><b>Categories</b><button className={!category?'filter-option active':''} onClick={()=>update('category','')}>All products <span>{data.total}</span></button>{categories.map((c,i)=><button key={`d-cat-${c.id||c.slug}-${i}`} className={category===c.slug?'filter-option active':''} onClick={()=>update('category',c.slug)}>{c.name}<span>{c.product_count||0}</span></button>)}</div><div className="filter-group"><b>Subcategories</b><select value={subcategory} disabled={!category} onChange={e=>update('subcategory',e.target.value)}><option value="">{category?'All subcategories':'Select a category first'}</option>{availableSubcategories.map((s,i)=><option key={`d-sub-${s.id||s.slug}-${i}`} value={s.slug}>{s.name}</option>)}</select></div><div className="filter-group"><b>Brands</b><select value={brand} onChange={e=>update('brand',e.target.value)}><option value="">All brands</option>{brands.map((b,i)=><option key={`d-br-${b.id||b.slug}-${i}`} value={b.slug}>{b.name}</option>)}</select></div><div className="help-card"><span className="eyebrow">NEED A HAND?</span><p>Tell us what you're looking for and our team can help with product availability.</p><Link to="/quote" className="text-link">Ask our team <ArrowRight size={14}/></Link></div></aside>
-      <div className="catalog-results"><div className="results-head"><span><b>{data.total}</b> products</span><label>Sort by <select value={params.get('sort')||'featured'} onChange={e=>update('sort',e.target.value)}><option value="featured">Recommended</option><option value="name">Name</option><option value="newest">Recently added</option></select></label></div>{loading?<div className="loading-state">Loading catalogue…</div>:data.items.length?<div className="product-grid">{data.items.map((p,i)=><ProductCard key={`cat-prod-${p.id||p.slug}-${i}`} product={p}/>)}</div>:<EmptyCatalog/>}{data.pages>1&&<div className="pagination"><button disabled={page<=1} onClick={()=>update('page',String(page-1))}><ChevronLeft size={17}/> Previous</button><span>Page {page} of {data.pages}</span><button disabled={page>=data.pages} onClick={()=>update('page',String(page+1))}>Next <ChevronRight size={17}/></button></div>}</div></div></section></>;
+  return <><PageTitle eyebrow="PRODUCT CATALOGUE" title="Quality Products, Selected for Your Requirements." body="Browse our core categories: Pumps & Motors (Domestic, Agriculture, Industrial), Electrical Items, Sanitary and Pipes & Plumbing." crumb="Products"/>
+    <section className="catalog-section"><div className="wrap catalog-layout"><aside className="catalog-sidebar"><div className="sidebar-title"><span>REFINE PRODUCTS</span><SlidersHorizontal size={16}/></div><form className="search-box" onSubmit={submit}><Search size={17}/><input value={q} onChange={e=>setQ(e.target.value)} placeholder="Search catalogue"/><button aria-label="Search"><ArrowRight size={15}/></button></form>
+    <div className="mobile-filters">
+      <select value={category} onChange={e=>update('category',e.target.value)}>
+        <option value="">All Categories</option>
+        <option value="pumps-motors">Pumps & Motors</option>
+        <option value="electrical-items">Electrical Items</option>
+        <option value="sanitary">Sanitary</option>
+        <option value="pipes">Pipes & Plumbing</option>
+        {categories.filter(c => !['pumps','electric-motors','electrical-goods','lights','fans','sanitary-ware','plumbing-hardware'].includes(c.slug)).map((c,i)=><option key={`m-cat-${c.id||c.slug}-${i}`} value={c.slug}>{c.name}</option>)}
+      </select>
+      {isPumpsAndMotors ? (
+        <select value={subcategory} onChange={e=>update('subcategory',e.target.value)}>
+          <option value="">All Applications</option>
+          <option value="domestic">Domestic</option>
+          <option value="agriculture">Agriculture</option>
+          <option value="industrial">Industrial</option>
+        </select>
+      ) : (
+        <select value={subcategory} disabled={!category} onChange={e=>update('subcategory',e.target.value)}>
+          <option value="">All subcategories</option>
+          {availableSubcategories.map((s,i)=><option key={`m-sub-${s.id||s.slug}-${i}`} value={s.slug}>{s.name}</option>)}
+        </select>
+      )}
+      <select value={brand} onChange={e=>update('brand',e.target.value)}><option value="">All brands</option>{brands.map((b,i)=><option key={`m-br-${b.id||b.slug}-${i}`} value={b.slug}>{b.name}</option>)}</select>
+    </div>
+    <div className="filter-group">
+      <b>Core Categories</b>
+      <button className={!category?'filter-option active':''} onClick={()=>update('category','')}>All products <span>{data.total}</span></button>
+      <button className={isPumpsAndMotors?'filter-option active':''} onClick={()=>update('category','pumps-motors')}>Pumps &amp; Motors</button>
+      {isPumpsAndMotors && (
+        <div style={{ paddingLeft: '14px', margin: '4px 0 8px', borderLeft: '2px solid #ea580c' }}>
+          {[
+            { slug: '', label: 'All Pumps & Motors' },
+            { slug: 'domestic', label: 'Domestic' },
+            { slug: 'agriculture', label: 'Agriculture' },
+            { slug: 'industrial', label: 'Industrial' },
+          ].map(app => (
+            <button
+              key={app.slug}
+              className={(!app.slug && !subcategory) || subcategory === app.slug ? 'filter-option active' : 'filter-option'}
+              style={{ fontSize: '11px', padding: '4px 0' }}
+              onClick={()=>update('subcategory', app.slug)}
+            >
+              • {app.label}
+            </button>
+          ))}
+        </div>
+      )}
+      <button className={category==='electrical-items'?'filter-option active':''} onClick={()=>update('category','electrical-items')}>Electrical Items</button>
+      <button className={category==='sanitary' || category==='sanitary-ware'?'filter-option active':''} onClick={()=>update('category','sanitary')}>Sanitary</button>
+      <button className={category==='pipes' || category==='plumbing-hardware'?'filter-option active':''} onClick={()=>update('category','pipes')}>Pipes &amp; Plumbing</button>
+    </div>
+    <div className="filter-group"><b>Brands</b><select value={brand} onChange={e=>update('brand',e.target.value)}><option value="">All brands</option>{brands.map((b,i)=><option key={`d-br-${b.id||b.slug}-${i}`} value={b.slug}>{b.name}</option>)}</select></div><div className="help-card"><span className="eyebrow">NEED A HAND?</span><p>Tell us what you're looking for and our team can help with product availability.</p><Link to="/quote" className="text-link">Ask our team <ArrowRight size={14}/></Link></div></aside>
+      <div className="catalog-results">
+        {/* 4 Core Category Pills */}
+        <div style={{ marginBottom: '20px' }}>
+          <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap', borderBottom: '1px solid #e2e8f0', paddingBottom: '14px' }}>
+            {primaryCategories.map(pc => {
+              const isSelected = (!pc.slug && !category) || category === pc.slug || (pc.slug === 'pumps-motors' && isPumpsAndMotors);
+              return (
+                <button
+                  key={pc.slug}
+                  type="button"
+                  onClick={() => update('category', pc.slug)}
+                  style={{
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: '6px',
+                    padding: '8px 16px',
+                    background: isSelected ? '#0f172a' : '#ffffff',
+                    color: isSelected ? '#ffffff' : '#334155',
+                    border: '1px solid',
+                    borderColor: isSelected ? '#0f172a' : '#cbd5e1',
+                    borderRadius: '4px',
+                    fontWeight: 700,
+                    fontSize: '12px',
+                    cursor: 'pointer',
+                    transition: 'all 0.15s ease',
+                  }}
+                >
+                  <span>{pc.icon}</span>
+                  <span>{pc.name}</span>
+                </button>
+              );
+            })}
+          </div>
+
+          {/* Pumps & Motors Subcategory Selector */}
+          {isPumpsAndMotors && (
+            <div style={{
+              display: 'flex',
+              alignItems: 'center',
+              gap: '8px',
+              flexWrap: 'wrap',
+              padding: '12px 14px',
+              background: '#f8fafc',
+              border: '1px solid #e2e8f0',
+              borderRadius: '4px',
+              marginTop: '10px',
+            }}>
+              <span style={{ fontSize: '10px', fontWeight: 800, color: '#ea580c', textTransform: 'uppercase', letterSpacing: '.08em', marginRight: '2px' }}>
+                APPLICATION:
+              </span>
+              {[
+                { slug: '', label: 'All Pumps & Motors' },
+                { slug: 'domestic', label: 'Domestic' },
+                { slug: 'agriculture', label: 'Agriculture' },
+                { slug: 'industrial', label: 'Industrial' },
+              ].map(opt => {
+                const isSubSelected = (!opt.slug && !subcategory) || subcategory === opt.slug;
+                return (
+                  <button
+                    key={opt.slug}
+                    type="button"
+                    onClick={() => update('subcategory', opt.slug)}
+                    style={{
+                      padding: '5px 12px',
+                      fontSize: '11px',
+                      fontWeight: 600,
+                      background: isSubSelected ? '#ea580c' : '#ffffff',
+                      color: isSubSelected ? '#ffffff' : '#475569',
+                      border: '1px solid',
+                      borderColor: isSubSelected ? '#ea580c' : '#cbd5e1',
+                      borderRadius: '16px',
+                      cursor: 'pointer',
+                      transition: 'all 0.15s ease',
+                    }}
+                  >
+                    {opt.label}
+                  </button>
+                );
+              })}
+            </div>
+          )}
+        </div>
+
+        <div className="results-head"><span><b>{data.total}</b> products</span><label>Sort by <select value={params.get('sort')||'featured'} onChange={e=>update('sort',e.target.value)}><option value="featured">Recommended</option><option value="name">Name</option><option value="newest">Recently added</option></select></label></div>{loading?<div className="loading-state">Loading catalogue…</div>:data.items.length?<div className="product-grid">{data.items.map((p,i)=><ProductCard key={`cat-prod-${p.id||p.slug}-${i}`} product={p}/>)}</div>:<EmptyCatalog/>}{data.pages>1&&<div className="pagination"><button disabled={page<=1} onClick={()=>update('page',String(page-1))}><ChevronLeft size={17}/> Previous</button><span>Page {page} of {data.pages}</span><button disabled={page>=data.pages} onClick={()=>update('page',String(page+1))}>Next <ChevronRight size={17}/></button></div>}</div></div></section></>;
 }
 
 export function ProductDetail(){
@@ -90,7 +236,77 @@ export function BrandDetail(){
     <section className="section"><div className="wrap">{brand.products.length?<div className="product-grid">{brand.products.map((p,i)=><ProductCard key={`br-prod-${p.id||p.slug}-${i}`} product={p}/>)}</div>:<EmptyCatalog/>}</div></section></>;
 }
 
-export function About(){const [content,setContent]=useState(null);useEffect(()=>{api.get('/content/about').then(r=>{setContent(r.data);applyPageSeo(r.data,'About Lakshmi Agency | Chennai Industrial Supplier');}).catch(()=>{});},[]);return <><PageTitle eyebrow="ABOUT LAKSHMI AGENCY" title={content?.title||'A dependable source for industrial and domestic essentials.'} body={content?.body}/><section className="section about-section"><div className="wrap about-grid"><div className="about-image"><img src={editorialImages.about} alt="Industrial equipment"/><span className="fab-image-wash"/><span className="image-caption">Angappa Naicken Street · Parrys</span></div><div className="about-copy"><span className="eyebrow">OUR BUSINESS PROFILE</span><h2>Product range with a service minded approach.</h2><p>Lakshmi Agency is an industrial products supplier based in Parrys, Chennai. Our product categories include pumps, electric motors, plumbing and hardware, sanitary ware, electrical goods, tools, engines and related equipment.</p><p>We serve domestic, commercial and industrial requirements. Customers can share product names, operating details, capacity, preferred brand and quantity to help us respond with relevant availability and quotation information.</p><div className="about-points"><div><Check/><span><b>Broad categories</b><small>Multiple product groups for project and maintenance sourcing.</small></span></div><div><Check/><span><b>Enquiry led support</b><small>Product availability and specification details confirmed with our team.</small></span></div><div><Check/><span><b>Local contact</b><small>Reach us at our Parrys address, by phone or by email.</small></span></div></div><Link className="button button-dark" to="/contact">Talk to our team <ArrowRight size={16}/></Link></div></div></section><ContactStrip/></>}
+export function About(){
+  return <>
+    <PageTitle eyebrow="ABOUT LAKSHMI AGENCY" title="Your Trusted Destination for Quality Products" body="Welcome to Lakshmi Agency, your one-stop destination for Pumps & Motors, Electrical Products, Pipes, Plumbing Materials and Sanitary Products in Chennai." crumb="About Us"/>
+    <section className="section about-section">
+      <div className="wrap about-grid">
+        <div className="about-image" style={{ height: 'auto', minHeight: '480px' }}>
+          <img src="/images/lakshmi-agency-store.jpg" alt="Lakshmi Agency Parrys Store Counter" style={{ objectFit: 'cover', height: '100%', width: '100%' }}/>
+          <span className="fab-image-wash"/>
+          <span className="image-caption">Angappa Naicken Street · Parrys · Chennai</span>
+        </div>
+        <div className="about-copy">
+          <span className="eyebrow">OUR BUSINESS PROFILE</span>
+          <h2>Quality products, wide selection and friendly service.</h2>
+          <p>
+            Welcome to <strong>Lakshmi Agency</strong>, your one-stop destination for Pumps &amp; Motors, Electrical Products, Pipes, Plumbing Materials and Sanitary Products.
+          </p>
+          <p>
+            We offer a wide selection of products across multiple categories and brands, making it convenient for customers to find their requirements under one roof.
+          </p>
+          <p style={{ fontStyle: 'italic', borderLeft: '3px solid #ea580c', paddingLeft: '14px', color: '#334155', background: '#f8fafc', padding: '12px 14px' }}>
+            "Our focus is on providing quality products, competitive pricing and friendly customer service. Whether you need a single product for your home or bulk quantities for a commercial project, Lakshmi Agency welcomes your enquiry."
+          </p>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '16px', margin: '24px 0' }}>
+            <div style={{ background: '#f8fafc', padding: '16px', border: '1px solid #e2e8f0' }}>
+              <b style={{ color: '#ea580c', display: 'block', fontSize: '12px', marginBottom: '6px' }}>OUR MISSION</b>
+              <p style={{ fontSize: '12px', color: '#475569', lineHeight: 1.6, margin: 0 }}>
+                To provide quality products and reliable customer service while building long-term relationships with our customers.
+              </p>
+            </div>
+            <div style={{ background: '#f8fafc', padding: '16px', border: '1px solid #e2e8f0' }}>
+              <b style={{ color: '#ea580c', display: 'block', fontSize: '12px', marginBottom: '6px' }}>OUR VISION</b>
+              <p style={{ fontSize: '12px', color: '#475569', lineHeight: 1.6, margin: 0 }}>
+                To become a trusted destination in Chennai for Pumps &amp; Motors, Electrical, Plumbing, Pipes and Sanitary Products.
+              </p>
+            </div>
+          </div>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '16px', margin: '0 0 28px' }}>
+            <div style={{ background: '#f8fafc', padding: '16px', border: '1px solid #e2e8f0' }}>
+              <b style={{ color: '#0f172a', display: 'block', fontSize: '12px', marginBottom: '8px' }}>WHAT WE OFFER</b>
+              <ul style={{ margin: 0, paddingLeft: '18px', fontSize: '12px', color: '#475569', lineHeight: 1.7 }}>
+                <li>Pumps &amp; Motors</li>
+                <li>Electrical Products</li>
+                <li>Plumbing Materials</li>
+                <li>PVC, CPVC and Other Pipes</li>
+                <li>Sanitary Products</li>
+                <li>Wholesale &amp; Retail Supply</li>
+              </ul>
+            </div>
+            <div style={{ background: '#f8fafc', padding: '16px', border: '1px solid #e2e8f0' }}>
+              <b style={{ color: '#0f172a', display: 'block', fontSize: '12px', marginBottom: '8px' }}>WHY CHOOSE LAKSHMI AGENCY?</b>
+              <ul style={{ margin: 0, paddingLeft: '18px', fontSize: '12px', color: '#475569', lineHeight: 1.7 }}>
+                <li>Multiple product categories under one roof</li>
+                <li>Wide range of brands</li>
+                <li>Competitive prices</li>
+                <li>Retail and wholesale enquiries</li>
+                <li>Convenient Parrys, Chennai location</li>
+                <li>Customer-focused service</li>
+              </ul>
+            </div>
+          </div>
+          <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap' }}>
+            <Link className="button button-dark" to="/products">Browse Catalogue <ArrowRight size={16}/></Link>
+            <Link className="button button-outline-dark" to="/gallery">View Store Gallery <ArrowUpRight size={16}/></Link>
+            <Link className="button button-outline-dark" to="/contact">Contact Our Team</Link>
+          </div>
+        </div>
+      </div>
+    </section>
+    <ContactStrip/>
+  </>;
+}
 
 export function Services(){const [content,setContent]=useState(null);useEffect(()=>{api.get('/content/services').then(r=>{setContent(r.data);applyPageSeo(r.data,'Services | Lakshmi Agency Chennai');}).catch(()=>{});},[]);return <><PageTitle eyebrow="WHAT WE SUPPLY" title={content?.title||'Product supply across essential categories.'} body={content?.body||'Share your application, preferred specifications and quantity. We can help route your enquiry to the right product category.'}/>
   <section className="services-stage"><div className="wrap services-mosaic">{services.map((s,i)=>{const variant=i<3?'feature':i%5===0?'wide':i%4===0?'tall':'mini';return <Link key={s} to={`/quote?category=${encodeURIComponent(s)}`} className={`svc-card svc-card--${variant}`}>

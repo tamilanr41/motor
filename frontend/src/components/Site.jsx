@@ -8,7 +8,7 @@ import { SiteLogo } from './SiteLogo.jsx';
 import { motion, useScroll, useSpring } from 'framer-motion';
 import { LanguageSwitcher } from '../i18n/LanguageSwitcher.jsx';
 
-const nav=[['Products','/products'],['Brands','/brands'],['Services','/services'],['About','/about'],['Contact','/contact']];
+const nav=[['Home','/'],['About Us','/about'],['Product','/products'],['Service','/services'],['Gallery','/gallery'],['Contact','/contact']];
 
 const getPhoneText = (val) => {
   if (typeof val === 'string' && val.trim()) return val;
@@ -34,7 +34,7 @@ export function Footer(){
   const phones=getPhoneText(s?.phones).split(',').map(x=>x.trim()).filter(Boolean);
   const socials=[['facebook_url',Facebook],['instagram_url',Instagram],['linkedin_url',Linkedin]].filter(([key])=>s[key]);
   return <footer className="footer"><div className="wrap footer-grid"><div className="footer-about"><Link to="/" className="brand-lockup footer-brand"><span className="brand-logo"><SiteLogo className="site-logo"/></span><span><b>{s.business_name||'LAKSHMI AGENCY'}</b><small>INDUSTRIAL PRODUCTS & SUPPLIES</small></span></Link><p>{s.footer_text||'Dependable products for domestic, commercial and industrial requirements. Speak with our team for product information and quotations.'}</p><Link className="footer-link" to="/about">More about us <ArrowRight size={15}/></Link>{socials.length>0&&<div className="social-links">{socials.map(([key,Icon])=><a key={key} href={s[key]} target="_blank" rel="noreferrer" aria-label={key.replace('_url','')}><Icon size={16}/></a>)}</div>}</div>
-    <div><h4>Explore</h4><Link to="/products">Product catalogue</Link><Link to="/brands">Brands</Link><Link to="/services">Services</Link><Link to="/quote">Request a quote</Link><Link to="/account/login">Customer account</Link></div>
+    <div><h4>Explore</h4><Link to="/">Home</Link><Link to="/about">About us</Link><Link to="/products">Product catalogue</Link><Link to="/services">Services</Link><Link to="/gallery">Gallery</Link><Link to="/contact">Contact</Link><Link to="/quote">Request a quote</Link></div>
     <div><h4>Contact</h4><p><MapPin size={15}/>{s.address||'Old No: 99, New No: 203, Angappa Naicken Street, Parrys, Chennai – 600001, Tamil Nadu, India.'}</p><a href={`mailto:${s.email||'chennailakshmiagency@gmail.com'}`}><Mail size={15}/>{s.email||'chennailakshmiagency@gmail.com'}</a>{phones.map((p,i)=><a key={i} href={`tel:${p.replace(/[^\d+]/g,'')}`}><Phone size={15}/>{p}</a>)}</div>
     <div className="footer-cta"><span className="eyebrow">NEED PRODUCT SUPPORT?</span><h3>Let's find the right fit for your requirement.</h3><Link to="/quote" className="button button-light">Talk to our team <ArrowUpRight size={16}/></Link></div></div>
     <div className="wrap footer-bottom"><span>© {new Date().getFullYear()} Lakshmi Agency. All rights reserved.</span><span>GST: {s.gst_number||'33CYHPS0640F1ZM'}</span></div></footer>

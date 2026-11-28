@@ -125,8 +125,33 @@ export function fallbackProducts(query = {}) {
   const subcategory = String(query.subcategory || '');
   const brand = String(query.brand || '');
   let items = (active.products || []).filter((product) => {
-    if (category && product.category_slug !== category) return false;
-    if (subcategory && product.subcategory_slug !== subcategory) return false;
+    if (category === 'pumps-motors' || category === 'pumps' || category === 'electric-motors') {
+      if (!['pumps', 'electric-motors'].includes(product.category_slug)) return false;
+      if (subcategory) {
+        const text = `${product.name} ${product.subcategory_name || ''} ${product.description || ''} ${product.application_type || ''}`.toLowerCase();
+        if (subcategory === 'domestic') {
+          const isDom = /mini|domestic|home|regenerative|shallow|residential|booster|monobloc/i.test(text) && !/heavy duty industrial|chemical|triplex|aerator/i.test(text);
+          const isThreePhase = product.phase && /3 phase|three phase/i.test(product.phase);
+          if (!isDom || isThreePhase) return false;
+        } else if (subcategory === 'agriculture') {
+          const isAgri = /agri|borewell|submersible|diesel|sprayer|farm|irrigation|trolley|engine/i.test(text);
+          if (!isAgri) return false;
+        } else if (subcategory === 'industrial') {
+          const isInd = /industrial|chemical|triplex|vacuum|gear|flange|aerator|ss304|stainless|heavy duty|agitator/i.test(text) || (product.phase && /3 phase|three phase/i.test(product.phase));
+          if (!isInd) return false;
+        }
+      }
+    } else if (category === 'electrical-items') {
+      if (!['electrical-goods', 'lights', 'fans'].includes(product.category_slug)) return false;
+    } else if (category === 'sanitary' || category === 'sanitary-ware') {
+      if (!['sanitary-ware'].includes(product.category_slug)) return false;
+    } else if (category === 'pipes' || category === 'plumbing-hardware') {
+      if (!['plumbing-hardware'].includes(product.category_slug)) return false;
+    } else if (category && product.category_slug !== category) {
+      return false;
+    }
+
+    if (subcategory && category !== 'pumps-motors' && product.subcategory_slug !== subcategory) return false;
     if (brand && !(product.brand_list || []).some((name) => toSlug(name) === brand)) return false;
     if (q && ![product.name, product.brands, product.category_name, product.subcategory_name, product.hp_rating, product.phase].join(' ').toLowerCase().includes(q)) return false;
     if ((String(query.featured) === '1' || query.featured === true) && !product.is_featured) return false;

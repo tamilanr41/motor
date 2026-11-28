@@ -116,7 +116,28 @@ router.get('/products', asyncHandler(async (req,res) => {
     const limit = Math.min(48, Math.max(1, Number.parseInt(req.query.limit,10) || 12));
     const where = ['p.is_active=1','p.needs_review=0','p.deleted_at IS NULL','c.is_active=1','c.deleted_at IS NULL']; const values=[];
     if (req.query.q) { where.push('(p.name LIKE ? OR p.model_number LIKE ? OR p.description LIKE ?)'); const q=`%${String(req.query.q).slice(0,100)}%`; values.push(q,q,q); }
-    if (req.query.category) { where.push('c.slug=?'); values.push(String(req.query.category)); }
+    if (req.query.category) {
+      const cat = String(req.query.category);
+      if (cat === 'pumps-motors') {
+        where.push("c.slug IN ('pumps', 'electric-motors')");
+        if (req.query.subcategory === 'domestic') {
+          where.push("(p.name LIKE '%domestic%' OR p.name LIKE '%mini%' OR p.name LIKE '%monobloc%' OR p.description LIKE '%domestic%')");
+        } else if (req.query.subcategory === 'agriculture') {
+          where.push("(p.name LIKE '%agri%' OR p.name LIKE '%borewell%' OR p.name LIKE '%submersible%' OR p.name LIKE '%diesel%' OR p.name LIKE '%sprayer%')");
+        } else if (req.query.subcategory === 'industrial') {
+          where.push("(p.name LIKE '%industrial%' OR p.name LIKE '%gear%' OR p.name LIKE '%triplex%' OR p.name LIKE '%vacuum%' OR p.phase LIKE '%3 Phase%')");
+        }
+      } else if (cat === 'electrical-items') {
+        where.push("c.slug IN ('electrical-goods', 'lights', 'fans')");
+      } else if (cat === 'sanitary') {
+        where.push("c.slug IN ('sanitary-ware')");
+      } else if (cat === 'pipes') {
+        where.push("c.slug IN ('plumbing-hardware')");
+      } else {
+        where.push('c.slug=?');
+        values.push(cat);
+      }
+    }
     if (req.query.subcategory) { where.push('s.slug=?'); values.push(String(req.query.subcategory)); }
     if (req.query.brand) { where.push('EXISTS(SELECT 1 FROM product_brands px JOIN brands bx ON bx.id=px.brand_id WHERE px.product_id=p.id AND bx.slug=? AND bx.is_active=1 AND bx.deleted_at IS NULL)'); values.push(String(req.query.brand)); }
     if (req.query.featured === '1') where.push('p.is_featured=1');

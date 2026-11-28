@@ -1,10 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
-  ArrowDownRight, ArrowRight, ArrowUpRight, CheckCircle2, Cog, Droplets,
+  ArrowDownRight, ArrowRight, ArrowUpRight, Check, CheckCircle2, ChevronDown, ChevronUp, Cog, Droplets,
   Mail, MapPin, PackageCheck, Phone, ShieldCheck, Wrench, Zap,
 } from 'lucide-react';
-import { motion, useScroll, useTransform } from 'framer-motion';
+import { motion, useScroll, useTransform, AnimatePresence } from 'framer-motion';
 import { api } from '../services/api.js';
 import { categoryImages, editorialImages } from '../utils/content.js';
 import { fallbackCatalogue, fallbackProducts } from '../utils/catalogue.js';
@@ -20,12 +20,34 @@ const productsServices = [
   { icon: Zap, title: 'Electrical & sanitary', text: 'Electrical goods, lights, fans and sanitary ware in one place.', to: '/products?category=electrical-goods' },
 ];
 
+const featuredPartnerBrands = [
+  { name: 'CRI PUMPS', slug: 'cri', category: 'Pumps & Motors' },
+  { name: 'SUGUNA', slug: 'suguna', category: 'Pumps & Motors' },
+  { name: 'CROMPTON', slug: 'crompton', category: 'Pumps & Electricals' },
+  { name: 'V-GUARD', slug: 'v-guard', category: 'Pumps & Motors' },
+  { name: 'SENBA', slug: 'senba', category: 'Domestic Pumps' },
+  { name: 'KIRLOSKAR', slug: 'kirloskar', category: 'Pumps & Motors' },
+  { name: 'ABB', slug: 'abb', category: 'Electric Motors' },
+  { name: 'BOSCH', slug: 'bosch', category: 'Power Tools' },
+  { name: 'TEXMO', slug: 'texmo', category: 'Submersible Pumps' },
+  { name: 'ASHIRVAD', slug: 'ashirvad', category: 'Pipes & Fittings' },
+  { name: 'FINOLEX', slug: 'finolex', category: 'Pipes & Cables' },
+  { name: 'SUPREME', slug: 'supreme', category: 'Pipes & Sanitary' },
+  { name: 'PARRYWARE', slug: 'parryware', category: 'Sanitary Ware' },
+  { name: 'DEV ENGINEERS', slug: 'dev-engineers', category: 'Gear Pumps' },
+  { name: 'LUBI', slug: 'lubi', category: 'Immersion & Coolant' },
+  { name: 'HAVELLS', slug: 'havells', category: 'Electrical & Lighting' },
+  { name: 'SIEMENS', slug: 'siemens', category: 'Motors & Switchgears' },
+  { name: 'ALMONARD', slug: 'almonard', category: 'Industrial Fans' },
+];
+
 export default function HomePage() {
   const [categories, setCategories] = useState([]);
   const [brands, setBrands] = useState([]);
   const [products, setProducts] = useState([]);
   const [banner, setBanner] = useState(null);
   const [settings, setSettings] = useState({});
+  const [showMoreAbout, setShowMoreAbout] = useState(false);
   const heroRef = useRef(null);
   const { scrollYProgress } = useScroll({ target: heroRef, offset: ['start start', 'end start'] });
   const heroDrift = useTransform(scrollYProgress, [0, 1], [0, 70]);
@@ -91,30 +113,180 @@ export default function HomePage() {
 
     {/* About */}
     <section className="fab-section fab-about" id="about">
-      <div className="wrap fab-about__grid">
+      <div className="wrap fab-about__grid" style={{ alignItems: 'start' }}>
         <motion.div className="fab-about__visual" initial={{ opacity: 0, x: -24 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true, amount: .2 }} transition={{ duration: .7 }}>
-          <img loading="lazy" src={editorialImages.about} alt="Industrial equipment and workshop" />
+          <img loading="lazy" src="/images/lakshmi-agency-store.jpg" alt="Lakshmi Agency Parrys Store Showroom" style={{ objectFit: 'cover', height: '100%' }} />
           <span className="fab-image-wash" />
-          <div className="fab-about__badge"><span>ESTABLISHED IN PARRYS</span><b>Chennai,<br />Tamil Nadu</b></div>
-          <span className="fab-about__note">13°05' N · 80°17' E</span>
+          <div className="fab-about__badge"><span>AUTHORISED DEALERS</span><b>CRI · SUGUNA · CROMPTON<br />V-GUARD · SENBA</b></div>
+          <span className="fab-about__note">PARRYS · CHENNAI</span>
         </motion.div>
         <motion.div className="fab-about__copy" initial="hidden" whileInView="show" viewport={{ once: true, amount: .2 }} variants={stagger}>
           <motion.span className="fab-label" variants={reveal}>ABOUT LAKSHMI AGENCY</motion.span>
-          <motion.h2 variants={reveal}>Next-generation<br /><em>industrial supply.</em></motion.h2>
-          <motion.p variants={reveal}>Lakshmi Agency brings pumps, electric motors, plumbing and hardware, sanitary ware, electrical goods, tools and related equipment together for customers in and around Chennai.</motion.p>
-          <motion.div className="fab-about__points" variants={reveal}>
-            <div><span>01</span><div><b>Wide product range</b><p>Multiple product families for project, maintenance and day-to-day requirements.</p></div></div>
-            <div><span>02</span><div><b>Enquiry-led support</b><p>Share the capacity, phase, brand preference and quantity you know; our team checks the options.</p></div></div>
+          <motion.h2 variants={reveal}>Your Trusted Destination<br /><em>for Quality Products</em></motion.h2>
+          <motion.p variants={reveal} style={{ fontSize: '15px', color: '#1e293b', fontWeight: 600, lineHeight: 1.7, margin: '14px 0 10px' }}>
+            Welcome to Lakshmi Agency, your one-stop destination for Pumps &amp; Motors, Electrical Products, Pipes, Plumbing Materials and Sanitary Products.
+          </motion.p>
+          <motion.p variants={reveal} style={{ fontSize: '14px', color: '#475569', lineHeight: 1.7, margin: '0 0 18px' }}>
+            We offer a wide selection of products across multiple categories and brands, making it convenient for customers to find their requirements under one roof.
+          </motion.p>
+
+          {/* More About Us Toggle Button */}
+          <motion.div variants={reveal}>
+            <button
+              type="button"
+              onClick={() => setShowMoreAbout(!showMoreAbout)}
+              className="button button-dark"
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '8px',
+                minHeight: '44px',
+                padding: '0 20px',
+                cursor: 'pointer',
+                marginBottom: '16px',
+              }}
+            >
+              <span>{showMoreAbout ? 'Show Less Details' : 'More About Us'}</span>
+              {showMoreAbout ? <ChevronUp size={16} /> : <ChevronDown size={16} />}
+            </button>
           </motion.div>
-          <motion.div variants={reveal}><Link className="fab-text-link" to="/about">More about us <ArrowRight size={16} /></Link></motion.div>
+
+          {/* Expandable About Us Content */}
+          <AnimatePresence>
+            {showMoreAbout && (
+              <motion.div
+                initial={{ opacity: 0, height: 0 }}
+                animate={{ opacity: 1, height: 'auto' }}
+                exit={{ opacity: 0, height: 0 }}
+                transition={{ duration: 0.35, ease: 'easeInOut' }}
+                style={{ overflow: 'hidden' }}
+              >
+                <div style={{
+                  background: '#f8fafc',
+                  border: '1px solid #e2e8f0',
+                  padding: '24px',
+                  borderRadius: '4px',
+                  marginTop: '10px',
+                  marginBottom: '20px',
+                }}>
+                  <p style={{ fontSize: '13px', color: '#334155', lineHeight: 1.7, margin: '0 0 20px', fontStyle: 'italic', borderLeft: '3px solid #ea580c', paddingLeft: '12px' }}>
+                    "Our focus is on providing quality products, competitive pricing and friendly customer service. Whether you need a single product for your home or bulk quantities for a commercial project, Lakshmi Agency welcomes your enquiry."
+                  </p>
+
+                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '18px', marginBottom: '20px' }}>
+                    <div style={{ background: '#ffffff', padding: '16px', border: '1px solid #e2e8f0' }}>
+                      <span style={{ fontSize: '11px', fontWeight: 800, color: '#ea580c', letterSpacing: '.08em', display: 'block', marginBottom: '6px' }}>OUR MISSION</span>
+                      <p style={{ fontSize: '12px', color: '#475569', lineHeight: 1.6, margin: 0 }}>
+                        To provide quality products and reliable customer service while building long-term relationships with our customers.
+                      </p>
+                    </div>
+                    <div style={{ background: '#ffffff', padding: '16px', border: '1px solid #e2e8f0' }}>
+                      <span style={{ fontSize: '11px', fontWeight: 800, color: '#ea580c', letterSpacing: '.08em', display: 'block', marginBottom: '6px' }}>OUR VISION</span>
+                      <p style={{ fontSize: '12px', color: '#475569', lineHeight: 1.6, margin: 0 }}>
+                        To become a trusted destination in Chennai for Pumps &amp; Motors, Electrical, Plumbing, Pipes and Sanitary Products.
+                      </p>
+                    </div>
+                  </div>
+
+                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '18px' }}>
+                    <div style={{ background: '#ffffff', padding: '16px', border: '1px solid #e2e8f0' }}>
+                      <span style={{ fontSize: '11px', fontWeight: 800, color: '#0f172a', letterSpacing: '.08em', display: 'block', marginBottom: '10px' }}>WHAT WE OFFER</span>
+                      <ul style={{ margin: 0, paddingLeft: '18px', fontSize: '12px', color: '#475569', lineHeight: 1.8 }}>
+                        <li>Pumps &amp; Motors</li>
+                        <li>Electrical Products</li>
+                        <li>Plumbing Materials</li>
+                        <li>PVC, CPVC and Other Pipes</li>
+                        <li>Sanitary Products</li>
+                        <li>Wholesale &amp; Retail Supply</li>
+                      </ul>
+                    </div>
+                    <div style={{ background: '#ffffff', padding: '16px', border: '1px solid #e2e8f0' }}>
+                      <span style={{ fontSize: '11px', fontWeight: 800, color: '#0f172a', letterSpacing: '.08em', display: 'block', marginBottom: '10px' }}>WHY CHOOSE LAKSHMI AGENCY?</span>
+                      <ul style={{ margin: 0, paddingLeft: '18px', fontSize: '12px', color: '#475569', lineHeight: 1.8 }}>
+                        <li>Multiple product categories under one roof</li>
+                        <li>Wide range of brands</li>
+                        <li>Competitive prices</li>
+                        <li>Retail and wholesale enquiries</li>
+                        <li>Convenient Parrys, Chennai location</li>
+                        <li>Customer-focused service</li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+              </motion.div>
+            )}
+          </AnimatePresence>
+
+          <motion.div variants={reveal} style={{ display: 'flex', gap: '16px', alignItems: 'center' }}>
+            <Link className="fab-text-link" to="/about">Read complete business profile <ArrowRight size={16} /></Link>
+            <Link className="fab-text-link" to="/gallery" style={{ color: '#ea580c' }}>View store gallery <ArrowUpRight size={15} /></Link>
+          </motion.div>
         </motion.div>
       </div>
     </section>
 
     {/* Brand strip */}
-    <section className="fab-clients">
-      <div className="wrap fab-clients__top"><span className="fab-label">BRAND REFERENCES</span><p>The catalogue lists options across a wide mix of established manufacturers.</p><Link className="fab-text-link" to="/brands">Brand directory <ArrowUpRight size={15} /></Link></div>
-      <div className="fab-marquee"><div className="fab-marquee__track">{[brandNames, brandNames].flat().map((name, i) => <span key={`${name}-${i}`}>{name}<i>✳</i></span>)}</div></div>
+    <section className="fab-clients" style={{ padding: '60px 0 68px', background: '#ffffff', borderTop: '1px solid #e2e8f0', borderBottom: '1px solid #e2e8f0' }}>
+      <div className="wrap">
+        <div style={{ textAlign: 'center', maxWidth: '820px', margin: '0 auto 36px' }}>
+          <span className="fab-label" style={{ color: '#ea580c', letterSpacing: '.12em' }}>BRAND REFERENCES</span>
+          <h2 style={{ fontSize: 'clamp(28px, 3.4vw, 38px)', fontWeight: 700, margin: '10px 0 14px', color: '#0f172a' }}>
+            Explore Our Trusted Brands
+          </h2>
+          <p style={{ color: '#64748b', fontSize: '15px', lineHeight: 1.7, margin: 0 }}>
+            We bring you a wide range of quality Pumps, Motors, Electrical, Plumbing and Sanitary products from multiple trusted brands, all under one roof.
+          </p>
+        </div>
+      </div>
+      <div className="fab-marquee" style={{ border: 0, padding: '12px 0', background: 'transparent' }}>
+        <div className="fab-marquee__track" style={{ gap: '20px' }}>
+          {[featuredPartnerBrands, featuredPartnerBrands].flat().map((b, i) => (
+            <Link
+              key={`${b.slug}-${i}`}
+              to={`/brands/${b.slug}`}
+              className="brand-scroll-card"
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                gap: '12px',
+                padding: '12px 22px',
+                background: '#ffffff',
+                border: '1px solid #e2e8f0',
+                boxShadow: '0 4px 14px rgba(15, 23, 42, 0.04)',
+                borderRadius: '6px',
+                textDecoration: 'none',
+                minWidth: '180px',
+                height: '68px',
+                transition: 'all 0.2s ease',
+              }}
+            >
+              <span style={{
+                width: '38px',
+                height: '38px',
+                background: '#f8fafc',
+                color: '#ea580c',
+                display: 'grid',
+                placeItems: 'center',
+                fontWeight: 800,
+                fontSize: '13px',
+                borderRadius: '4px',
+                border: '1px solid #e2e8f0',
+              }}>
+                {b.name.slice(0, 2).toUpperCase()}
+              </span>
+              <div>
+                <b style={{ display: 'block', color: '#0f172a', fontSize: '14px', fontWeight: 700, whiteSpace: 'nowrap' }}>{b.name}</b>
+                <small style={{ color: '#64748b', fontSize: '10px', textTransform: 'uppercase', letterSpacing: '.05em', display: 'block' }}>{b.category}</small>
+              </div>
+            </Link>
+          ))}
+        </div>
+      </div>
+      <div className="wrap" style={{ textAlign: 'center', marginTop: '24px' }}>
+        <Link className="fab-text-link" to="/brands" style={{ fontSize: '12px' }}>
+          Explore all {brands.length || totalBrands}+ brand relationships <ArrowUpRight size={15} />
+        </Link>
+      </div>
     </section>
 
     {/* Services */}
