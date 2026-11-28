@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
-  ArrowDownRight, ArrowRight, ArrowUpRight, Check, CheckCircle2, ChevronDown, ChevronUp, Cog, Droplets,
+  ArrowDownRight, ArrowRight, ArrowUpRight, Check, CheckCircle2, ChevronDown, ChevronUp, ChevronLeft, ChevronRight, Cog, Droplets,
   Mail, MapPin, PackageCheck, Phone, ShieldCheck, Wrench, Zap,
 } from 'lucide-react';
 import { motion, useScroll, useTransform, AnimatePresence } from 'framer-motion';
@@ -18,6 +18,30 @@ const productsServices = [
   { icon: Cog, title: 'Electric motors', text: 'Motor ranges and customized motor cover enquiries.', to: '/products?category=electric-motors' },
   { icon: Wrench, title: 'Plumbing & hardware', text: 'Everyday plumbing goods and hardware for site and maintenance work.', to: '/products?category=plumbing-hardware' },
   { icon: Zap, title: 'Electrical & sanitary', text: 'Electrical goods, lights, fans and sanitary ware in one place.', to: '/products?category=electrical-goods' },
+];
+
+const heroSlides = [
+  {
+    id: 1,
+    image: '/images/hero-slide-1.jpg',
+    alt: 'Lakshmi Agency - Your Needs. Our Products. Pumps & Motors, Electrical Products, Pipes & Plumbing, Sanitary Products',
+    to: '/products',
+    label: 'All Products',
+  },
+  {
+    id: 2,
+    image: '/images/hero-slide-2.jpg',
+    alt: 'Lakshmi Agency - Pumps & Motors For Every Need. Agriculture, Home, Apartments, Industry',
+    to: '/products?category=pumps-motors',
+    label: 'Pumps & Motors',
+  },
+  {
+    id: 3,
+    image: '/images/hero-slide-3.jpg',
+    alt: 'Lakshmi Agency - Electrical Products Powering a Better Life. Home, Commercial, Industrial, Construction',
+    to: '/products?category=electrical-items',
+    label: 'Electrical Products',
+  },
 ];
 
 const featuredPartnerBrands = [
@@ -48,6 +72,37 @@ export default function HomePage() {
   const [banner, setBanner] = useState(null);
   const [settings, setSettings] = useState({});
   const [showMoreAbout, setShowMoreAbout] = useState(false);
+  const [currentSlide, setCurrentSlide] = useState(0);
+  const [isPaused, setIsPaused] = useState(false);
+  const touchStartX = useRef(null);
+
+  useEffect(() => {
+    if (isPaused) return;
+    const interval = setInterval(() => {
+      setCurrentSlide((prev) => (prev + 1) % heroSlides.length);
+    }, 4500);
+    return () => clearInterval(interval);
+  }, [isPaused]);
+
+  const prevSlide = () => {
+    setCurrentSlide((prev) => (prev === 0 ? heroSlides.length - 1 : prev - 1));
+  };
+  const nextSlide = () => {
+    setCurrentSlide((prev) => (prev + 1) % heroSlides.length);
+  };
+
+  const handleTouchStart = (e) => {
+    touchStartX.current = e.touches[0].clientX;
+  };
+
+  const handleTouchEnd = (e) => {
+    if (touchStartX.current === null) return;
+    const diff = touchStartX.current - e.changedTouches[0].clientX;
+    if (diff > 45) nextSlide();
+    else if (diff < -45) prevSlide();
+    touchStartX.current = null;
+  };
+
   const heroRef = useRef(null);
   const { scrollYProgress } = useScroll({ target: heroRef, offset: ['start start', 'end start'] });
   const heroDrift = useTransform(scrollYProgress, [0, 1], [0, 70]);
@@ -77,24 +132,177 @@ export default function HomePage() {
   const email = settings.email || 'chennailakshmiagency@gmail.com';
 
   return <>
-    {/* Hero */}
-    <section className="fab-hero" ref={heroRef} style={{ position: 'relative' }}>
-      <motion.div className="fab-hero__bg" style={{ y: heroDrift, backgroundImage: `url("${heroImage}")` }} />
-      <div className="fab-hero__overlay" />
-      <div className="fab-hero__grid" />
-      <div className="wrap fab-hero__inner">
-        <motion.div initial="hidden" animate="show" variants={stagger}>
-          <motion.span className="fab-kicker" variants={reveal}>INDUSTRIAL SUPPLIES <i /> PARRYS · CHENNAI</motion.span>
-          <motion.h1 variants={reveal}>{banner?.title || <>Find the right product.<br /><em>Keep work moving.</em></>}</motion.h1>
-          <motion.p variants={reveal}>{banner?.subtitle || 'Pumps, electric motors, plumbing, electrical and sanitary essentials — sourced for domestic, commercial and industrial requirements.'}</motion.p>
-          <motion.div className="fab-hero__actions" variants={reveal}>
-            <Link className="fab-btn" to={banner?.cta_url || '/products'}>{banner?.cta_label || 'Explore the catalogue'} <ArrowUpRight size={17} /></Link>
-            <Link className="fab-btn fab-btn--ghost" to="/quote">Request a quote <ArrowRight size={16} /></Link>
-          </motion.div>
-        </motion.div>
+    {/* Hero Banner Slider - 3 Custom Graphic Banners */}
+    <section
+      className="hero-slider-section"
+      onMouseEnter={() => setIsPaused(true)}
+      onMouseLeave={() => setIsPaused(false)}
+      onTouchStart={handleTouchStart}
+      onTouchEnd={handleTouchEnd}
+      style={{
+        position: 'relative',
+        background: '#07091c',
+        overflow: 'hidden',
+        width: '100%',
+      }}
+    >
+      <div style={{
+        position: 'relative',
+        width: '100%',
+        maxWidth: '1240px',
+        margin: '0 auto',
+      }}>
+        {/* Slider Track */}
+        <div style={{
+          position: 'relative',
+          overflow: 'hidden',
+          width: '100%',
+          aspectRatio: '1024 / 682',
+          maxHeight: '640px',
+          background: '#07091c',
+        }}>
+          <div style={{
+            display: 'flex',
+            width: '100%',
+            height: '100%',
+            transform: `translateX(-${currentSlide * 100}%)`,
+            transition: 'transform 0.65s cubic-bezier(0.25, 1, 0.5, 1)',
+          }}>
+            {heroSlides.map((slide, idx) => (
+              <div
+                key={slide.id}
+                style={{
+                  minWidth: '100%',
+                  height: '100%',
+                  position: 'relative',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                }}
+              >
+                <Link
+                  to={slide.to}
+                  title={`Click to explore ${slide.label}`}
+                  style={{
+                    display: 'block',
+                    width: '100%',
+                    height: '100%',
+                    textDecoration: 'none',
+                    position: 'relative',
+                  }}
+                >
+                  <img
+                    src={slide.image}
+                    alt={slide.alt}
+                    loading={idx === 0 ? 'eager' : 'lazy'}
+                    style={{
+                      width: '100%',
+                      height: '100%',
+                      objectFit: 'contain',
+                      display: 'block',
+                      background: '#07091c',
+                    }}
+                  />
+                </Link>
+              </div>
+            ))}
+          </div>
+
+          {/* Previous Arrow Button */}
+          <button
+            type="button"
+            onClick={(e) => { e.preventDefault(); prevSlide(); }}
+            aria-label="Previous slide"
+            style={{
+              position: 'absolute',
+              top: '50%',
+              left: '12px',
+              transform: 'translateY(-50%)',
+              zIndex: 10,
+              width: '44px',
+              height: '44px',
+              borderRadius: '50%',
+              background: 'rgba(11, 13, 38, 0.65)',
+              border: '1px solid rgba(255, 255, 255, 0.25)',
+              color: '#ffffff',
+              display: 'grid',
+              placeItems: 'center',
+              cursor: 'pointer',
+              backdropFilter: 'blur(4px)',
+              transition: 'all 0.2s ease',
+            }}
+            onMouseEnter={(e) => { e.currentTarget.style.background = '#ea580c'; }}
+            onMouseLeave={(e) => { e.currentTarget.style.background = 'rgba(11, 13, 38, 0.65)'; }}
+          >
+            <ChevronLeft size={24} />
+          </button>
+
+          {/* Next Arrow Button */}
+          <button
+            type="button"
+            onClick={(e) => { e.preventDefault(); nextSlide(); }}
+            aria-label="Next slide"
+            style={{
+              position: 'absolute',
+              top: '50%',
+              right: '12px',
+              transform: 'translateY(-50%)',
+              zIndex: 10,
+              width: '44px',
+              height: '44px',
+              borderRadius: '50%',
+              background: 'rgba(11, 13, 38, 0.65)',
+              border: '1px solid rgba(255, 255, 255, 0.25)',
+              color: '#ffffff',
+              display: 'grid',
+              placeItems: 'center',
+              cursor: 'pointer',
+              backdropFilter: 'blur(4px)',
+              transition: 'all 0.2s ease',
+            }}
+            onMouseEnter={(e) => { e.currentTarget.style.background = '#ea580c'; }}
+            onMouseLeave={(e) => { e.currentTarget.style.background = 'rgba(11, 13, 38, 0.65)'; }}
+          >
+            <ChevronRight size={24} />
+          </button>
+
+          {/* Bottom Dots & Slide Indicator */}
+          <div style={{
+            position: 'absolute',
+            bottom: '14px',
+            left: '50%',
+            transform: 'translateX(-50%)',
+            zIndex: 10,
+            display: 'flex',
+            alignItems: 'center',
+            gap: '8px',
+            background: 'rgba(11, 13, 38, 0.75)',
+            padding: '6px 14px',
+            borderRadius: '24px',
+            backdropFilter: 'blur(6px)',
+            border: '1px solid rgba(255, 255, 255, 0.15)',
+          }}>
+            {heroSlides.map((slide, i) => (
+              <button
+                key={slide.id}
+                type="button"
+                onClick={() => setCurrentSlide(i)}
+                aria-label={`Go to slide ${i + 1}`}
+                style={{
+                  width: currentSlide === i ? '24px' : '8px',
+                  height: '8px',
+                  borderRadius: '4px',
+                  background: currentSlide === i ? '#ea580c' : 'rgba(255, 255, 255, 0.45)',
+                  border: 'none',
+                  cursor: 'pointer',
+                  padding: 0,
+                  transition: 'all 0.3s ease',
+                }}
+              />
+            ))}
+          </div>
+        </div>
       </div>
-      <div className="fab-hero__side"><span>LA / CHENNAI</span><b>Ready for<br />the next job.</b><i>01 — 13</i></div>
-      <div className="wrap fab-hero__bottom"><span>LAKSHMI AGENCY · PARRYS</span><span>PRODUCTS / SOURCING / SUPPORT</span><a href="#about">Scroll to explore <ArrowDownRight size={15} /></a></div>
     </section>
 
     {/* Quick intro */}
