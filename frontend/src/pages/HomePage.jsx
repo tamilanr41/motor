@@ -133,282 +133,182 @@ export default function HomePage() {
   const email = settings.email || 'chennailakshmiagency@gmail.com';
 
   return <>
-    {/* Hero with 3-Image Carousel Background and Restored Content */}
+    {/* Pure 3-Banner Hero Slider */}
     <section
-      className="fab-hero"
+      className="hero-slider-pure-section"
       ref={heroRef}
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
       onTouchStart={handleTouchStart}
       onTouchEnd={handleTouchEnd}
-      style={{ position: 'relative' }}
+      style={{
+        position: 'relative',
+        background: '#07091c',
+        width: '100%',
+        paddingTop: '110px',
+        paddingBottom: '24px',
+        overflow: 'hidden',
+      }}
     >
-      {/* 3 Sliding Background Banners */}
-      <div
-        className="fab-hero__slider-bg"
-        style={{
-          position: 'absolute',
-          inset: 0,
-          zIndex: -3,
+      <div style={{
+        position: 'relative',
+        width: '100%',
+        maxWidth: '1240px',
+        margin: '0 auto',
+        padding: '0 12px',
+      }}>
+        {/* Slider Frame */}
+        <div style={{
+          position: 'relative',
           overflow: 'hidden',
+          width: '100%',
+          aspectRatio: '1024 / 682',
+          maxHeight: '660px',
+          borderRadius: '10px',
+          boxShadow: '0 16px 40px rgba(0, 0, 0, 0.45)',
           background: '#07091c',
-        }}
-      >
-        {heroSlides.map((slide, idx) => (
-          <motion.div
-            key={slide.id}
-            initial={false}
-            animate={{
-              opacity: currentSlide === idx ? 1 : 0,
-              scale: currentSlide === idx ? 1 : 1.04,
-            }}
-            transition={{ duration: 0.75, ease: 'easeInOut' }}
-            style={{
-              position: 'absolute',
-              inset: '-5% 0 -5% 0',
-              backgroundImage: `url("${slide.image}")`,
-              backgroundPosition: 'center right',
-              backgroundSize: 'cover',
-              backgroundRepeat: 'no-repeat',
-              pointerEvents: currentSlide === idx ? 'auto' : 'none',
-              filter: 'saturate(0.95) contrast(1.05)',
-            }}
-          />
-        ))}
-      </div>
-
-      {/* Dark overlay & tech grid for crisp contrast */}
-      <div className="fab-hero__overlay" />
-      <div className="fab-hero__grid" />
-
-      {/* Hero Foreground Content */}
-      <div className="wrap fab-hero__inner">
-        <motion.div initial="hidden" animate="show" variants={stagger}>
-          <motion.span className="fab-kicker" variants={reveal}>
-            INDUSTRIAL SUPPLIES <i /> PARRYS · CHENNAI
-          </motion.span>
-          <motion.h1 variants={reveal}>
-            {banner?.title || (
-              <>
-                Find the right product.
-                <br />
-                <em>Keep work moving.</em>
-              </>
-            )}
-          </motion.h1>
-          <motion.p variants={reveal}>
-            {banner?.subtitle ||
-              'Pumps, electric motors, plumbing, electrical and sanitary essentials — sourced for domestic, commercial and industrial requirements.'}
-          </motion.p>
-          <motion.div className="fab-hero__actions" variants={reveal}>
-            <Link className="fab-btn" to={banner?.cta_url || '/products'}>
-              {banner?.cta_label || 'Explore the catalogue'} <ArrowUpRight size={17} />
-            </Link>
-            <Link className="fab-btn fab-btn--ghost" to="/quote">
-              Request a quote <ArrowRight size={16} />
-            </Link>
-          </motion.div>
-
-          {/* Active Featured Slide Indicator & Direct Category Link */}
-          <motion.div
-            variants={reveal}
-            style={{
-              marginTop: '28px',
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: '12px',
-              flexWrap: 'wrap',
-              background: 'rgba(11, 13, 38, 0.72)',
-              padding: '8px 18px',
-              borderRadius: '30px',
-              border: '1px solid rgba(255, 255, 255, 0.18)',
-              backdropFilter: 'blur(8px)',
-            }}
-          >
-            <span
-              style={{
-                fontSize: '11px',
-                fontWeight: 700,
-                color: '#ff8571',
-                textTransform: 'uppercase',
-                letterSpacing: '.12em',
-                display: 'flex',
-                alignItems: 'center',
-                gap: '6px',
-              }}
-            >
-              <span
+        }}>
+          <div style={{
+            display: 'flex',
+            width: '100%',
+            height: '100%',
+            transform: `translateX(-${currentSlide * 100}%)`,
+            transition: 'transform 0.65s cubic-bezier(0.25, 1, 0.5, 1)',
+          }}>
+            {heroSlides.map((slide, idx) => (
+              <div
+                key={slide.id}
                 style={{
-                  width: '8px',
-                  height: '8px',
-                  borderRadius: '50%',
-                  background: '#ea580c',
-                  display: 'inline-block',
-                }}
-              />
-              Banner 0{currentSlide + 1} of 0{heroSlides.length}:
-            </span>
-            <Link
-              to={heroSlides[currentSlide].to}
-              style={{
-                color: '#ffffff',
-                fontSize: '12px',
-                fontWeight: 600,
-                textDecoration: 'none',
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '6px',
-              }}
-            >
-              <span>{heroSlides[currentSlide].label}</span>
-              <ArrowRight size={13} style={{ color: '#ea580c' }} />
-            </Link>
-
-            {/* Slide Arrows on Mobile / In-flow */}
-            <div style={{ display: 'flex', alignItems: 'center', gap: '6px', marginLeft: '6px', borderLeft: '1px solid rgba(255,255,255,0.2)', paddingLeft: '10px' }}>
-              <button
-                type="button"
-                onClick={(e) => { e.preventDefault(); prevSlide(); }}
-                aria-label="Previous slide"
-                style={{
-                  width: '24px',
-                  height: '24px',
-                  borderRadius: '50%',
-                  background: 'rgba(255, 255, 255, 0.12)',
-                  border: 'none',
-                  color: '#ffffff',
-                  display: 'grid',
-                  placeItems: 'center',
-                  cursor: 'pointer',
-                  padding: 0,
+                  minWidth: '100%',
+                  height: '100%',
+                  position: 'relative',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
                 }}
               >
-                <ChevronLeft size={14} />
-              </button>
-              <button
-                type="button"
-                onClick={(e) => { e.preventDefault(); nextSlide(); }}
-                aria-label="Next slide"
-                style={{
-                  width: '24px',
-                  height: '24px',
-                  borderRadius: '50%',
-                  background: 'rgba(255, 255, 255, 0.12)',
-                  border: 'none',
-                  color: '#ffffff',
-                  display: 'grid',
-                  placeItems: 'center',
-                  cursor: 'pointer',
-                  padding: 0,
-                }}
-              >
-                <ChevronRight size={14} />
-              </button>
-            </div>
-          </motion.div>
-        </motion.div>
-      </div>
+                <Link
+                  to={slide.to}
+                  title={`Click to explore ${slide.label}`}
+                  style={{
+                    display: 'block',
+                    width: '100%',
+                    height: '100%',
+                    textDecoration: 'none',
+                    position: 'relative',
+                  }}
+                >
+                  <img
+                    src={slide.image}
+                    alt={slide.alt}
+                    loading={idx === 0 ? 'eager' : 'lazy'}
+                    style={{
+                      width: '100%',
+                      height: '100%',
+                      objectFit: 'contain',
+                      display: 'block',
+                      background: '#07091c',
+                    }}
+                  />
+                </Link>
+              </div>
+            ))}
+          </div>
 
-      {/* Side Stamp & Slide Indicators on Desktop */}
-      <div className="fab-hero__side">
-        <span>LA / CHENNAI</span>
-        <b>
-          Ready for
-          <br />
-          the next job.
-        </b>
-        <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginTop: '6px' }}>
+          {/* Previous Arrow Button */}
           <button
             type="button"
             onClick={(e) => { e.preventDefault(); prevSlide(); }}
-            aria-label="Previous banner"
+            aria-label="Previous slide"
             style={{
-              width: '32px',
-              height: '32px',
+              position: 'absolute',
+              top: '50%',
+              left: '12px',
+              transform: 'translateY(-50%)',
+              zIndex: 10,
+              width: '46px',
+              height: '46px',
               borderRadius: '50%',
-              background: 'rgba(255, 255, 255, 0.12)',
-              border: '1px solid rgba(255, 255, 255, 0.22)',
+              background: 'rgba(11, 13, 38, 0.72)',
+              border: '1px solid rgba(255, 255, 255, 0.25)',
               color: '#ffffff',
               display: 'grid',
               placeItems: 'center',
               cursor: 'pointer',
+              backdropFilter: 'blur(6px)',
               transition: 'all 0.2s ease',
             }}
             onMouseEnter={(e) => { e.currentTarget.style.background = '#ea580c'; }}
-            onMouseLeave={(e) => { e.currentTarget.style.background = 'rgba(255, 255, 255, 0.12)'; }}
+            onMouseLeave={(e) => { e.currentTarget.style.background = 'rgba(11, 13, 38, 0.72)'; }}
           >
-            <ChevronLeft size={16} />
+            <ChevronLeft size={24} />
           </button>
-          <span style={{ fontSize: '11px', color: '#ff8571', fontWeight: 700, minWidth: '40px', textAlign: 'center' }}>
-            0{currentSlide + 1} / 0{heroSlides.length}
-          </span>
+
+          {/* Next Arrow Button */}
           <button
             type="button"
             onClick={(e) => { e.preventDefault(); nextSlide(); }}
-            aria-label="Next banner"
+            aria-label="Next slide"
             style={{
-              width: '32px',
-              height: '32px',
+              position: 'absolute',
+              top: '50%',
+              right: '12px',
+              transform: 'translateY(-50%)',
+              zIndex: 10,
+              width: '46px',
+              height: '46px',
               borderRadius: '50%',
-              background: 'rgba(255, 255, 255, 0.12)',
-              border: '1px solid rgba(255, 255, 255, 0.22)',
+              background: 'rgba(11, 13, 38, 0.72)',
+              border: '1px solid rgba(255, 255, 255, 0.25)',
               color: '#ffffff',
               display: 'grid',
               placeItems: 'center',
               cursor: 'pointer',
+              backdropFilter: 'blur(6px)',
               transition: 'all 0.2s ease',
             }}
             onMouseEnter={(e) => { e.currentTarget.style.background = '#ea580c'; }}
-            onMouseLeave={(e) => { e.currentTarget.style.background = 'rgba(255, 255, 255, 0.12)'; }}
+            onMouseLeave={(e) => { e.currentTarget.style.background = 'rgba(11, 13, 38, 0.72)'; }}
           >
-            <ChevronRight size={16} />
+            <ChevronRight size={24} />
           </button>
+
+          {/* Bottom Dots Indicator */}
+          <div style={{
+            position: 'absolute',
+            bottom: '16px',
+            left: '50%',
+            transform: 'translateX(-50%)',
+            zIndex: 10,
+            display: 'flex',
+            alignItems: 'center',
+            gap: '8px',
+            background: 'rgba(11, 13, 38, 0.8)',
+            padding: '7px 16px',
+            borderRadius: '24px',
+            backdropFilter: 'blur(6px)',
+            border: '1px solid rgba(255, 255, 255, 0.18)',
+          }}>
+            {heroSlides.map((slide, i) => (
+              <button
+                key={slide.id}
+                type="button"
+                onClick={() => setCurrentSlide(i)}
+                aria-label={`Go to slide ${i + 1}`}
+                style={{
+                  width: currentSlide === i ? '26px' : '8px',
+                  height: '8px',
+                  borderRadius: '4px',
+                  background: currentSlide === i ? '#ea580c' : 'rgba(255, 255, 255, 0.45)',
+                  border: 'none',
+                  cursor: 'pointer',
+                  padding: 0,
+                  transition: 'all 0.3s ease',
+                }}
+              />
+            ))}
+          </div>
         </div>
-
-        {/* Slide Indicator Dots */}
-        <div style={{ display: 'flex', gap: '6px', marginTop: '2px' }}>
-          {heroSlides.map((s, idx) => (
-            <button
-              key={s.id}
-              type="button"
-              onClick={() => setCurrentSlide(idx)}
-              aria-label={`Go to slide ${idx + 1}`}
-              style={{
-                width: currentSlide === idx ? '22px' : '6px',
-                height: '6px',
-                borderRadius: '3px',
-                background: currentSlide === idx ? '#ea580c' : 'rgba(255, 255, 255, 0.35)',
-                border: 'none',
-                cursor: 'pointer',
-                padding: 0,
-                transition: 'all 0.3s ease',
-              }}
-            />
-          ))}
-        </div>
-      </div>
-
-      {/* Bottom Bar */}
-      <div className="wrap fab-hero__bottom">
-        <span>LAKSHMI AGENCY · PARRYS</span>
-        <span>PRODUCTS / SOURCING / SUPPORT</span>
-        <a href="#about">
-          Scroll to explore <ArrowDownRight size={15} />
-        </a>
-      </div>
-    </section>
-
-    {/* Quick intro */}
-    <section className="fab-intro">
-      <div className="wrap fab-intro__grid">
-        <div><span className="fab-label">ABOUT US</span><h2>We work with any type of <em>industrial product.</em></h2></div>
-        <p>From a single replacement part to a wider project list, our team helps you narrow down options, check specifications and confirm availability.</p>
-      </div>
-      <div className="wrap fab-intro__quick">
-        <div><span>01 / PRODUCT RANGE</span><b>{String(categories.length || fallbackCatalogue.categories.length).padStart(2, '0')} families</b></div>
-        <div><span>02 / LISTED ENTRIES</span><b>{totalProducts}+ ranges</b></div>
-        <div><span>03 / BRAND OPTIONS</span><b>{totalBrands}+ references</b></div>
-        <Link to="/products">Open the catalogue <ArrowUpRight size={16} /></Link>
       </div>
     </section>
 
