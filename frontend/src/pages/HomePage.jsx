@@ -162,7 +162,7 @@ export default function HomePage() {
           position: 'relative',
           overflow: 'hidden',
           width: '100%',
-          aspectRatio: '1024 / 682',
+          aspectRatio: '1024 / 616',
           maxHeight: '660px',
           borderRadius: '10px',
           boxShadow: '0 16px 40px rgba(0, 0, 0, 0.45)',
