@@ -544,28 +544,6 @@ export default function HomePage() {
       </div>
     </section>
 
-    {/* Services */}
-    <section className="fab-section fab-services">
-      <div className="wrap">
-        <div className="fab-section-head">
-          <div><span className="fab-label">CORPORATE SERVICE</span><h2>Industrial product supply<br />&amp; <em>enquiry support.</em></h2></div>
-          <div><p>Tell us what you need. We use your application details to point you towards the right product family and confirm availability.</p><Link className="fab-text-link" to="/services">All services <ArrowRight size={16} /></Link></div>
-        </div>
-        <motion.div className="fab-service-grid" variants={stagger} initial="hidden" whileInView="show" viewport={{ once: true, amount: .12 }}>
-          {productsServices.map(({ icon: Icon, title, text, to }, i) => (
-            <motion.div className="fab-service" variants={reveal} key={title} whileHover={{ y: -6 }}>
-              <Link to={to}>
-                <span className="fab-service__num">0{i + 1}</span>
-                <span className="fab-service__icon"><Icon size={27} strokeWidth={1.5} /></span>
-                <h3>{title}</h3>
-                <p>{text}</p>
-                <span className="fab-service__more">View range <ArrowUpRight size={16} /></span>
-              </Link>
-            </motion.div>
-          ))}
-        </motion.div>
-      </div>
-    </section>
 
     {/* Portfolio-style product families */}
     <section className="fab-section fab-portfolio">
