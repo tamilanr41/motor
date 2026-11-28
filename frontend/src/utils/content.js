@@ -58,7 +58,27 @@ const photoPool = [
 
 const hashValue = (value) => String(value || '').split('').reduce((total, char) => ((total * 31) + char.charCodeAt(0)) >>> 0, 7);
 
-export const brandImageFor = (brand, width = 620) => unsplash(photoPool[hashValue(brand?.slug || brand?.name) % photoPool.length], width);
+export const brandLogoMap = {
+  cri: '/images/brands/cri.png',
+  kirloskar: '/images/brands/kirloskar.png',
+  texmo: '/images/brands/texmo.png',
+  finolex: '/images/brands/finolex.png',
+  supreme: '/images/brands/supreme.png',
+  'v-guard': '/images/brands/v-guard.png',
+  vguard: '/images/brands/v-guard.png',
+  crompton: '/images/brands/crompton.png',
+  ashirvad: '/images/brands/ashirvad.png',
+  suguna: '/images/brands/suguna.jpg',
+  ramesh: '/images/brands/ramesh.png',
+};
+
+export const brandImageFor = (brand, width = 620) => {
+  const slug = String(brand?.slug || brand?.name || '').toLowerCase().replace(/[^a-z0-9]/g, '-');
+  for (const [key, path] of Object.entries(brandLogoMap)) {
+    if (slug.includes(key)) return path;
+  }
+  return brand?.logo_url || unsplash(photoPool[hashValue(brand?.slug || brand?.name) % photoPool.length], width);
+};
 export const serviceImageFor = (name, width = 760) => unsplash(photoPool[hashValue(name) % photoPool.length], width);
 const fallbackProductPools = {
   pumps: [

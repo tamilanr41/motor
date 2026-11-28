@@ -45,18 +45,19 @@ const heroSlides = [
 ];
 
 const featuredPartnerBrands = [
-  { name: 'CRI PUMPS', slug: 'cri', category: 'Pumps & Motors' },
-  { name: 'SUGUNA', slug: 'suguna', category: 'Pumps & Motors' },
-  { name: 'CROMPTON', slug: 'crompton', category: 'Pumps & Electricals' },
-  { name: 'V-GUARD', slug: 'v-guard', category: 'Pumps & Motors' },
+  { name: 'CRI PUMPS', slug: 'cri', category: 'Pumps & Motors', logo: '/images/brands/cri.png' },
+  { name: 'SUGUNA', slug: 'suguna', category: 'Pumps & Motors', logo: '/images/brands/suguna.jpg' },
+  { name: 'CROMPTON', slug: 'crompton', category: 'Pumps & Electricals', logo: '/images/brands/crompton.png' },
+  { name: 'KIRLOSKAR', slug: 'kirloskar', category: 'Pumps & Motors', logo: '/images/brands/kirloskar.png' },
+  { name: 'TEXMO', slug: 'texmo', category: 'Submersible Pumps', logo: '/images/brands/texmo.png' },
+  { name: 'V-GUARD', slug: 'v-guard', category: 'Pumps & Motors', logo: '/images/brands/v-guard.png' },
+  { name: 'ASHIRVAD', slug: 'ashirvad', category: 'Pipes & Fittings', logo: '/images/brands/ashirvad.png' },
+  { name: 'FINOLEX', slug: 'finolex', category: 'Pipes & Cables', logo: '/images/brands/finolex.png' },
+  { name: 'SUPREME', slug: 'supreme', category: 'Pipes & Sanitary', logo: '/images/brands/supreme.png' },
+  { name: 'RAMESH', slug: 'ramesh', category: 'Hitech Pumps', logo: '/images/brands/ramesh.png' },
   { name: 'SENBA', slug: 'senba', category: 'Domestic Pumps' },
-  { name: 'KIRLOSKAR', slug: 'kirloskar', category: 'Pumps & Motors' },
   { name: 'ABB', slug: 'abb', category: 'Electric Motors' },
   { name: 'BOSCH', slug: 'bosch', category: 'Power Tools' },
-  { name: 'TEXMO', slug: 'texmo', category: 'Submersible Pumps' },
-  { name: 'ASHIRVAD', slug: 'ashirvad', category: 'Pipes & Fittings' },
-  { name: 'FINOLEX', slug: 'finolex', category: 'Pipes & Cables' },
-  { name: 'SUPREME', slug: 'supreme', category: 'Pipes & Sanitary' },
   { name: 'PARRYWARE', slug: 'parryware', category: 'Sanitary Ware' },
   { name: 'DEV ENGINEERS', slug: 'dev-engineers', category: 'Gear Pumps' },
   { name: 'LUBI', slug: 'lubi', category: 'Immersion & Coolant' },
@@ -538,45 +539,99 @@ export default function HomePage() {
           </p>
         </div>
       </div>
-      <div className="fab-marquee" style={{ border: 0, padding: '12px 0', background: 'transparent' }}>
-        <div className="fab-marquee__track" style={{ gap: '20px' }}>
+      <div className="fab-marquee" style={{ border: 0, padding: '16px 0', background: 'transparent' }}>
+        <div className="fab-marquee__track" style={{ gap: '22px' }}>
           {[featuredPartnerBrands, featuredPartnerBrands].flat().map((b, i) => (
             <Link
               key={`${b.slug}-${i}`}
               to={`/brands/${b.slug}`}
               className="brand-scroll-card"
+              title={`${b.name} - ${b.category}`}
               style={{
                 display: 'flex',
                 alignItems: 'center',
-                gap: '12px',
-                padding: '12px 22px',
+                gap: '14px',
+                padding: '10px 18px',
                 background: '#ffffff',
                 border: '1px solid #e2e8f0',
-                boxShadow: '0 4px 14px rgba(15, 23, 42, 0.04)',
-                borderRadius: '6px',
+                boxShadow: '0 4px 14px rgba(15, 23, 42, 0.05)',
+                borderRadius: '8px',
                 textDecoration: 'none',
-                minWidth: '180px',
-                height: '68px',
+                minWidth: '220px',
+                height: '76px',
+                flexShrink: 0,
                 transition: 'all 0.2s ease',
               }}
             >
-              <span style={{
-                width: '38px',
-                height: '38px',
-                background: '#f8fafc',
-                color: '#ea580c',
-                display: 'grid',
-                placeItems: 'center',
-                fontWeight: 800,
-                fontSize: '13px',
-                borderRadius: '4px',
-                border: '1px solid #e2e8f0',
-              }}>
-                {b.name.slice(0, 2).toUpperCase()}
-              </span>
-              <div>
-                <b style={{ display: 'block', color: '#0f172a', fontSize: '14px', fontWeight: 700, whiteSpace: 'nowrap' }}>{b.name}</b>
-                <small style={{ color: '#64748b', fontSize: '10px', textTransform: 'uppercase', letterSpacing: '.05em', display: 'block' }}>{b.category}</small>
+              <div
+                style={{
+                  width: '92px',
+                  height: '52px',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  padding: '4px',
+                  background: '#f8fafc',
+                  borderRadius: '6px',
+                  border: '1px solid #f1f5f9',
+                  flexShrink: 0,
+                }}
+              >
+                {b.logo ? (
+                  <img
+                    src={b.logo}
+                    alt={`${b.name} logo`}
+                    loading="lazy"
+                    style={{
+                      maxWidth: '100%',
+                      maxHeight: '100%',
+                      objectFit: 'contain',
+                      display: 'block',
+                    }}
+                  />
+                ) : (
+                  <span
+                    style={{
+                      fontWeight: 800,
+                      fontSize: '13px',
+                      color: '#ea580c',
+                      letterSpacing: '.05em',
+                    }}
+                  >
+                    {b.name.slice(0, 3)}
+                  </span>
+                )}
+              </div>
+              <div style={{ minWidth: 0, overflow: 'hidden' }}>
+                <b
+                  style={{
+                    display: 'block',
+                    color: '#0f172a',
+                    fontSize: '13px',
+                    fontWeight: 700,
+                    whiteSpace: 'nowrap',
+                    overflow: 'hidden',
+                    textOverflow: 'ellipsis',
+                  }}
+                >
+                  {b.name}
+                </b>
+                <small
+                  style={{
+                    color: '#ea580c',
+                    fontSize: '10px',
+                    textTransform: 'uppercase',
+                    letterSpacing: '.06em',
+                    fontWeight: 600,
+                    display: 'block',
+                    marginTop: '2px',
+                    whiteSpace: 'nowrap',
+                    overflow: 'hidden',
+                    textOverflow: 'ellipsis',
+                  }}
+                >
+                  {b.category}
+                </small>
               </div>
             </Link>
           ))}
