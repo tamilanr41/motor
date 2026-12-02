@@ -295,15 +295,15 @@ export default function HomePage() {
               borderRadius: '50%',
               background: 'rgba(255, 255, 255, 0.92)',
               border: '1px solid #cbd5e1',
-              color: '#0f172a',
+              color: '#090909',
               display: 'grid',
               placeItems: 'center',
               cursor: 'pointer',
-              boxShadow: '0 4px 12px rgba(15, 23, 42, 0.12)',
+              boxShadow: '0 4px 12px rgba(9, 9, 9, 0.1)',
               transition: 'all 0.2s ease',
             }}
-            onMouseEnter={(e) => { e.currentTarget.style.background = '#fa4729'; e.currentTarget.style.color = '#ffffff'; }}
-            onMouseLeave={(e) => { e.currentTarget.style.background = 'rgba(255, 255, 255, 0.92)'; e.currentTarget.style.color = '#0f172a'; }}
+            onMouseEnter={(e) => { e.currentTarget.style.background = 'linear-gradient(90deg, #00b3ff 0%, #bf2bdd 55%, #e70082 100%)'; e.currentTarget.style.color = '#ffffff'; }}
+            onMouseLeave={(e) => { e.currentTarget.style.background = 'rgba(255, 255, 255, 0.92)'; e.currentTarget.style.color = '#090909'; }}
           >
             <ChevronLeft size={20} />
           </button>
@@ -323,16 +323,16 @@ export default function HomePage() {
               height: '38px',
               borderRadius: '50%',
               background: 'rgba(255, 255, 255, 0.92)',
-              border: '1px solid #cbd5e1',
-              color: '#0f172a',
+              border: '1px solid #e5e7eb',
+              color: '#090909',
               display: 'grid',
               placeItems: 'center',
               cursor: 'pointer',
-              boxShadow: '0 4px 12px rgba(15, 23, 42, 0.12)',
+              boxShadow: '0 4px 12px rgba(9, 9, 9, 0.1)',
               transition: 'all 0.2s ease',
             }}
-            onMouseEnter={(e) => { e.currentTarget.style.background = '#fa4729'; e.currentTarget.style.color = '#ffffff'; }}
-            onMouseLeave={(e) => { e.currentTarget.style.background = 'rgba(255, 255, 255, 0.92)'; e.currentTarget.style.color = '#0f172a'; }}
+            onMouseEnter={(e) => { e.currentTarget.style.background = 'linear-gradient(90deg, #00b3ff 0%, #bf2bdd 55%, #e70082 100%)'; e.currentTarget.style.color = '#ffffff'; }}
+            onMouseLeave={(e) => { e.currentTarget.style.background = 'rgba(255, 255, 255, 0.92)'; e.currentTarget.style.color = '#090909'; }}
           >
             <ChevronRight size={20} />
           </button>
@@ -350,8 +350,8 @@ export default function HomePage() {
             background: 'rgba(255, 255, 255, 0.92)',
             padding: '5px 12px',
             borderRadius: '20px',
-            border: '1px solid #cbd5e1',
-            boxShadow: '0 4px 10px rgba(15, 23, 42, 0.1)',
+            border: '1px solid #e5e7eb',
+            boxShadow: '0 4px 10px rgba(9, 9, 9, 0.08)',
           }}>
             {heroSlides.map((slide, i) => (
               <button
@@ -363,7 +363,7 @@ export default function HomePage() {
                   width: currentSlide === i ? '22px' : '8px',
                   height: '8px',
                   borderRadius: '4px',
-                  background: currentSlide === i ? '#fa4729' : '#cbd5e1',
+                  background: currentSlide === i ? 'linear-gradient(90deg, #00b3ff 0%, #bf2bdd 55%, #e70082 100%)' : '#d4d4d8',
                   border: 'none',
                   cursor: 'pointer',
                   padding: 0,
@@ -434,26 +434,26 @@ export default function HomePage() {
                   marginBottom: '20px',
                   boxShadow: '0 4px 16px rgba(15, 23, 42, 0.04)',
                 }}>
-                  <p style={{ fontSize: '13px', color: '#334155', lineHeight: 1.7, margin: '0 0 18px', fontStyle: 'italic', borderLeft: '3px solid #fa4729', paddingLeft: '12px' }}>
+                  <p style={{ fontSize: '13px', color: '#3f3f46', lineHeight: 1.7, margin: '0 0 18px', fontStyle: 'italic', borderLeft: '3px solid #bf2bdd', paddingLeft: '12px' }}>
                     "Our focus is on providing quality products, competitive pricing and friendly customer service. Whether you need a single product for your home or bulk quantities for a commercial project, Lakshmi Agency welcomes your enquiry."
                   </p>
 
                   <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(170px, 1fr))', gap: '14px' }}>
-                    <div style={{ background: '#ffffff', padding: '16px', border: '1px solid #e2e8f0', borderTop: '3px solid #fa4729', borderRadius: '4px' }}>
-                      <span style={{ fontSize: '11px', fontWeight: 800, color: '#fa4729', letterSpacing: '.08em', display: 'block', marginBottom: '6px' }}>OUR VISION</span>
-                      <p style={{ fontSize: '12px', color: '#475569', lineHeight: 1.6, margin: 0 }}>
+                    <div style={{ background: '#ffffff', padding: '16px', border: '1px solid #e5e7eb', borderTop: '3px solid #00b3ff', borderRadius: '6px' }}>
+                      <span style={{ fontSize: '11px', fontWeight: 800, color: '#00b3ff', letterSpacing: '.08em', display: 'block', marginBottom: '6px' }}>OUR VISION</span>
+                      <p style={{ fontSize: '12px', color: '#52525b', lineHeight: 1.6, margin: 0 }}>
                         To become Chennai's most trusted one-stop destination for Pumps &amp; Motors, Electrical, Plumbing, Pipes and Sanitary Products.
                       </p>
                     </div>
-                    <div style={{ background: '#ffffff', padding: '16px', border: '1px solid #e2e8f0', borderTop: '3px solid #181d4e', borderRadius: '4px' }}>
-                      <span style={{ fontSize: '11px', fontWeight: 800, color: '#181d4e', letterSpacing: '.08em', display: 'block', marginBottom: '6px' }}>OUR MISSION</span>
-                      <p style={{ fontSize: '12px', color: '#475569', lineHeight: 1.6, margin: 0 }}>
+                    <div style={{ background: '#ffffff', padding: '16px', border: '1px solid #e5e7eb', borderTop: '3px solid #bf2bdd', borderRadius: '6px' }}>
+                      <span style={{ fontSize: '11px', fontWeight: 800, color: '#bf2bdd', letterSpacing: '.08em', display: 'block', marginBottom: '6px' }}>OUR MISSION</span>
+                      <p style={{ fontSize: '12px', color: '#52525b', lineHeight: 1.6, margin: 0 }}>
                         To provide quality products, competitive pricing and reliable customer service while building long-term customer relationships.
                       </p>
                     </div>
-                    <div style={{ background: '#ffffff', padding: '16px', border: '1px solid #e2e8f0', borderTop: '3px solid #fa4729', borderRadius: '4px' }}>
-                      <span style={{ fontSize: '11px', fontWeight: 800, color: '#fa4729', letterSpacing: '.08em', display: 'block', marginBottom: '6px' }}>OUR GOAL</span>
-                      <p style={{ fontSize: '12px', color: '#475569', lineHeight: 1.6, margin: 0 }}>
+                    <div style={{ background: '#ffffff', padding: '16px', border: '1px solid #e5e7eb', borderTop: '3px solid #e70082', borderRadius: '6px' }}>
+                      <span style={{ fontSize: '11px', fontWeight: 800, color: '#e70082', letterSpacing: '.08em', display: 'block', marginBottom: '6px' }}>OUR GOAL</span>
+                      <p style={{ fontSize: '12px', color: '#52525b', lineHeight: 1.6, margin: 0 }}>
                         To deliver the right product on time for every domestic, agricultural, commercial and industrial need—all under one roof.
                       </p>
                     </div>
@@ -465,21 +465,21 @@ export default function HomePage() {
 
           <div style={{ display: 'flex', gap: '16px', alignItems: 'center', flexWrap: 'wrap' }}>
             <Link className="fab-text-link" to="/about">Read complete business profile <ArrowRight size={16} /></Link>
-            <Link className="fab-text-link" to="/gallery" style={{ color: '#fa4729' }}>View store gallery <ArrowUpRight size={15} /></Link>
+            <Link className="fab-text-link" to="/gallery" style={{ color: '#e70082' }}>View store gallery <ArrowUpRight size={15} /></Link>
           </div>
         </div>
       </div>
     </section>
 
     {/* Brand strip */}
-    <section className="fab-clients" style={{ padding: '48px 0 54px', background: '#ffffff', borderTop: '1px solid #e2e8f0', borderBottom: '1px solid #e2e8f0' }}>
+    <section className="fab-clients" style={{ padding: '48px 0 54px', background: '#ffffff', borderTop: '1px solid #e5e7eb', borderBottom: '1px solid #e5e7eb' }}>
       <div className="wrap">
         <div style={{ textAlign: 'center', maxWidth: '820px', margin: '0 auto 26px' }}>
-          <span className="fab-label" style={{ color: '#fa4729', letterSpacing: '.12em' }}>BRAND REFERENCES</span>
-          <h2 style={{ fontSize: 'clamp(26px, 3.2vw, 36px)', fontWeight: 700, margin: '8px 0 12px', color: '#0f172a' }}>
-            Explore Our Trusted Brands
+          <span className="fab-label" style={{ color: '#e70082', letterSpacing: '.12em' }}>BRAND REFERENCES</span>
+          <h2 style={{ fontSize: 'clamp(26px, 3.2vw, 36px)', fontWeight: 700, margin: '8px 0 12px', color: '#090909' }}>
+            Explore Our <span className="text-gradient-brand">Trusted Brands</span>
           </h2>
-          <p style={{ color: '#475569', fontSize: '14px', lineHeight: 1.65, margin: 0 }}>
+          <p style={{ color: '#52525b', fontSize: '14px', lineHeight: 1.65, margin: 0 }}>
             We bring you a wide range of quality Pumps, Motors, Electrical, Plumbing and Sanitary products from multiple trusted brands, all under one roof.
           </p>
         </div>
@@ -498,8 +498,8 @@ export default function HomePage() {
                 gap: '12px',
                 padding: '8px 14px',
                 background: '#ffffff',
-                border: '1px solid #e2e8f0',
-                boxShadow: '0 4px 12px rgba(15, 23, 42, 0.04)',
+                border: '1px solid #e5e7eb',
+                boxShadow: '0 4px 12px rgba(9, 9, 9, 0.04)',
                 borderRadius: '8px',
                 textDecoration: 'none',
                 minWidth: '190px',
@@ -539,7 +539,7 @@ export default function HomePage() {
                     style={{
                       fontWeight: 800,
                       fontSize: '12px',
-                      color: '#fa4729',
+                      color: '#bf2bdd',
                       letterSpacing: '.05em',
                     }}
                   >
@@ -551,7 +551,7 @@ export default function HomePage() {
                 <b
                   style={{
                     display: 'block',
-                    color: '#0f172a',
+                    color: '#090909',
                     fontSize: '12px',
                     fontWeight: 700,
                     whiteSpace: 'nowrap',
@@ -563,7 +563,7 @@ export default function HomePage() {
                 </b>
                 <small
                   style={{
-                    color: '#fa4729',
+                    color: '#e70082',
                     fontSize: '9px',
                     textTransform: 'uppercase',
                     letterSpacing: '.06em',
@@ -638,16 +638,16 @@ export default function HomePage() {
               <span>{t.id}</span>
               <div style={{ display: 'flex', gap: '3px', margin: '14px 0 8px' }}>
                 {[1, 2, 3, 4, 5].map((star) => (
-                  <Star key={star} size={14} fill="#fa4729" color="#fa4729" />
+                  <Star key={star} size={14} fill="#e70082" color="#e70082" />
                 ))}
               </div>
-              <p style={{ fontSize: '13px', color: '#334155', lineHeight: 1.7, marginBottom: '16px' }}>
+              <p style={{ fontSize: '13px', color: '#3f3f46', lineHeight: 1.7, marginBottom: '16px' }}>
                 "{t.story}"
               </p>
               <div style={{ borderTop: '1px solid #f1f5f9', paddingTop: '12px' }}>
-                <b style={{ display: 'block', fontSize: '15px', color: '#0f172a', fontFamily: "'Outfit', sans-serif" }}>{t.name}</b>
-                <small style={{ display: 'block', fontSize: '11px', color: '#64748b', marginTop: '2px' }}>{t.role}</small>
-                <small style={{ display: 'inline-block', marginTop: '6px', fontSize: '10px', fontWeight: 700, color: '#fa4729', textTransform: 'uppercase', letterSpacing: '.06em' }}>{t.product}</small>
+                <b style={{ display: 'block', fontSize: '15px', color: '#090909', fontFamily: "'Outfit', sans-serif" }}>{t.name}</b>
+                <small style={{ display: 'block', fontSize: '11px', color: '#52525b', marginTop: '2px' }}>{t.role}</small>
+                <small style={{ display: 'inline-block', marginTop: '6px', fontSize: '10px', fontWeight: 700, color: '#bf2bdd', textTransform: 'uppercase', letterSpacing: '.06em' }}>{t.product}</small>
               </div>
             </div>
           ))}
@@ -673,8 +673,8 @@ export default function HomePage() {
                 <div>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
                     <b>{item.title}</b>
-                    <small style={{ background: '#fff4f1', color: '#fa4729', fontSize: '9px', fontWeight: 700, padding: '2px 7px', borderRadius: '4px' }}>
-                      <Sparkles size={10} style={{ display: 'inline', marginRight: '3px' }} />{item.badge}
+                    <small style={{ background: 'linear-gradient(90deg, rgba(0, 179, 255, 0.14), rgba(231, 0, 130, 0.14))', color: '#bf2bdd', fontSize: '9px', fontWeight: 700, padding: '2px 8px', borderRadius: '4px' }}>
+                      <Sparkles size={10} style={{ display: 'inline', marginRight: '3px', color: '#e70082' }} />{item.badge}
                     </small>
                   </div>
                   <p>{item.body}</p>

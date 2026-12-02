@@ -136,7 +136,7 @@ function ImageDeviceUploader({
               />
             </div>
             <div className="adm-uploader-preview-info">
-              <span style={{ fontSize: '12px', fontWeight: '600', color: '#0f172a' }}>
+              <span style={{ fontSize: '12px', fontWeight: '600', color: '#090909' }}>
                 Image attached
               </span>
               <span style={{ fontSize: '11px', color: '#64748b', wordBreak: 'break-all' }}>
@@ -319,7 +319,7 @@ export function AdminLogin() {
   return (
     <div style={{
       minHeight: '100vh',
-      background: 'radial-gradient(circle at 10% 20%, #0f172a 0%, #020617 90%)',
+      background: 'radial-gradient(circle at 10% 20%, #090909 0%, #020617 90%)',
       display: 'flex',
       alignItems: 'center',
       justifyContent: 'center',
@@ -354,7 +354,7 @@ export function AdminLogin() {
           <div style={{
             width: '44px',
             height: '44px',
-            background: 'linear-gradient(135deg, #fa4729, #d9381e)',
+            background: 'linear-gradient(135deg, #00b3ff, #bf2bdd, #e70082)',
             borderRadius: '10px',
             display: 'grid',
             placeItems: 'center',
@@ -366,10 +366,10 @@ export function AdminLogin() {
             LA
           </div>
           <div>
-            <h2 style={{ margin: 0, fontSize: '18px', fontWeight: '800', color: '#0f172a' }}>
+            <h2 style={{ margin: 0, fontSize: '18px', fontWeight: '800', color: '#090909' }}>
               Lakshmi Agency
             </h2>
-            <span style={{ fontSize: '10px', fontWeight: '700', letterSpacing: '0.12em', color: '#fa4729', textTransform: 'uppercase' }}>
+            <span style={{ fontSize: '10px', fontWeight: '700', letterSpacing: '0.12em', color: '#e70082', textTransform: 'uppercase' }}>
               Admin Operations Portal
             </span>
           </div>
@@ -392,7 +392,7 @@ export function AdminLogin() {
               borderRadius: '6px',
               border: 0,
               background: mode === 'signin' ? '#ffffff' : 'transparent',
-              color: mode === 'signin' ? '#0f172a' : '#64748b',
+              color: mode === 'signin' ? '#090909' : '#64748b',
               fontWeight: '700',
               fontSize: '12px',
               cursor: 'pointer',
@@ -411,7 +411,7 @@ export function AdminLogin() {
               borderRadius: '6px',
               border: 0,
               background: mode === 'register' ? '#ffffff' : 'transparent',
-              color: mode === 'register' ? '#0f172a' : '#64748b',
+              color: mode === 'register' ? '#090909' : '#64748b',
               fontWeight: '700',
               fontSize: '12px',
               cursor: 'pointer',
@@ -423,7 +423,7 @@ export function AdminLogin() {
           </button>
         </div>
 
-        <h1 style={{ fontSize: '20px', fontWeight: '800', color: '#0f172a', margin: '0 0 6px' }}>
+        <h1 style={{ fontSize: '20px', fontWeight: '800', color: '#090909', margin: '0 0 6px' }}>
           {mode === 'signin' ? 'Welcome back' : 'Create new admin account'}
         </h1>
         <p style={{ fontSize: '12px', color: '#64748b', margin: '0 0 20px' }}>
@@ -966,7 +966,7 @@ function DashboardView({ addToast }) {
             <div className="adm-metric-label">Catalogue Products</div>
             <div className="adm-metric-num">{data?.total_products || 0}</div>
             <div className="adm-metric-footnote">
-              <Link to="/admin/products" style={{ color: '#fa4729', textDecoration: 'none', fontWeight: '700' }}>
+              <Link to="/admin/products" style={{ color: '#e70082', textDecoration: 'none', fontWeight: '700' }}>
                 Manage catalog →
               </Link>
             </div>
@@ -1041,7 +1041,7 @@ function DashboardView({ addToast }) {
       <div className="adm-panel">
         <div className="adm-panel-header">
           <h2>
-            <Users size={18} color="#fa4729" />
+            <Users size={18} color="#e70082" />
             Recent Customer Quotation Enquiries
             <span className="adm-pill-count">{data?.recent?.length || 0} Recent</span>
           </h2>
@@ -1072,7 +1072,7 @@ function DashboardView({ addToast }) {
                     </span>
                   </td>
                   <td>
-                    <span style={{ fontWeight: '600', color: '#0f172a' }}>{enq.product_name || 'General Inquiry'}</span>
+                    <span style={{ fontWeight: '600', color: '#090909' }}>{enq.product_name || 'General Inquiry'}</span>
                     {enq.quantity && <span className="adm-table-subtext">Qty: {enq.quantity}</span>}
                   </td>
                   <td>
@@ -1301,7 +1301,7 @@ function EnquiryManagerView({ addToast }) {
               {filteredEnquiries.map(enq => (
                 <tr key={enq.id}>
                   <td>
-                    <b style={{ color: '#fa4729', letterSpacing: '0.04em' }}>{enq.reference_no}</b>
+                    <b style={{ color: '#e70082', letterSpacing: '0.04em' }}>{enq.reference_no}</b>
                   </td>
                   <td>
                     <span className="adm-table-primary-text">{enq.customer_name}</span>
@@ -1458,7 +1458,7 @@ function EnquiryDetailModal({ enquiry, onClose, onUpdated, addToast }) {
             marginBottom: '20px'
           }}>
             <div>
-              <h4 style={{ margin: '0 0 4px', fontSize: '15px', color: '#0f172a' }}>
+              <h4 style={{ margin: '0 0 4px', fontSize: '15px', color: '#090909' }}>
                 {enquiry.customer_name} {enquiry.company_name ? `(${enquiry.company_name})` : ''}
               </h4>
               <div style={{ fontSize: '12px', color: '#64748b', display: 'flex', gap: '16px' }}>
@@ -1495,15 +1495,15 @@ function EnquiryDetailModal({ enquiry, onClose, onUpdated, addToast }) {
             <div className="adm-quote-sheet" id="quote-printable">
               <div className="adm-quote-sheet-head">
                 <div>
-                  <h2 style={{ margin: 0, fontSize: '18px', color: '#0f172a' }}>LAKSHMI AGENCY</h2>
+                  <h2 style={{ margin: 0, fontSize: '18px', color: '#090909' }}>LAKSHMI AGENCY</h2>
                   <p style={{ margin: '3px 0 0', fontSize: '11px', color: '#64748b' }}>
                     Old No: 99, New No: 203, Angappa Naicken Street, Parrys, Chennai – 600001<br />
                     Phone: 80127 72734 / 97872 12722 · GSTIN: 33CYHPS0640F1ZM
                   </p>
                 </div>
                 <div style={{ textAlign: 'right' }}>
-                  <b style={{ color: '#fa4729', fontSize: '14px' }}>ESTIMATE / QUOTATION</b>
-                  <div style={{ fontSize: '11px', color: '#0f172a', fontWeight: '700' }}>Ref: {enquiry.reference_no}</div>
+                  <b style={{ color: '#e70082', fontSize: '14px' }}>ESTIMATE / QUOTATION</b>
+                  <div style={{ fontSize: '11px', color: '#090909', fontWeight: '700' }}>Ref: {enquiry.reference_no}</div>
                   <div style={{ fontSize: '10px', color: '#64748b' }}>Date: {new Date().toLocaleDateString('en-IN')}</div>
                 </div>
               </div>
@@ -1561,7 +1561,7 @@ function EnquiryDetailModal({ enquiry, onClose, onUpdated, addToast }) {
                   </tr>
                   <tr style={{ background: '#f8fafc', fontWeight: '800', fontSize: '13px' }}>
                     <td colSpan="3" style={{ textAlign: 'right' }}>TOTAL AMOUNT:</td>
-                    <td style={{ textAlign: 'right', color: '#0f172a' }}>₹{calculateTotal().toLocaleString('en-IN')}</td>
+                    <td style={{ textAlign: 'right', color: '#090909' }}>₹{calculateTotal().toLocaleString('en-IN')}</td>
                   </tr>
                 </tbody>
               </table>
@@ -1586,7 +1586,7 @@ function EnquiryDetailModal({ enquiry, onClose, onUpdated, addToast }) {
           <div className="adm-form-grid" style={{ marginBottom: '20px' }}>
             <div>
               <label className="adm-label">Requested Product</label>
-              <div style={{ fontWeight: '700', fontSize: '13px', color: '#0f172a' }}>
+              <div style={{ fontWeight: '700', fontSize: '13px', color: '#090909' }}>
                 {enquiry.product_name || 'General Inquiry'}
               </div>
             </div>
@@ -1647,7 +1647,7 @@ function EnquiryDetailModal({ enquiry, onClose, onUpdated, addToast }) {
                   fontSize: '11px'
                 }}>
                   <div style={{ display: 'flex', justifyContent: 'space-between', color: '#64748b', marginBottom: '4px' }}>
-                    <b style={{ color: '#0f172a' }}>{n.admin_name}</b>
+                    <b style={{ color: '#090909' }}>{n.admin_name}</b>
                     <span>{new Date(n.created_at).toLocaleString('en-IN')}</span>
                   </div>
                   <div style={{ color: '#334155' }}>{n.note}</div>
@@ -2010,7 +2010,7 @@ function ProductManagerView({ addToast }) {
                           />
                         </div>
                         <div>
-                          <b style={{ color: '#0f172a', fontSize: '13px' }}>{p.name}</b>
+                          <b style={{ color: '#090909', fontSize: '13px' }}>{p.name}</b>
                           <span className="adm-table-subtext">
                             {p.model_number ? `Model: ${p.model_number}` : (p.availability || 'In Stock')}
                           </span>
@@ -2099,7 +2099,7 @@ function ProductManagerView({ addToast }) {
                   </div>
 
                   <div className="adm-product-card-body">
-                    <span style={{ fontSize: '10px', color: '#fa4729', fontWeight: '700', textTransform: 'uppercase' }}>
+                    <span style={{ fontSize: '10px', color: '#e70082', fontWeight: '700', textTransform: 'uppercase' }}>
                       {p.category_name}
                     </span>
                     <h3 className="adm-product-card-title">{p.name}</h3>
@@ -2567,7 +2567,7 @@ function CategoryManagerView({ addToast }) {
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(320px, 1fr))', gap: '16px', marginBottom: '32px' }}>
         {categories.map(cat => (
           <div key={cat.id} className="adm-panel" style={{ margin: 0, display: 'flex', flexDirection: 'column' }}>
-            <div style={{ height: '120px', background: '#0f172a', position: 'relative', overflow: 'hidden' }}>
+            <div style={{ height: '120px', background: '#090909', position: 'relative', overflow: 'hidden' }}>
               <img
                 src={cat.image_url || 'https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=500&q=80'}
                 alt={cat.name}
@@ -2608,7 +2608,7 @@ function CategoryManagerView({ addToast }) {
                       setSelectedCatForSub(cat);
                       setShowSubcategoryModal(true);
                     }}
-                    style={{ background: 'transparent', border: 0, color: '#fa4729', fontSize: '10px', fontWeight: '700', cursor: 'pointer' }}
+                    style={{ background: 'transparent', border: 0, color: '#e70082', fontSize: '10px', fontWeight: '700', cursor: 'pointer' }}
                   >
                     + Add Sub
                   </button>
@@ -2946,12 +2946,12 @@ function BrandManagerView({ addToast }) {
                 {b.logo_url ? (
                   <img src={b.logo_url} alt={b.name} style={{ width: '100%', height: '100%', objectFit: 'contain' }} />
                 ) : (
-                  <b style={{ color: '#fa4729', fontSize: '16px' }}>{b.name.charAt(0)}</b>
+                  <b style={{ color: '#e70082', fontSize: '16px' }}>{b.name.charAt(0)}</b>
                 )}
               </div>
 
               <div>
-                <b style={{ fontSize: '15px', color: '#0f172a' }}>{b.name}</b>
+                <b style={{ fontSize: '15px', color: '#090909' }}>{b.name}</b>
                 <span className={`adm-badge ${b.is_active ? 'adm-badge-active' : 'adm-badge-inactive'}`} style={{ display: 'block', width: 'fit-content', marginTop: '4px' }}>
                   {b.is_active ? 'Active Partner' : 'Hidden'}
                 </span>
@@ -3182,7 +3182,7 @@ function CustomerManagerView({ addToast }) {
               {filtered.map(c => (
                 <tr key={c.id}>
                   <td>
-                    <b style={{ color: '#0f172a' }}>{c.name}</b>
+                    <b style={{ color: '#090909' }}>{c.name}</b>
                     {c.company_name && <span className="adm-table-subtext">{c.company_name}</span>}
                   </td>
                   <td>
@@ -3388,7 +3388,7 @@ function BannerManagerView({ addToast }) {
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(360px, 1fr))', gap: '20px' }}>
         {banners.map(b => (
           <div key={b.id} className="adm-panel" style={{ margin: 0, overflow: 'hidden' }}>
-            <div style={{ height: '180px', position: 'relative', background: '#0f172a' }}>
+            <div style={{ height: '180px', position: 'relative', background: '#090909' }}>
               <img
                 src={b.image_url || 'https://images.unsplash.com/photo-1581092334651-ddf26d9a09d0?auto=format&fit=crop&w=800&q=80'}
                 alt={b.title}
@@ -3596,7 +3596,7 @@ function CatalogueReviewView({ addToast }) {
       <div className="adm-panel">
         <div className="adm-panel-header">
           <h2>
-            <FileSpreadsheet size={18} color="#fa4729" /> Flagged Workbook Rows
+            <FileSpreadsheet size={18} color="#e70082" /> Flagged Workbook Rows
             <span className="adm-pill-count">{rows.length} Items</span>
           </h2>
         </div>
@@ -3617,7 +3617,7 @@ function CatalogueReviewView({ addToast }) {
                 <tr key={r.id}>
                   <td><b>Row {r.row_number}</b></td>
                   <td>
-                    <span style={{ fontWeight: '700', color: '#0f172a' }}>
+                    <span style={{ fontWeight: '700', color: '#090909' }}>
                       {r.product_name || 'Spreadsheet Matrix Header'}
                     </span>
                   </td>
@@ -3702,7 +3702,7 @@ function WebsiteSettingsView({ addToast }) {
         {/* STORE DETAILS */}
         <div className="adm-panel">
           <div className="adm-panel-header">
-            <h2><Building size={18} color="#fa4729" /> Official Business & Showroom Info</h2>
+            <h2><Building size={18} color="#e70082" /> Official Business & Showroom Info</h2>
           </div>
           <div className="adm-panel-body">
             <div className="adm-form-grid">
@@ -3759,7 +3759,7 @@ function WebsiteSettingsView({ addToast }) {
         {/* BANKING DETAILS (ADMIN ONLY) */}
         <div className="adm-panel">
           <div className="adm-panel-header">
-            <h2><Lock size={18} color="#fa4729" /> Banking & RTGS / NEFT / UPI Details (Admin Only)</h2>
+            <h2><Lock size={18} color="#e70082" /> Banking & RTGS / NEFT / UPI Details (Admin Only)</h2>
           </div>
           <div className="adm-panel-body">
             <div className="adm-form-grid">
@@ -3952,7 +3952,7 @@ function ActivityLogView({ addToast }) {
                     {new Date(l.created_at).toLocaleString('en-IN')}
                   </td>
                   <td>
-                    <b style={{ color: '#0f172a' }}>{l.admin_name || 'Admin'}</b>
+                    <b style={{ color: '#090909' }}>{l.admin_name || 'Admin'}</b>
                   </td>
                   <td>
                     <span className="adm-badge adm-badge-new" style={{ textTransform: 'capitalize' }}>
@@ -4054,7 +4054,7 @@ function TeamManagerView({ addToast }) {
               {team.map(m => (
                 <tr key={m.id}>
                   <td>
-                    <b style={{ color: '#0f172a' }}>{m.name}</b>
+                    <b style={{ color: '#090909' }}>{m.name}</b>
                   </td>
                   <td style={{ color: '#475569' }}>{m.email}</td>
                   <td>

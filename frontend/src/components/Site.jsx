@@ -122,7 +122,7 @@ export function ProductCard({product}){
   const brandList=product.brand_list||String(product.brands||'').split(',').map(x=>x.trim()).filter(Boolean);
   const brandLabel=brandList.length>3?`${brandList.slice(0,2).join(', ')} +${brandList.length-2}`:brandList.join(', ');
   const priceText=product.price?`₹${Number(product.price).toLocaleString('en-IN')}`:'Enquire for Price';
-  return <article className="product-card" style={{background:'#ffffff',border:'1px solid #e2e8f0'}}>
+  return <article className="product-card" style={{background:'#ffffff',border:'1px solid #e5e7eb',borderRadius:'10px',overflow:'hidden'}}>
     <Link to={`/products/${product.slug}`} className="product-image">
       <img loading="lazy" src={image} alt={`${product.category_name||'Industrial'} range image for ${product.name}`} onError={(e)=>{if(!e.currentTarget.dataset.fallback){e.currentTarget.dataset.fallback='1';e.currentTarget.src='/products/self-priming-regenerative-domestic-water-pump.jpg';}}}/>
       <span className="image-arrow"><ArrowUpRight size={17}/></span>
@@ -134,7 +134,7 @@ export function ProductCard({product}){
         {brandLabel&&<span title={brandList.join(', ')}><b>Brand:</b> {brandLabel}</span>}
         {product.hp_rating&&<span><b>HP:</b> {product.hp_rating}</span>}
         {product.phase&&<span><b>Spec:</b> {product.phase}</span>}
-        <span style={{background:'#fff1ed',color:'#fa4729',fontWeight:700}}>{priceText}</span>
+        <span style={{background:'linear-gradient(90deg, rgba(0, 179, 255, 0.14), rgba(231, 0, 130, 0.14))',color:'#e70082',fontWeight:700}}>{priceText}</span>
       </div>
       <div className="product-actions">
         <Link to={`/products/${product.slug}`}>View details <ArrowRight size={14}/></Link>

@@ -4,29 +4,29 @@
    ========================================================================== */
 
 :root {
-  --adm-bg: #f4f6f9;
-  --adm-sidebar: #0f172a;
-  --adm-sidebar-hover: #1e293b;
-  --adm-sidebar-active: #fa4729;
+  --adm-bg: #f8fafc;
+  --adm-sidebar: #090909;
+  --adm-sidebar-hover: #18181b;
+  --adm-sidebar-active: #e70082;
   --adm-card: #ffffff;
-  --adm-border: #e2e8f0;
-  --adm-border-subtle: #edf2f7;
-  --adm-ink: #0f172a;
-  --adm-muted: #64748b;
-  --adm-orange: #fa4729;
-  --adm-orange-light: #fff5f2;
-  --adm-blue: #0284c7;
+  --adm-border: #e5e7eb;
+  --adm-border-subtle: #f3f5f9;
+  --adm-ink: #090909;
+  --adm-muted: #52525b;
+  --adm-orange: #e70082;
+  --adm-orange-light: #fdf2f8;
+  --adm-blue: #00b3ff;
   --adm-blue-light: #f0f9ff;
   --adm-green: #10b981;
   --adm-green-light: #ecfdf5;
   --adm-amber: #f59e0b;
   --adm-amber-light: #fffbeb;
-  --adm-purple: #8b5cf6;
-  --adm-purple-light: #f5f3ff;
+  --adm-purple: #bf2bdd;
+  --adm-purple-light: #faf5ff;
   --adm-danger: #ef4444;
-  --adm-shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.05);
-  --adm-shadow-md: 0 4px 14px rgba(15, 23, 42, 0.07);
-  --adm-shadow-lg: 0 10px 30px rgba(15, 23, 42, 0.12);
+  --adm-shadow-sm: 0 1px 3px rgba(9, 9, 9, 0.05);
+  --adm-shadow-md: 0 4px 14px rgba(9, 9, 9, 0.07);
+  --adm-shadow-lg: 0 10px 30px rgba(9, 9, 9, 0.12);
   --adm-radius: 10px;
 }
 
@@ -69,7 +69,7 @@
 .adm-brand-logo {
   width: 38px;
   height: 38px;
-  background: linear-gradient(135deg, #fa4729, #d9381e);
+  background: linear-gradient(135deg, #00b3ff, #bf2bdd, #e70082);
   border-radius: 8px;
   display: grid;
   place-items: center;
@@ -93,7 +93,7 @@
   font-size: 9px;
   font-weight: 600;
   letter-spacing: 0.12em;
-  color: #fa4729;
+  color: #e70082;
   text-transform: uppercase;
 }
 
@@ -136,16 +136,16 @@
 .adm-nav-item.active {
   background: linear-gradient(90deg, rgba(250, 71, 41, 0.15), rgba(250, 71, 41, 0.04));
   color: #fff;
-  border-left: 3px solid #fa4729;
+  border-left: 3px solid #e70082;
 }
 
 .adm-nav-item.active svg {
-  color: #fa4729;
+  color: #e70082;
 }
 
 .adm-nav-badge {
   margin-left: auto;
-  background: #fa4729;
+  background: #e70082;
   color: #fff;
   font-size: 9px;
   font-weight: 700;
@@ -174,7 +174,7 @@
   border-radius: 50%;
   display: grid;
   place-items: center;
-  color: #fa4729;
+  color: #e70082;
   font-weight: 700;
   font-size: 13px;
 }
@@ -324,7 +324,7 @@
 
 .adm-view-site-link:hover {
   background: #e2e8f0;
-  color: #0f172a;
+  color: #090909;
 }
 
 /* Page Body */
@@ -370,7 +370,7 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  background: #fa4729;
+  background: #e70082;
   color: #ffffff;
   padding: 9px 16px;
   border-radius: 8px;
@@ -504,7 +504,7 @@
 
 /* Dashboard Quick Actions Bar */
 .adm-quick-actions-bar {
-  background: linear-gradient(135deg, #1e293b, #0f172a);
+  background: linear-gradient(135deg, #1e293b, #090909);
   color: #fff;
   border-radius: var(--adm-radius);
   padding: 20px 24px;
@@ -554,8 +554,8 @@
 }
 
 .adm-quick-btn:hover {
-  background: #fa4729;
-  border-color: #fa4729;
+  background: #e70082;
+  border-color: #e70082;
 }
 
 /* Panels & Cards */
@@ -645,7 +645,7 @@
 
 .adm-table-primary-text {
   font-weight: 700;
-  color: #0f172a;
+  color: #090909;
   display: block;
 }
 
@@ -741,12 +741,12 @@
 }
 
 .adm-tab-btn:hover {
-  color: #0f172a;
+  color: #090909;
 }
 
 .adm-tab-btn.active {
   background: #ffffff;
-  color: #0f172a;
+  color: #090909;
   box-shadow: 0 1px 3px rgba(0,0,0,0.08);
 }
 
@@ -832,7 +832,7 @@
 
 .adm-modal-close:hover {
   background: #f1f5f9;
-  color: #0f172a;
+  color: #090909;
 }
 
 .adm-modal-body {
@@ -892,7 +892,7 @@
 }
 
 .adm-label span {
-  color: #fa4729;
+  color: #e70082;
 }
 
 .adm-input,
@@ -912,7 +912,7 @@
 .adm-input:focus,
 .adm-select:focus,
 .adm-textarea:focus {
-  border-color: #fa4729;
+  border-color: #e70082;
   box-shadow: 0 0 0 3px rgba(250, 71, 41, 0.12);
 }
 
@@ -967,8 +967,8 @@
 }
 
 .adm-add-spec-btn:hover {
-  border-color: #fa4729;
-  color: #fa4729;
+  border-color: #e70082;
+  color: #e70082;
 }
 
 /* Brand Selection Badges */
@@ -991,9 +991,9 @@
 }
 
 .adm-brand-pill.selected {
-  background: #0f172a;
+  background: #090909;
   color: #ffffff;
-  border-color: #0f172a;
+  border-color: #090909;
 }
 
 /* Product Grid Cards View */
@@ -1082,7 +1082,7 @@
 }
 
 .adm-toast {
-  background: #0f172a;
+  background: #090909;
   color: #ffffff;
   padding: 12px 18px;
   border-radius: 8px;
@@ -1116,7 +1116,7 @@
 .adm-quote-sheet-head {
   display: flex;
   justify-content: space-between;
-  border-bottom: 2px solid #0f172a;
+  border-bottom: 2px solid #090909;
   padding-bottom: 16px;
   margin-bottom: 20px;
 }
@@ -1177,7 +1177,7 @@
 }
 
 .adm-uploader-card:hover {
-  border-color: #fa4729;
+  border-color: #e70082;
   background: #ffffff;
 }
 
@@ -1201,7 +1201,7 @@
 }
 
 .adm-uploader-empty:hover {
-  border-color: #fa4729;
+  border-color: #e70082;
   transform: translateY(-1px);
   box-shadow: 0 4px 12px rgba(250, 71, 41, 0.08);
 }
@@ -1211,7 +1211,7 @@
   height: 44px;
   border-radius: 50%;
   background: rgba(250, 71, 41, 0.1);
-  color: #fa4729;
+  color: #e70082;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1226,7 +1226,7 @@
 
 .adm-uploader-text b {
   font-size: 13px;
-  color: #0f172a;
+  color: #090909;
 }
 
 .adm-uploader-text span {
@@ -1332,7 +1332,7 @@
 }
 
 .adm-uploader-btn.primary {
-  background: #0f172a;
+  background: #090909;
   color: #ffffff;
 }
 
@@ -1348,7 +1348,7 @@
 
 .adm-uploader-btn.subtle:hover {
   background: #e2e8f0;
-  color: #0f172a;
+  color: #090909;
 }
 
 .adm-uploader-url-edit {

@@ -181,20 +181,21 @@ export default function GalleryPage() {
                 position: 'absolute',
                 top: '16px',
                 left: '16px',
-                background: '#ea580c',
+                background: 'linear-gradient(90deg, #00b3ff 0%, #bf2bdd 55%, #e70082 100%)',
                 color: '#fff',
                 fontSize: '11px',
                 fontWeight: 700,
                 letterSpacing: '.08em',
                 padding: '5px 12px',
+                borderRadius: '6px',
                 textTransform: 'uppercase',
               }}>
                 Authorised Dealer Store
               </span>
             </div>
             <div style={{ padding: '36px 32px', display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
-              <span className="eyebrow" style={{ color: '#ea580c' }}>VISIT OUR CHENNAI STORE</span>
-              <h2 style={{ fontSize: 'clamp(24px, 3vw, 32px)', margin: '12px 0 16px', color: '#0f172a', fontWeight: 700, lineHeight: 1.25 }}>
+              <span className="eyebrow" style={{ color: '#e70082' }}>VISIT OUR CHENNAI STORE</span>
+              <h2 style={{ fontSize: 'clamp(24px, 3vw, 32px)', margin: '12px 0 16px', color: '#090909', fontWeight: 700, lineHeight: 1.25 }}>
                 Authentic Products, Direct from Trusted Brands.
               </h2>
               <p style={{ color: '#64748b', fontSize: '14px', lineHeight: 1.7, margin: '0 0 20px' }}>
@@ -233,7 +234,7 @@ export default function GalleryPage() {
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '16px', marginBottom: '32px' }}>
             <div>
               <span className="eyebrow">EXPLORE GALLERY</span>
-              <h2 style={{ fontSize: '28px', margin: '6px 0 0', fontWeight: 700, color: '#0f172a' }}>
+              <h2 style={{ fontSize: '28px', margin: '6px 0 0', fontWeight: 700, color: '#090909' }}>
                 Showroom, Products &amp; Equipment
               </h2>
             </div>
@@ -251,12 +252,13 @@ export default function GalleryPage() {
                   onClick={() => setFilter(tab.key)}
                   style={{
                     border: '1px solid',
-                    borderColor: filter === tab.key ? '#ea580c' : '#e2e8f0',
-                    background: filter === tab.key ? '#ea580c' : '#ffffff',
-                    color: filter === tab.key ? '#ffffff' : '#475569',
+                    borderColor: filter === tab.key ? 'transparent' : '#e5e7eb',
+                    background: filter === tab.key ? 'linear-gradient(90deg, #00b3ff 0%, #bf2bdd 55%, #e70082 100%)' : '#ffffff',
+                    color: filter === tab.key ? '#ffffff' : '#090909',
                     fontSize: '12px',
                     fontWeight: 600,
                     padding: '8px 16px',
+                    borderRadius: '8px',
                     cursor: 'pointer',
                     transition: 'all 0.2s',
                   }}
@@ -341,20 +343,20 @@ export default function GalleryPage() {
                     boxShadow: '0 4px 10px rgba(0,0,0,0.1)',
                     display: 'grid',
                     placeItems: 'center',
-                    color: '#0f172a',
+                    color: '#090909',
                     borderRadius: '50%',
                   }}>
                     <Eye size={16} />
                   </span>
                 </div>
                 <div style={{ padding: '16px', display: 'flex', flexDirection: 'column', flex: 1 }}>
-                  <span style={{ fontSize: '10px', fontWeight: 700, color: '#ea580c', letterSpacing: '.06em', textTransform: 'uppercase' }}>
+                  <span style={{ fontSize: '10px', fontWeight: 700, color: '#e70082', letterSpacing: '.06em', textTransform: 'uppercase' }}>
                     {item.categoryName}
                   </span>
-                  <h3 style={{ fontSize: '15px', fontWeight: 700, color: '#0f172a', margin: '6px 0 8px', lineHeight: 1.35 }}>
+                  <h3 style={{ fontSize: '15px', fontWeight: 700, color: '#090909', margin: '6px 0 8px', lineHeight: 1.35 }}>
                     {item.title}
                   </h3>
-                  <p style={{ fontSize: '12px', color: '#64748b', lineHeight: 1.6, margin: 0 }}>
+                  <p style={{ fontSize: '12px', color: '#52525b', lineHeight: 1.6, margin: 0 }}>
                     {item.description}
                   </p>
                 </div>
@@ -376,7 +378,7 @@ export default function GalleryPage() {
               position: 'fixed',
               inset: 0,
               zIndex: 100,
-              background: 'rgba(15, 23, 42, 0.85)',
+              background: 'rgba(9, 9, 9, 0.85)',
               backdropFilter: 'blur(4px)',
               display: 'flex',
               alignItems: 'center',
@@ -409,7 +411,7 @@ export default function GalleryPage() {
                   width: '36px',
                   height: '36px',
                   borderRadius: '50%',
-                  background: '#0f172a',
+                  background: '#090909',
                   color: '#ffffff',
                   border: 'none',
                   cursor: 'pointer',
@@ -440,10 +442,10 @@ export default function GalleryPage() {
                 />
               </div>
               <div style={{ padding: '24px' }}>
-                <span style={{ fontSize: '11px', fontWeight: 700, color: '#ea580c', letterSpacing: '.08em', textTransform: 'uppercase' }}>
+                <span style={{ fontSize: '11px', fontWeight: 700, color: '#e70082', letterSpacing: '.08em', textTransform: 'uppercase' }}>
                   {activeModal.badge} · {activeModal.categoryName}
                 </span>
-                <h3 style={{ fontSize: '20px', fontWeight: 700, margin: '8px 0 10px', color: '#0f172a' }}>
+                <h3 style={{ fontSize: '20px', fontWeight: 700, margin: '8px 0 10px', color: '#090909' }}>
                   {activeModal.title}
                 </h3>
                 <p style={{ color: '#475569', fontSize: '13px', lineHeight: 1.7, margin: '0 0 18px' }}>
