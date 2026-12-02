@@ -41,8 +41,8 @@ const defaultSettings = {
   gst_number: '33CYHPS0640F1ZM',
   google_maps_query: 'Angappa Naicken Street, Parrys, Chennai 600001',
   youtube_url: 'https://www.youtube.com/@lakshmiagencychennai',
-  instagram_url: 'https://www.instagram.com/lakshmiagency_chennai',
-  facebook_url: 'https://www.facebook.com/lakshmiagencychennai'
+  instagram_url: 'https://www.instagram.com/chennailakshmiagency/',
+  facebook_url: 'https://www.facebook.com/profile.php?id=61561044416459'
 };
 
 const toSlug = (s) => String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');

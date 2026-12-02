@@ -51,8 +51,8 @@ export function Footer(){
   const phones=getPhoneText(s?.phones).split(',').map(x=>x.trim()).filter(Boolean);
   const socials=[
     ['youtube_url', Youtube, s.youtube_url || 'https://www.youtube.com/@lakshmiagencychennai', 'YouTube'],
-    ['instagram_url', Instagram, s.instagram_url || 'https://www.instagram.com/lakshmiagency_chennai', 'Instagram'],
-    ['facebook_url', Facebook, s.facebook_url || 'https://www.facebook.com/lakshmiagencychennai', 'Facebook'],
+    ['instagram_url', Instagram, s.instagram_url || 'https://www.instagram.com/chennailakshmiagency/', 'Instagram'],
+    ['facebook_url', Facebook, s.facebook_url || 'https://www.facebook.com/profile.php?id=61561044416459', 'Facebook'],
   ];
   return <footer className="footer">
     <div className="wrap footer-grid">

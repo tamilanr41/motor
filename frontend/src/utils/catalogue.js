@@ -71,8 +71,8 @@ export function getActiveCatalogue() {
           address: 'Old No: 99, New No: 203, Angappa Naicken Street, Parrys, Chennai – 600001, Tamil Nadu, India.',
           gst_number: '33CYHPS0640F1ZM',
           youtube_url: 'https://www.youtube.com/@lakshmiagencychennai',
-          instagram_url: 'https://www.instagram.com/lakshmiagency_chennai',
-          facebook_url: 'https://www.facebook.com/lakshmiagencychennai'
+          instagram_url: 'https://www.instagram.com/chennailakshmiagency/',
+          facebook_url: 'https://www.facebook.com/profile.php?id=61561044416459'
         };
         for (const [k, v] of Object.entries(rawSettings)) {
           if (typeof v === 'object' && v !== null && 'value' in v) {
@@ -108,8 +108,8 @@ export function getActiveCatalogue() {
       address: 'Old No: 99, New No: 203, Angappa Naicken Street, Parrys, Chennai – 600001, Tamil Nadu, India.',
       gst_number: '33CYHPS0640F1ZM',
       youtube_url: 'https://www.youtube.com/@lakshmiagencychennai',
-      instagram_url: 'https://www.instagram.com/lakshmiagency_chennai',
-      facebook_url: 'https://www.facebook.com/lakshmiagencychennai'
+      instagram_url: 'https://www.instagram.com/chennailakshmiagency/',
+      facebook_url: 'https://www.facebook.com/profile.php?id=61561044416459'
     }
   };
 }
