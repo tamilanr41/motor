@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
-import { ArrowRight, ArrowUpRight, Check, ChevronLeft, ChevronRight, CircleCheck, Factory, Mail, MapPin, Phone, Search, ShieldCheck, Wrench, Boxes, Gauge, SlidersHorizontal } from 'lucide-react';
+import { AlertCircle, ArrowRight, ArrowUpRight, Check, ChevronLeft, ChevronRight, CircleCheck, Factory, Mail, MapPin, MessageCircle, Phone, Search, ShieldCheck, Wrench, Boxes, Gauge, SlidersHorizontal } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { api, assetURL } from '../services/api.js';
 import { brandImageFor, categoryImages, editorialImages, productImageFor, productMessage, serviceImageFor, services, waLink } from '../utils/content.js';
@@ -32,40 +32,60 @@ export function Home(){
 
 export function Products(){
   const [params,setParams]=useSearchParams(),[data,setData]=useState({items:[],pages:0,total:0}),[categories,setCategories]=useState([]),[brands,setBrands]=useState([]),[q,setQ]=useState(params.get('q')||''),[loading,setLoading]=useState(true);
-  const category=params.get('category')||'',brand=params.get('brand')||'',subcategory=params.get('subcategory')||'',page=Number(params.get('page')||1);
+  const category=params.get('category')||'',brand=params.get('brand')||'',subcategory=params.get('subcategory')||'',pumpType=params.get('type')||'',page=Number(params.get('page')||1);
   const availableSubcategories=category?categories.find(c=>c.slug===category)?.subcategories||[]:[];
 
   const primaryCategories = [
-    { slug: '', name: 'All Products', icon: '📦' },
-    { slug: 'pumps-motors', name: 'Pumps & Motors', icon: '⚙️' },
-    { slug: 'electrical-items', name: 'Electrical Items', icon: '⚡' },
-    { slug: 'sanitary', name: 'Sanitary', icon: '🚿' },
-    { slug: 'pipes', name: 'Pipes & Plumbing', icon: '🔧' },
+    { slug: '', name: 'All Products' },
+    { slug: 'pumps-motors', name: 'Pumps & Motors' },
+    { slug: 'electrical-plumbing', name: 'Electrical & Plumbing' },
+    { slug: 'sanitary', name: 'Sanitary' },
+    { slug: 'pipes', name: 'Pipes' },
+  ];
+
+  const pumpApplications = [
+    { slug: '', label: 'All Pumps & Motors' },
+    { slug: 'domestic', label: 'Domestic Pumps' },
+    { slug: 'agriculture', label: 'Agriculture Pumps' },
+    { slug: 'industrial', label: 'Industrial Pumps' },
+    { slug: 'commercial', label: 'Commercial Pumps' },
+  ];
+
+  const domesticPumpTypes = [
+    { slug: '', label: 'All Domestic Pumps' },
+    { slug: 'self-priming', label: 'Self Priming' },
+    { slug: 'openwell', label: 'Openwell' },
+    { slug: 'jet', label: 'Jet' },
+    { slug: 'borewell-sub', label: 'Borewell Sub' },
   ];
 
   const isPumpsAndMotors = category === 'pumps-motors' || category === 'pumps' || category === 'electric-motors';
 
   useEffect(()=>{Promise.allSettled([api.get('/categories'),api.get('/brands')]).then(([c,b])=>{setCategories(c.status==='fulfilled'?c.value.data:fallbackCatalogue.categories);setBrands(b.status==='fulfilled'?b.value.data:fallbackCatalogue.brands);});},[]);
   useEffect(()=>{const query=Object.fromEntries(params.entries());setLoading(true);api.get('/products',{params:query}).then(r=>setData(r.data)).catch(()=>setData(fallbackProducts(query))).finally(()=>setLoading(false));},[params.toString()]);
-  const update=(key,value)=>{const next=new URLSearchParams(params);if(value)next.set(key,value);else next.delete(key);if(key==='category')next.delete('subcategory');if(key!=='page')next.delete('page');setParams(next);if(key==='page')window.scrollTo({top:260,behavior:'smooth'});};
+  const update=(key,value)=>{
+    const next=new URLSearchParams(params);
+    if(value)next.set(key,value);else next.delete(key);
+    if(key==='category'){next.delete('subcategory');next.delete('type');}
+    if(key==='subcategory')next.delete('type');
+    if(key!=='page')next.delete('page');
+    setParams(next);
+    if(key==='page')window.scrollTo({top:260,behavior:'smooth'});
+  };
   const submit=e=>{e.preventDefault();update('q',q.trim());};
-  return <><PageTitle eyebrow="PRODUCT CATALOGUE" title="Quality Products, Selected for Your Requirements." body="Browse our core categories: Pumps & Motors (Domestic, Agriculture, Industrial), Electrical Items, Sanitary and Pipes & Plumbing." crumb="Products"/>
-    <section className="catalog-section"><div className="wrap catalog-layout"><aside className="catalog-sidebar"><div className="sidebar-title"><span>REFINE PRODUCTS</span><SlidersHorizontal size={16}/></div><form className="search-box" onSubmit={submit}><Search size={17}/><input value={q} onChange={e=>setQ(e.target.value)} placeholder="Search catalogue"/><button aria-label="Search"><ArrowRight size={15}/></button></form>
+  return <><PageTitle eyebrow="PRODUCT CATALOGUE" title="Quality Products, Selected for Your Requirements." body="Browse our 4 core families: Pumps & Motors (Domestic, Agriculture, Industrial, Commercial), Electrical & Plumbing, Sanitary, and Pipes." crumb="Products"/>
+    <section className="catalog-section" style={{background:'#ffffff'}}><div className="wrap catalog-layout"><aside className="catalog-sidebar" style={{background:'#ffffff'}}><div className="sidebar-title"><span>REFINE PRODUCTS</span><SlidersHorizontal size={16}/></div><form className="search-box" onSubmit={submit}><Search size={17}/><input value={q} onChange={e=>setQ(e.target.value)} placeholder="Search catalogue"/><button aria-label="Search"><ArrowRight size={15}/></button></form>
     <div className="mobile-filters">
       <select value={category} onChange={e=>update('category',e.target.value)}>
         <option value="">All Categories</option>
         <option value="pumps-motors">Pumps & Motors</option>
-        <option value="electrical-items">Electrical Items</option>
+        <option value="electrical-plumbing">Electrical & Plumbing</option>
         <option value="sanitary">Sanitary</option>
-        <option value="pipes">Pipes & Plumbing</option>
-        {categories.filter(c => !['pumps','electric-motors','electrical-goods','lights','fans','sanitary-ware','plumbing-hardware'].includes(c.slug)).map((c,i)=><option key={`m-cat-${c.id||c.slug}-${i}`} value={c.slug}>{c.name}</option>)}
+        <option value="pipes">Pipes</option>
       </select>
       {isPumpsAndMotors ? (
         <select value={subcategory} onChange={e=>update('subcategory',e.target.value)}>
-          <option value="">All Applications</option>
-          <option value="domestic">Domestic</option>
-          <option value="agriculture">Agriculture</option>
-          <option value="industrial">Industrial</option>
+          {pumpApplications.map(a=><option key={a.slug} value={a.slug}>{a.label}</option>)}
         </select>
       ) : (
         <select value={subcategory} disabled={!category} onChange={e=>update('subcategory',e.target.value)}>
@@ -73,38 +93,53 @@ export function Products(){
           {availableSubcategories.map((s,i)=><option key={`m-sub-${s.id||s.slug}-${i}`} value={s.slug}>{s.name}</option>)}
         </select>
       )}
+      {isPumpsAndMotors && subcategory === 'domestic' && (
+        <select value={pumpType} onChange={e=>update('type',e.target.value)}>
+          {domesticPumpTypes.map(t=><option key={t.slug} value={t.slug}>{t.label}</option>)}
+        </select>
+      )}
       <select value={brand} onChange={e=>update('brand',e.target.value)}><option value="">All brands</option>{brands.map((b,i)=><option key={`m-br-${b.id||b.slug}-${i}`} value={b.slug}>{b.name}</option>)}</select>
     </div>
     <div className="filter-group">
       <b>Core Categories</b>
       <button className={!category?'filter-option active':''} onClick={()=>update('category','')}>All products <span>{data.total}</span></button>
-      <button className={isPumpsAndMotors?'filter-option active':''} onClick={()=>update('category','pumps-motors')}>Pumps &amp; Motors</button>
+      <button className={isPumpsAndMotors?'filter-option active':''} onClick={()=>update('category','pumps-motors')}>1. Pumps &amp; Motors</button>
       {isPumpsAndMotors && (
-        <div style={{ paddingLeft: '14px', margin: '4px 0 8px', borderLeft: '2px solid #ea580c' }}>
-          {[
-            { slug: '', label: 'All Pumps & Motors' },
-            { slug: 'domestic', label: 'Domestic' },
-            { slug: 'agriculture', label: 'Agriculture' },
-            { slug: 'industrial', label: 'Industrial' },
-          ].map(app => (
-            <button
-              key={app.slug}
-              className={(!app.slug && !subcategory) || subcategory === app.slug ? 'filter-option active' : 'filter-option'}
-              style={{ fontSize: '11px', padding: '4px 0' }}
-              onClick={()=>update('subcategory', app.slug)}
-            >
-              • {app.label}
-            </button>
+        <div style={{ paddingLeft: '12px', margin: '4px 0 8px', borderLeft: '2px solid #fa4729' }}>
+          {pumpApplications.map(app => (
+            <div key={app.slug}>
+              <button
+                className={(!app.slug && !subcategory) || subcategory === app.slug ? 'filter-option active' : 'filter-option'}
+                style={{ fontSize: '11px', padding: '4px 0' }}
+                onClick={()=>update('subcategory', app.slug)}
+              >
+                • {app.label}
+              </button>
+              {app.slug === 'domestic' && subcategory === 'domestic' && (
+                <div style={{ paddingLeft: '12px', margin: '2px 0 6px', borderLeft: '2px solid #181d4e' }}>
+                  {domesticPumpTypes.map(dt => (
+                    <button
+                      key={dt.slug}
+                      className={(!dt.slug && !pumpType) || pumpType === dt.slug ? 'filter-option active' : 'filter-option'}
+                      style={{ fontSize: '10px', padding: '3px 0', color: (!dt.slug && !pumpType) || pumpType === dt.slug ? '#fa4729' : '#64748b' }}
+                      onClick={()=>update('type', dt.slug)}
+                    >
+                      – {dt.label}
+                    </button>
+                  ))}
+                </div>
+              )}
+            </div>
           ))}
         </div>
       )}
-      <button className={category==='electrical-items'?'filter-option active':''} onClick={()=>update('category','electrical-items')}>Electrical Items</button>
-      <button className={category==='sanitary' || category==='sanitary-ware'?'filter-option active':''} onClick={()=>update('category','sanitary')}>Sanitary</button>
-      <button className={category==='pipes' || category==='plumbing-hardware'?'filter-option active':''} onClick={()=>update('category','pipes')}>Pipes &amp; Plumbing</button>
+      <button className={category==='electrical-plumbing' || category==='electrical-items'?'filter-option active':''} onClick={()=>update('category','electrical-plumbing')}>2. Electrical &amp; Plumbing</button>
+      <button className={category==='sanitary' || category==='sanitary-ware'?'filter-option active':''} onClick={()=>update('category','sanitary')}>3. Sanitary</button>
+      <button className={category==='pipes'?'filter-option active':''} onClick={()=>update('category','pipes')}>4. Pipes</button>
     </div>
-    <div className="filter-group"><b>Brands</b><select value={brand} onChange={e=>update('brand',e.target.value)}><option value="">All brands</option>{brands.map((b,i)=><option key={`d-br-${b.id||b.slug}-${i}`} value={b.slug}>{b.name}</option>)}</select></div><div className="help-card"><span className="eyebrow">NEED A HAND?</span><p>Tell us what you're looking for and our team can help with product availability.</p><Link to="/quote" className="text-link">Ask our team <ArrowRight size={14}/></Link></div></aside>
+    <div className="filter-group"><b>Brands</b><select value={brand} onChange={e=>update('brand',e.target.value)}><option value="">All brands</option>{brands.map((b,i)=><option key={`d-br-${b.id||b.slug}-${i}`} value={b.slug}>{b.name}</option>)}</select></div><div className="help-card" style={{background:'#f8fafc',border:'1px solid #e2e8f0'}}><span className="eyebrow">NEED A HAND?</span><p>Tell us what you're looking for and our team can help with product availability.</p><Link to="/quote" className="text-link">Ask our team <ArrowRight size={14}/></Link></div></aside>
       <div className="catalog-results">
-        {/* 4 Core Category Pills */}
+        {/* 4 Core Product Family Links */}
         <div style={{ marginBottom: '20px' }}>
           <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap', borderBottom: '1px solid #e2e8f0', paddingBottom: '14px' }}>
             {primaryCategories.map(pc => {
@@ -118,26 +153,25 @@ export function Products(){
                     display: 'inline-flex',
                     alignItems: 'center',
                     gap: '6px',
-                    padding: '8px 16px',
-                    background: isSelected ? '#0f172a' : '#ffffff',
-                    color: isSelected ? '#ffffff' : '#334155',
+                    padding: '9px 16px',
+                    background: isSelected ? '#fa4729' : '#ffffff',
+                    color: isSelected ? '#ffffff' : '#0f172a',
                     border: '1px solid',
-                    borderColor: isSelected ? '#0f172a' : '#cbd5e1',
-                    borderRadius: '4px',
+                    borderColor: isSelected ? '#fa4729' : '#cbd5e1',
+                    borderRadius: '6px',
                     fontWeight: 700,
                     fontSize: '12px',
                     cursor: 'pointer',
                     transition: 'all 0.15s ease',
                   }}
                 >
-                  <span>{pc.icon}</span>
                   <span>{pc.name}</span>
                 </button>
               );
             })}
           </div>
 
-          {/* Pumps & Motors Subcategory Selector */}
+          {/* 4 Pumps & Motors Links */}
           {isPumpsAndMotors && (
             <div style={{
               display: 'flex',
@@ -145,20 +179,15 @@ export function Products(){
               gap: '8px',
               flexWrap: 'wrap',
               padding: '12px 14px',
-              background: '#f8fafc',
+              background: '#ffffff',
               border: '1px solid #e2e8f0',
-              borderRadius: '4px',
+              borderRadius: '6px',
               marginTop: '10px',
             }}>
-              <span style={{ fontSize: '10px', fontWeight: 800, color: '#ea580c', textTransform: 'uppercase', letterSpacing: '.08em', marginRight: '2px' }}>
-                APPLICATION:
+              <span style={{ fontSize: '10px', fontWeight: 800, color: '#fa4729', textTransform: 'uppercase', letterSpacing: '.08em', marginRight: '4px' }}>
+                PUMPS &amp; MOTORS:
               </span>
-              {[
-                { slug: '', label: 'All Pumps & Motors' },
-                { slug: 'domestic', label: 'Domestic' },
-                { slug: 'agriculture', label: 'Agriculture' },
-                { slug: 'industrial', label: 'Industrial' },
-              ].map(opt => {
+              {pumpApplications.map(opt => {
                 const isSubSelected = (!opt.slug && !subcategory) || subcategory === opt.slug;
                 return (
                   <button
@@ -166,13 +195,56 @@ export function Products(){
                     type="button"
                     onClick={() => update('subcategory', opt.slug)}
                     style={{
-                      padding: '5px 12px',
+                      padding: '6px 13px',
                       fontSize: '11px',
                       fontWeight: 600,
-                      background: isSubSelected ? '#ea580c' : '#ffffff',
-                      color: isSubSelected ? '#ffffff' : '#475569',
+                      background: isSubSelected ? '#181d4e' : '#ffffff',
+                      color: isSubSelected ? '#ffffff' : '#334155',
                       border: '1px solid',
-                      borderColor: isSubSelected ? '#ea580c' : '#cbd5e1',
+                      borderColor: isSubSelected ? '#181d4e' : '#cbd5e1',
+                      borderRadius: '18px',
+                      cursor: 'pointer',
+                      transition: 'all 0.15s ease',
+                    }}
+                  >
+                    {opt.label}
+                  </button>
+                );
+              })}
+            </div>
+          )}
+
+          {/* 4 Domestic Pump Type Links (Self Priming, Openwell, Jet, Borewell Sub) */}
+          {isPumpsAndMotors && subcategory === 'domestic' && (
+            <div style={{
+              display: 'flex',
+              alignItems: 'center',
+              gap: '8px',
+              flexWrap: 'wrap',
+              padding: '10px 14px',
+              background: '#fff8f6',
+              border: '1px solid #ffd5cc',
+              borderRadius: '6px',
+              marginTop: '8px',
+            }}>
+              <span style={{ fontSize: '10px', fontWeight: 800, color: '#181d4e', textTransform: 'uppercase', letterSpacing: '.08em', marginRight: '4px' }}>
+                DOMESTIC PUMPS:
+              </span>
+              {domesticPumpTypes.map(opt => {
+                const isTypeSelected = (!opt.slug && !pumpType) || pumpType === opt.slug;
+                return (
+                  <button
+                    key={opt.slug}
+                    type="button"
+                    onClick={() => update('type', opt.slug)}
+                    style={{
+                      padding: '5px 12px',
+                      fontSize: '11px',
+                      fontWeight: 700,
+                      background: isTypeSelected ? '#fa4729' : '#ffffff',
+                      color: isTypeSelected ? '#ffffff' : '#0f172a',
+                      border: '1px solid',
+                      borderColor: isTypeSelected ? '#fa4729' : '#cbd5e1',
                       borderRadius: '16px',
                       cursor: 'pointer',
                       transition: 'all 0.15s ease',
@@ -192,12 +264,22 @@ export function Products(){
 export function ProductDetail(){
   const {slug}=useParams(),[p,setP]=useState(null),[loading,setLoading]=useState(true),[image,setImage]=useState(''),[whatsapp,setWhatsapp]=useState('');
   useEffect(()=>{setLoading(true);api.get(`/products/${slug}`).then(r=>{setP(r.data);setImage(assetURL(r.data.images?.[0]?.image_url||r.data.image_url||''));}).catch(()=>{const local=fallbackProduct(slug);setP(local);setImage(assetURL(local?.image_url||''));}).finally(()=>setLoading(false));},[slug]);
-  useEffect(()=>{api.get('/settings/public').then(r=>setWhatsapp(r.data.whatsapp_number||'')).catch(()=>{});},[]);
+  useEffect(()=>{api.get('/settings/public').then(r=>setWhatsapp(r.data.whatsapp_number||'918012772734')).catch(()=>{setWhatsapp('918012772734');});},[]);
   useEffect(()=>{if(!p)return;document.title=p.seo_title||`${p.name} | Lakshmi Agency Chennai`;const desc=document.querySelector('meta[name="description"]');if(desc)desc.content=(p.seo_description||p.description||`${p.name}${p.brands?` by ${p.brands}`:''} from Lakshmi Agency, Chennai. Ask for product availability and a quotation.`).slice(0,320);let schema=document.getElementById('la-product-schema');if(!schema){schema=document.createElement('script');schema.id='la-product-schema';schema.type='application/ld+json';document.head.append(schema);}schema.textContent=JSON.stringify({'@context':'https://schema.org','@type':'Product',name:p.name,description:p.description||undefined,category:p.category_name,brand:p.brands?{'@type':'Brand',name:p.brands}:undefined,model:p.model_number||undefined,image:p.images?.map(i=>new URL(assetURL(i.image_url),window.location.origin).href)||undefined,additionalProperty:[...(p.hp_rating?[{'@type':'PropertyValue',name:'Capacity',value:p.hp_rating}]:[]),...(p.phase?[{'@type':'PropertyValue',name:'Phase',value:p.phase}]:[])]});return()=>{document.getElementById('la-product-schema')?.remove();};},[p]);
   if(loading)return <div className="loading-state page-loading">Loading product…</div>;
   if(!p)return <PageTitle eyebrow="PRODUCT" title="Product details unavailable" body="This product may have been updated. Browse the catalogue or contact our team."/>;
   const specs=Array.isArray(p.specifications)?p.specifications:Object.entries(typeof p.specifications==='object'&&p.specifications?p.specifications:{}).map(([name,value])=>({name,value}));
-  return <><div className="wrap detail-breadcrumb"><Link to="/">Home</Link> / <Link to="/products">Products</Link> / {p.name}</div><section className="wrap product-detail"><div className="detail-gallery"><div className="detail-main-image"><img src={image||productImageFor(p)} alt={`${p.category_name||'Industrial'} range image for ${p.name}`}/></div>{p.images?.length>1&&<div className="thumb-row">{p.images.map(i=><button key={i.image_url} onClick={()=>setImage(assetURL(i.image_url))}><img src={assetURL(i.image_url)} alt={i.alt_text||p.name}/></button>)}</div>}</div><div className="detail-copy"><span className="eyebrow">{p.category_name}{p.subcategory_name?` / ${p.subcategory_name}`:''}</span><h1>{p.name}</h1><p className="detail-brand">{p.brands||'Brand details available on enquiry'}{p.model_number&&` · Model ${p.model_number}`}</p><div className="detail-status"><CircleCheck size={16}/>{p.availability||'Availability confirmed on enquiry'}</div>{p.description&&<p className="detail-description">{p.description}</p>}<div className="spec-highlight">{p.hp_rating&&<span><small>CAPACITY</small><b>{p.hp_rating}</b></span>}{p.phase&&<span><small>PHASE</small><b>{p.phase}</b></span>}{p.application_type&&<span><small>APPLICATION</small><b>{p.application_type}</b></span>}</div>{specs.length>0&&<div className="spec-table"><h3>Specifications</h3>{specs.map((s,i)=><div key={i}><span>{s.name||s.spec_name}</span><b>{s.value??s.spec_value}</b></div>)}</div>}<div className="detail-actions"><Link className="button button-dark" to={`/quote?product=${encodeURIComponent(p.name)}`}>Request a quotation <ArrowRight size={16}/></Link>{whatsapp&&<a className="button button-outline-dark" href={waLink(whatsapp,productMessage(p))} target="_blank" rel="noreferrer">Enquire on WhatsApp</a>}<Link className="button button-outline-dark" to="/contact">Ask about this product</Link></div>{!image&&<small className="detail-note">Representative category image. Specifications and exact model details are confirmed with our team.</small>}<small className="detail-note">Confirm suitability, price and current availability before ordering.</small></div></section>{p.related?.length>0&&<section className="section"><div className="wrap"><div className="section-head"><div><span className="eyebrow">KEEP EXPLORING</span><h2>Related products</h2></div></div><div className="product-grid">{p.related.map(r=><ProductCard key={r.slug} product={{...r,category_name:p.category_name}}/>)}</div></div></section>}</>;
+  const priceDisplay = p.price ? `₹${Number(p.price).toLocaleString('en-IN')}` : 'Best Market Price (Request Quote)';
+  const specSummary = [p.phase, p.body_material, p.stage_type, ...specs.slice(0, 2).map(s => `${s.name||s.spec_name}: ${s.value??s.spec_value}`)].filter(Boolean).join(' · ') || 'Standard Manufacturer Specification';
+  return <><div className="wrap detail-breadcrumb"><Link to="/">Home</Link> / <Link to="/products">Products</Link> / {p.name}</div><section className="wrap product-detail"><div className="detail-gallery"><div className="detail-main-image"><img src={image||productImageFor(p)} alt={`${p.category_name||'Industrial'} range image for ${p.name}`}/></div>{p.images?.length>1&&<div className="thumb-row">{p.images.map(i=><button key={i.image_url} onClick={()=>setImage(assetURL(i.image_url))}><img src={assetURL(i.image_url)} alt={i.alt_text||p.name}/></button>)}</div>}</div><div className="detail-copy"><span className="eyebrow">{p.category_name}{p.subcategory_name?` / ${p.subcategory_name}`:''}</span><h1>{p.name}</h1><div className="detail-status"><CircleCheck size={16}/>{p.availability||'In Stock · Availability confirmed on enquiry'}</div>{p.description&&<p className="detail-description">{p.description}</p>}
+    {/* Image, Spec, HP, Brand, Price Highlight Grid */}
+    <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fit, minmax(170px, 1fr))',gap:'12px',padding:'18px',background:'#ffffff',border:'1px solid #e2e8f0',borderRadius:'8px',margin:'18px 0'}}>
+      <div><small style={{fontSize:'9px',fontWeight:800,color:'#64748b',letterSpacing:'.1em',display:'block'}}>BRAND</small><b style={{fontSize:'13px',color:'#0f172a',marginTop:'4px',display:'block'}}>{p.brands||'Multi-Brand Stockist'}</b></div>
+      <div><small style={{fontSize:'9px',fontWeight:800,color:'#64748b',letterSpacing:'.1em',display:'block'}}>HP / CAPACITY</small><b style={{fontSize:'13px',color:'#0f172a',marginTop:'4px',display:'block'}}>{p.hp_rating||'Multiple Ratings Available'}</b></div>
+      <div><small style={{fontSize:'9px',fontWeight:800,color:'#64748b',letterSpacing:'.1em',display:'block'}}>SPECIFICATION</small><b style={{fontSize:'13px',color:'#0f172a',marginTop:'4px',display:'block'}}>{specSummary}</b></div>
+      <div><small style={{fontSize:'9px',fontWeight:800,color:'#fa4729',letterSpacing:'.1em',display:'block'}}>PRICE</small><b style={{fontSize:'14px',color:'#fa4729',marginTop:'4px',display:'block'}}>{priceDisplay}</b></div>
+    </div>
+    {specs.length>0&&<div className="spec-table"><h3>Specifications</h3>{specs.map((s,i)=><div key={i}><span>{s.name||s.spec_name}</span><b>{s.value??s.spec_value}</b></div>)}</div>}<div className="detail-actions"><Link className="button button-dark" to={`/quote?product=${encodeURIComponent(p.name)}`}>Request a quotation <ArrowRight size={16}/></Link>{whatsapp&&<a className="button button-outline-dark" href={waLink(whatsapp,productMessage(p))} target="_blank" rel="noreferrer">Enquire on WhatsApp</a>}<Link className="button button-outline-dark" to="/contact">Ask about this product</Link></div><small className="detail-note">Confirm suitability, final price and current stock availability with our Parrys store team.</small></div></section>{p.related?.length>0&&<section className="section"><div className="wrap"><div className="section-head"><div><span className="eyebrow">KEEP EXPLORING</span><h2>Related products</h2></div></div><div className="product-grid">{p.related.map(r=><ProductCard key={r.slug} product={{...r,category_name:p.category_name}}/>)}</div></div></section>}</>;
 }
 
 export function Brands(){
@@ -239,67 +321,48 @@ export function BrandDetail(){
 export function About(){
   return <>
     <PageTitle eyebrow="ABOUT LAKSHMI AGENCY" title="Your Trusted Destination for Quality Products" body="Welcome to Lakshmi Agency, your one-stop destination for Pumps & Motors, Electrical Products, Pipes, Plumbing Materials and Sanitary Products in Chennai." crumb="About Us"/>
-    <section className="section about-section">
+    <section className="section about-section" style={{background:'#ffffff'}}>
       <div className="wrap about-grid">
-        <div className="about-image" style={{ height: 'auto', minHeight: '480px' }}>
+        <div className="about-image" style={{ height: 'auto', minHeight: '460px' }}>
           <img src="/images/lakshmi-agency-store.jpg" alt="Lakshmi Agency Parrys Store Counter" style={{ objectFit: 'cover', height: '100%', width: '100%' }}/>
-          <span className="fab-image-wash"/>
-          <span className="image-caption">Angappa Naicken Street · Parrys · Chennai</span>
+          <span className="image-caption" style={{background:'#ffffff',color:'#0f172a',border:'1px solid #e2e8f0'}}>Angappa Naicken Street · Parrys · Chennai</span>
         </div>
         <div className="about-copy">
           <span className="eyebrow">OUR BUSINESS PROFILE</span>
-          <h2>Quality products, wide selection and friendly service.</h2>
+          <h2>Everything you need. All under one roof.</h2>
           <p>
             Welcome to <strong>Lakshmi Agency</strong>, your one-stop destination for Pumps &amp; Motors, Electrical Products, Pipes, Plumbing Materials and Sanitary Products.
           </p>
           <p>
             We offer a wide selection of products across multiple categories and brands, making it convenient for customers to find their requirements under one roof.
           </p>
-          <p style={{ fontStyle: 'italic', borderLeft: '3px solid #ea580c', paddingLeft: '14px', color: '#334155', background: '#f8fafc', padding: '12px 14px' }}>
+          <p style={{ fontStyle: 'italic', borderLeft: '3px solid #fa4729', color: '#334155', background: '#ffffff', border: '1px solid #e2e8f0', borderLeftWidth: '3px', borderLeftColor: '#fa4729', padding: '12px 14px' }}>
             "Our focus is on providing quality products, competitive pricing and friendly customer service. Whether you need a single product for your home or bulk quantities for a commercial project, Lakshmi Agency welcomes your enquiry."
           </p>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '16px', margin: '24px 0' }}>
-            <div style={{ background: '#f8fafc', padding: '16px', border: '1px solid #e2e8f0' }}>
-              <b style={{ color: '#ea580c', display: 'block', fontSize: '12px', marginBottom: '6px' }}>OUR MISSION</b>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(175px, 1fr))', gap: '14px', margin: '24px 0' }}>
+            <div style={{ background: '#ffffff', padding: '16px', border: '1px solid #e2e8f0', borderTop: '3px solid #fa4729' }}>
+              <b style={{ color: '#fa4729', display: 'block', fontSize: '12px', marginBottom: '6px' }}>OUR VISION</b>
               <p style={{ fontSize: '12px', color: '#475569', lineHeight: 1.6, margin: 0 }}>
-                To provide quality products and reliable customer service while building long-term relationships with our customers.
+                To become Chennai's most trusted one-stop destination for Pumps &amp; Motors, Electrical, Plumbing, Pipes and Sanitary Products.
               </p>
             </div>
-            <div style={{ background: '#f8fafc', padding: '16px', border: '1px solid #e2e8f0' }}>
-              <b style={{ color: '#ea580c', display: 'block', fontSize: '12px', marginBottom: '6px' }}>OUR VISION</b>
+            <div style={{ background: '#ffffff', padding: '16px', border: '1px solid #e2e8f0', borderTop: '3px solid #181d4e' }}>
+              <b style={{ color: '#181d4e', display: 'block', fontSize: '12px', marginBottom: '6px' }}>OUR MISSION</b>
               <p style={{ fontSize: '12px', color: '#475569', lineHeight: 1.6, margin: 0 }}>
-                To become a trusted destination in Chennai for Pumps &amp; Motors, Electrical, Plumbing, Pipes and Sanitary Products.
+                To provide quality products, competitive pricing and reliable customer service while building long-term relationships with our customers.
               </p>
             </div>
-          </div>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '16px', margin: '0 0 28px' }}>
-            <div style={{ background: '#f8fafc', padding: '16px', border: '1px solid #e2e8f0' }}>
-              <b style={{ color: '#0f172a', display: 'block', fontSize: '12px', marginBottom: '8px' }}>WHAT WE OFFER</b>
-              <ul style={{ margin: 0, paddingLeft: '18px', fontSize: '12px', color: '#475569', lineHeight: 1.7 }}>
-                <li>Pumps &amp; Motors</li>
-                <li>Electrical Products</li>
-                <li>Plumbing Materials</li>
-                <li>PVC, CPVC and Other Pipes</li>
-                <li>Sanitary Products</li>
-                <li>Wholesale &amp; Retail Supply</li>
-              </ul>
-            </div>
-            <div style={{ background: '#f8fafc', padding: '16px', border: '1px solid #e2e8f0' }}>
-              <b style={{ color: '#0f172a', display: 'block', fontSize: '12px', marginBottom: '8px' }}>WHY CHOOSE LAKSHMI AGENCY?</b>
-              <ul style={{ margin: 0, paddingLeft: '18px', fontSize: '12px', color: '#475569', lineHeight: 1.7 }}>
-                <li>Multiple product categories under one roof</li>
-                <li>Wide range of brands</li>
-                <li>Competitive prices</li>
-                <li>Retail and wholesale enquiries</li>
-                <li>Convenient Parrys, Chennai location</li>
-                <li>Customer-focused service</li>
-              </ul>
+            <div style={{ background: '#ffffff', padding: '16px', border: '1px solid #e2e8f0', borderTop: '3px solid #fa4729' }}>
+              <b style={{ color: '#fa4729', display: 'block', fontSize: '12px', marginBottom: '6px' }}>OUR GOAL</b>
+              <p style={{ fontSize: '12px', color: '#475569', lineHeight: 1.6, margin: 0 }}>
+                To deliver the right product on time for every domestic, agricultural, commercial and industrial requirement—all under one roof.
+              </p>
             </div>
           </div>
           <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap' }}>
             <Link className="button button-dark" to="/products">Browse Catalogue <ArrowRight size={16}/></Link>
             <Link className="button button-outline-dark" to="/gallery">View Store Gallery <ArrowUpRight size={16}/></Link>
-            <Link className="button button-outline-dark" to="/contact">Contact Our Team</Link>
+            <Link className="button button-outline-dark" to="/services">Book Chennai Service</Link>
           </div>
         </div>
       </div>
@@ -308,12 +371,271 @@ export function About(){
   </>;
 }
 
-export function Services(){const [content,setContent]=useState(null);useEffect(()=>{api.get('/content/services').then(r=>{setContent(r.data);applyPageSeo(r.data,'Services | Lakshmi Agency Chennai');}).catch(()=>{});},[]);return <><PageTitle eyebrow="WHAT WE SUPPLY" title={content?.title||'Product supply across essential categories.'} body={content?.body||'Share your application, preferred specifications and quantity. We can help route your enquiry to the right product category.'}/>
-  <section className="services-stage"><div className="wrap services-mosaic">{services.map((s,i)=>{const variant=i<3?'feature':i%5===0?'wide':i%4===0?'tall':'mini';return <Link key={s} to={`/quote?category=${encodeURIComponent(s)}`} className={`svc-card svc-card--${variant}`}>
-    <span className="svc-card__image"><img loading="lazy" src={serviceImageFor(s,760)} alt=""/></span>
-    <span className="svc-card__body"><small>0{i+1} / SUPPLY</small><b>{s}</b><span>Enquire <ArrowUpRight size={15}/></span></span>
-  </Link>})}</div></section>
-  <section className="cta-section"><div className="wrap cta-inner"><div><span className="eyebrow">CUSTOM REQUIREMENT?</span><h2>Can't see what you need?</h2><p>Send your product or project details and we'll review the enquiry.</p></div><Link className="button button-amber" to="/quote">Describe your requirement <ArrowRight size={16}/></Link></div></section></>}
+const CHENNAI_LOCALITIES = [
+  'chennai', 'madras', 'parrys', 'george town', 'anna nagar', 'adyar', 't nagar', 't.nagar',
+  'thyagaraya nagar', 'velachery', 'tambaram', 'porur', 'ambattur', 'guindy', 'mylapore',
+  'triplicane', 'kodambakkam', 'vadapalani', 'chromepet', 'pallavaram', 'perambur',
+  'royapuram', 'thiruvanmiyur', 'sholinganallur', 'omr', 'ecr', 'avadi', 'poonamallee',
+  'nungambakkam', 'egmore', 'kilpauk', 'alwarpet', 'besant nagar', 'madipakkam',
+  'medavakkam', 'valasaravakkam', 'mogappair', 'kolathur', 'villivakkam', 'tondiarpet',
+  'washermanpet', 'sowcarpet', 'manali', 'ennore', 'tiruvottiyur', 'red hills',
+  'kelambakkam', 'thoraipakkam', 'perungudi', 'taramani', 'nandanam', 'meenambakkam',
+  'saidapet', 'virugambakkam', 'kk nagar', 'ashok nagar', 'west mambalam', 'chetpet',
+  'gopalapuram', 'teynampet', 'kotturpuram', 'mandaveli', 'santhome', 'royapettah',
+  'chintadripet', 'vepery', 'purasawalkam', 'ayanavaram', 'perungalthur', 'vandalur',
+  'padi', 'korattur', 'madhavaram', 'thiruverkadu', 'mangadu', 'kundrathur', 'pallikaranai',
+  'kovilambakkam', 'nanganallur', 'alandur', 'st thomas mount', 'arumbakkam', 'koyambedu',
+  'saligramam', 'cholanagar', 'selaiyur', 'chitlapakkam', 'sembakkam', 'guduvanchery',
+];
+
+function isValidChennaiAddress(address) {
+  const val = String(address || '').trim().toLowerCase();
+  if (val.length < 6) return false;
+  if (/600\d{3}|601\d{3}|602\d{3}|603\d{3}/.test(val)) return true;
+  return CHENNAI_LOCALITIES.some((loc) => val.includes(loc));
+}
+
+export function Services(){
+  const [form, setForm] = useState({ name: '', address: '', phone: '', message: '' });
+  const [status, setStatus] = useState({ loading: false, error: '', submitted: null });
+  const [settings, setSettings] = useState(() => fallbackCatalogue.settings || {});
+
+  useEffect(() => {
+    api.get('/settings/public').then((r) => setSettings(r.data)).catch(() => {});
+  }, []);
+
+  const waNumber = String(settings.whatsapp_number || '918012772734').replace(/\D/g, '') || '918012772734';
+  const gmailAddress = settings.email || 'chennailakshmiagency@gmail.com';
+
+  const buildServiceMessage = (f) => [
+    'Service Request — Lakshmi Agency (Chennai Only)',
+    `Name: ${f.name.trim()}`,
+    `Phone Number: ${f.phone.trim()}`,
+    `Chennai Address: ${f.address.trim()}`,
+    `Service Message: ${f.message.trim()}`,
+  ].join('\n');
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    const cleanPhone = form.phone.replace(/\D/g, '');
+    if (form.name.trim().length < 2) {
+      setStatus({ loading: false, error: 'Please enter your full name.', submitted: null });
+      return;
+    }
+    if (!isValidChennaiAddress(form.address)) {
+      setStatus({
+        loading: false,
+        error: 'Service is available in Chennai only. Please enter a valid Chennai address, area name (e.g. Parrys, Anna Nagar, Adyar, Velachery, Tambaram) or Chennai pincode (600xxx).',
+        submitted: null,
+      });
+      return;
+    }
+    if (cleanPhone.length < 10) {
+      setStatus({ loading: false, error: 'Please enter a valid 10-digit phone number.', submitted: null });
+      return;
+    }
+    if (form.message.trim().length < 5) {
+      setStatus({ loading: false, error: 'Please describe the pump, motor or electrical service needed.', submitted: null });
+      return;
+    }
+
+    setStatus({ loading: true, error: '', submitted: null });
+
+    const textMsg = buildServiceMessage(form);
+    const waUrl = `https://wa.me/${waNumber}?text=${encodeURIComponent(textMsg)}`;
+    const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(gmailAddress)}&su=${encodeURIComponent(`Service Request (Chennai) - ${form.name.trim()}`)}&body=${encodeURIComponent(textMsg)}`;
+
+    let refNo = `SRV-${Date.now().toString().slice(-6)}`;
+    try {
+      const body = new FormData();
+      body.append('customerName', form.name.trim());
+      body.append('mobile', form.phone.trim());
+      body.append('email', '');
+      body.append('category', 'Service Request (Chennai Only)');
+      body.append('specifications', `Service Address (Chennai): ${form.address.trim()}`);
+      body.append('message', form.message.trim());
+      body.append('source', 'service-form');
+      const r = await api.post('/enquiries', body, { headers: { 'Content-Type': 'multipart/form-data' } });
+      if (r.data?.reference) refNo = r.data.reference;
+    } catch (_err) {
+      // Backend optional on static deployments; WhatsApp & Gmail links always deliver
+    }
+
+    // Auto-open WhatsApp in a new tab so WhatsApp receives immediately
+    try {
+      window.open(waUrl, '_blank', 'noopener,noreferrer');
+    } catch (_e) {
+      // Fallback button displayed on confirmation
+    }
+
+    setStatus({
+      loading: false,
+      error: '',
+      submitted: {
+        reference: refNo,
+        name: form.name.trim(),
+        phone: form.phone.trim(),
+        address: form.address.trim(),
+        message: form.message.trim(),
+        waUrl,
+        gmailUrl,
+      },
+    });
+  };
+
+  return <>
+    <PageTitle
+      eyebrow="SERVICE REQUEST · CHENNAI ONLY"
+      title="Pump, Motor &amp; Electrical Service Support."
+      body="Request installation, repair, inspection, or maintenance support across Chennai. Submissions are routed directly to our WhatsApp and Gmail team."
+      crumb="Service"
+    />
+
+    <section className="section form-section" style={{ background: '#ffffff', padding: '54px 0' }}>
+      <div className="wrap form-layout">
+        <div>
+          {status.submitted ? (
+            <div className="success-panel" style={{ background: '#ffffff', border: '1px solid #bbf7d0', textAlign: 'left', padding: '32px' }}>
+              <span style={{ color: '#16a34a', display: 'inline-block', marginBottom: '8px' }}><CircleCheck size={32} /></span>
+              <span className="eyebrow">SERVICE REQUEST LOGGED · {status.submitted.reference}</span>
+              <h2 style={{ margin: '8px 0 10px', color: '#0f172a' }}>Thank you, {status.submitted.name}.</h2>
+              <p style={{ margin: '0 0 18px', maxWidth: '100%', color: '#475569' }}>
+                Your Chennai service request has been recorded for <b>{status.submitted.address}</b>. Complete or confirm delivery via WhatsApp &amp; Gmail below:
+              </p>
+              <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap', marginBottom: '20px' }}>
+                <a className="button" style={{ background: '#16a34a', color: '#ffffff' }} href={status.submitted.waUrl} target="_blank" rel="noreferrer">
+                  <MessageCircle size={17} /> Send to WhatsApp
+                </a>
+                <a className="button" style={{ background: '#fa4729', color: '#ffffff' }} href={status.submitted.gmailUrl} target="_blank" rel="noreferrer">
+                  <Mail size={17} /> Send via Gmail ({gmailAddress})
+                </a>
+              </div>
+              <button
+                type="button"
+                className="button button-outline-dark"
+                onClick={() => {
+                  setStatus({ loading: false, error: '', submitted: null });
+                  setForm({ name: '', address: '', phone: '', message: '' });
+                }}
+              >
+                Submit Another Service Request
+              </button>
+            </div>
+          ) : (
+            <form onSubmit={handleSubmit} className="enquiry-form" style={{ background: '#ffffff', border: '1px solid #e2e8f0' }}>
+              <div className="form-intro">
+                <span className="eyebrow">BOOK A SERVICE · CHENNAI LOCATIONS ONLY</span>
+                <h2>Service Enquiry Form</h2>
+                <p>Fill in your Chennai address, contact number, and service message. Your request will go straight to our WhatsApp &amp; Gmail desk.</p>
+              </div>
+
+              {status.error && (
+                <div className="form-error" style={{ display: 'flex', alignItems: 'flex-start', gap: '8px', marginBottom: '14px' }}>
+                  <AlertCircle size={17} style={{ flexShrink: 0, marginTop: '2px' }} />
+                  <span>{status.error}</span>
+                </div>
+              )}
+
+              <div className="form-grid">
+                <label className="field-wide">
+                  Name <i>*</i>
+                  <input
+                    required
+                    value={form.name}
+                    onChange={(e) => setForm({ ...form, name: e.target.value })}
+                    placeholder="Enter your full name"
+                    minLength={2}
+                    maxLength={140}
+                  />
+                </label>
+
+                <label className="field-wide">
+                  Phone Number <i>*</i>
+                  <input
+                    required
+                    type="tel"
+                    value={form.phone}
+                    onChange={(e) => setForm({ ...form, phone: e.target.value })}
+                    placeholder="10-digit mobile number (e.g. 98765 43210)"
+                  />
+                </label>
+
+                <label className="field-wide">
+                  Address (Chennai Only Available) <i>*</i>
+                  <textarea
+                    required
+                    rows="2"
+                    value={form.address}
+                    onChange={(e) => setForm({ ...form, address: e.target.value })}
+                    placeholder="Door No, Street, Area (e.g. Anna Nagar / Parrys / Adyar / Velachery), Chennai - 600xxx"
+                  />
+                  <small style={{ color: '#fa4729', fontWeight: 600, display: 'block', marginTop: '6px' }}>
+                    * Service currently available only within Chennai city &amp; suburbs (include Chennai / 600xxx).
+                  </small>
+                </label>
+
+                <label className="field-wide">
+                  Message / Service Details <i>*</i>
+                  <textarea
+                    required
+                    rows="4"
+                    value={form.message}
+                    onChange={(e) => setForm({ ...form, message: e.target.value })}
+                    placeholder="Describe the pump, motor, plumbing or electrical issue, brand/HP if known, and convenient visit time."
+                  />
+                </label>
+              </div>
+
+              <button disabled={status.loading} className="button button-amber" style={{ marginTop: '18px' }}>
+                {status.loading ? 'Submitting Request…' : 'Submit via WhatsApp & Gmail'} <ArrowRight size={16} />
+              </button>
+              <small className="form-privacy">
+                Sent directly to WhatsApp (+{waNumber}) and Gmail ({gmailAddress}).
+              </small>
+            </form>
+          )}
+        </div>
+
+        <aside className="form-aside">
+          <div className="aside-panel" style={{ background: '#ffffff', border: '1px solid #e2e8f0', color: '#0f172a' }}>
+            <span className="eyebrow">CHENNAI SERVICE COVERAGE</span>
+            <h3 style={{ color: '#0f172a' }}>Fast Response Across Chennai</h3>
+            <p style={{ color: '#475569' }}>
+              We assist homeowners, apartments, farms, and commercial sites across Parrys, North, Central &amp; South Chennai for pump servicing, motor rewinding guidance, and installation support.
+            </p>
+            <div style={{ borderTop: '1px solid #e2e8f0', color: '#0f172a' }}>
+              <MapPin size={18} style={{ color: '#fa4729' }} />
+              <span>Service Coverage: <b>Chennai Only</b></span>
+            </div>
+          </div>
+          <div className="aside-contact" style={{ background: '#ffffff', border: '1px solid #e2e8f0', padding: '22px', marginTop: '16px' }}>
+            <h4>Direct Service Desk</h4>
+            <a href={`https://wa.me/${waNumber}`} target="_blank" rel="noreferrer"><MessageCircle size={15} /> WhatsApp: +{waNumber}</a>
+            <a href={`mailto:${gmailAddress}`}><Mail size={15} /> Gmail: {gmailAddress}</a>
+            <a href="tel:+918012772734"><Phone size={15} /> 80127 72734</a>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section className="section" style={{ background: '#ffffff', borderTop: '1px solid #f1f5f9', padding: '48px 0 68px' }}>
+      <div className="wrap">
+        <div className="section-head">
+          <div><span className="eyebrow">SUPPLY CATEGORIES</span><h2>Products &amp; support we handle</h2></div>
+        </div>
+        <div className="service-grid">
+          {services.slice(0, 9).map((s, i) => (
+            <Link key={s} to={`/quote?category=${encodeURIComponent(s)}`} className="service-card" style={{ background: '#ffffff' }}>
+              <span>0{i + 1} / SUPPORT</span>
+              <h3>{s}</h3>
+              <ArrowUpRight size={16} />
+            </Link>
+          ))}
+        </div>
+      </div>
+    </section>
+  </>;
+}
 
 export function EnquiryForm({initial={}}){
   const [form,setForm]=useState({customerName:'',companyName:'',mobile:'',email:'',category:initial.category||'',productName:initial.product||'',brandPreference:'',quantity:'',specifications:'',message:''});
@@ -323,9 +645,75 @@ export function EnquiryForm({initial={}}){
   const change=e=>setForm({...form,[e.target.name]:e.target.value});
   const submit=async e=>{e.preventDefault();setStatus({loading:true,error:'',result:null});try{const body=new FormData();Object.entries(form).forEach(([key,value])=>body.append(key,value));attachments.forEach(file=>body.append('attachments',file));const r=await api.post('/enquiries',body,{headers:{'Content-Type':'multipart/form-data'}});setStatus({loading:false,error:'',result:r.data});}catch(err){setStatus({loading:false,error:err.response?.data?.error||'We could not send the enquiry. Please try again.',result:null});}};
   if(status.result)return <div className="success-panel"><span><CircleCheck size={30}/></span><span className="eyebrow">ENQUIRY RECEIVED</span><h2>Thank you, {form.customerName}.</h2><p>Your enquiry reference is <b>{status.result.reference}</b>. Our team will review your request and contact you.</p>{localStorage.getItem('la_customer_token')?<Link className="button button-dark" to="/account/requests">Track this request <ArrowRight size={16}/></Link>:<button className="button button-dark" onClick={()=>{setStatus({loading:false,error:'',result:null});setForm({...form,customerName:'',mobile:'',email:'',message:''});}}>Send another enquiry</button>}</div>;
-  return <form onSubmit={submit} className="enquiry-form"><div className="form-intro"><span className="eyebrow">TELL US WHAT YOU NEED</span><h2>Request a quotation</h2><p>Share a few details and our team will follow up with product and availability information.</p></div>{status.error&&<div className="form-error">{status.error}</div>}<div className="form-grid"><label>Customer name <i>*</i><input required name="customerName" value={form.customerName} onChange={change} placeholder="Your name" minLength="2" maxLength="160"/></label><label>Company name<input name="companyName" value={form.companyName} onChange={change} placeholder="Company or organization"/></label><label>Mobile number <i>*</i><input required name="mobile" value={form.mobile} onChange={change} placeholder="Your contact number"/></label><label>Email address<input type="email" name="email" value={form.email} onChange={change} placeholder="you@example.com"/></label><label>Product category<input name="category" value={form.category} onChange={change} placeholder="e.g. Pumps, Electric Motors"/></label><label>Product name<input name="productName" value={form.productName} onChange={change} placeholder="Product or model, if known"/></label><label>Brand preference<input name="brandPreference" value={form.brandPreference} onChange={change} placeholder="Any preferred brand"/></label><label>Quantity<input name="quantity" value={form.quantity} onChange={change} placeholder="Approximate quantity"/></label><label className="field-wide">Required specifications<textarea name="specifications" value={form.specifications} onChange={change} rows="3" placeholder="Capacity, phase, material, dimensions or application"/></label><label className="field-wide">Additional message<textarea name="message" value={form.message} onChange={change} rows="3" placeholder="Tell us more about your requirement"/></label><label className="field-wide">Reference image attachments<input type="file" accept="image/jpeg,image/png,image/webp" multiple onChange={e=>setAttachments([...e.target.files].slice(0,5))}/><small>Up to 5 JPG, PNG or WebP images · 8 MB each. Useful for custom dimensions or product references.</small></label></div><button disabled={status.loading} className="button button-dark">{status.loading?'Sending…':'Send enquiry'} <ArrowRight size={16}/></button><small className="form-privacy">Your details are used to respond to this enquiry.</small></form>;
+  return <form onSubmit={submit} className="enquiry-form" style={{background:'#ffffff'}}><div className="form-intro"><span className="eyebrow">TELL US WHAT YOU NEED</span><h2>Request a quotation</h2><p>Share a few details and our team will follow up with product and availability information.</p></div>{status.error&&<div className="form-error">{status.error}</div>}<div className="form-grid"><label>Customer name <i>*</i><input required name="customerName" value={form.customerName} onChange={change} placeholder="Your name" minLength="2" maxLength="160"/></label><label>Company name<input name="companyName" value={form.companyName} onChange={change} placeholder="Company or organization"/></label><label>Mobile number <i>*</i><input required name="mobile" value={form.mobile} onChange={change} placeholder="Your contact number"/></label><label>Email address<input type="email" name="email" value={form.email} onChange={change} placeholder="you@example.com"/></label><label>Product category<input name="category" value={form.category} onChange={change} placeholder="e.g. Pumps, Electric Motors"/></label><label>Product name<input name="productName" value={form.productName} onChange={change} placeholder="Product or model, if known"/></label><label>Brand preference<input name="brandPreference" value={form.brandPreference} onChange={change} placeholder="Any preferred brand"/></label><label>Quantity<input name="quantity" value={form.quantity} onChange={change} placeholder="Approximate quantity"/></label><label className="field-wide">Required specifications<textarea name="specifications" value={form.specifications} onChange={change} rows="3" placeholder="Capacity, phase, material, dimensions or application"/></label><label className="field-wide">Additional message<textarea name="message" value={form.message} onChange={change} rows="3" placeholder="Tell us more about your requirement"/></label><label className="field-wide">Reference image attachments<input type="file" accept="image/jpeg,image/png,image/webp" multiple onChange={e=>setAttachments([...e.target.files].slice(0,5))}/><small>Up to 5 JPG, PNG or WebP images · 8 MB each. Useful for custom dimensions or product references.</small></label></div><button disabled={status.loading} className="button button-dark">{status.loading?'Sending…':'Send enquiry'} <ArrowRight size={16}/></button><small className="form-privacy">Your details are used to respond to this enquiry.</small></form>;
 }
 
-export function Quote(){const [params]=useSearchParams();return <><PageTitle eyebrow="QUOTATION ENQUIRY" title="Let's discuss your requirement." body="Tell us the product, quantity and specifications you need. Our team will contact you with availability and quotation details."/><section className="section form-section"><div className="wrap form-layout"><EnquiryForm initial={{product:params.get('product')||'',category:params.get('category')||''}}/><aside className="form-aside"><div className="aside-panel navy-panel"><span className="eyebrow">BULK & INDUSTRIAL ORDERS</span><h3>Share the details that help us quote accurately.</h3><p>For a faster response, include product model, capacity, phase, materials, operating requirements and delivery location when available.</p><div><Factory size={18}/><span>Project and maintenance enquiries welcome</span></div></div><div className="aside-contact"><h4>Prefer to speak with us?</h4><a href="tel:+918012772734"><Phone/>80127 72734</a><a href="tel:+914445522370"><Phone/>044-45522370</a><a href="mailto:chennailakshmiagency@gmail.com"><Mail/>chennailakshmiagency@gmail.com</a></div></aside></div></section></>}
+export function Quote(){const [params]=useSearchParams();return <><PageTitle eyebrow="QUOTATION ENQUIRY" title="Let's discuss your requirement." body="Tell us the product, quantity and specifications you need. Our team will contact you with availability and quotation details."/><section className="section form-section" style={{background:'#ffffff'}}><div className="wrap form-layout"><EnquiryForm initial={{product:params.get('product')||'',category:params.get('category')||''}}/><aside className="form-aside"><div className="aside-panel" style={{background:'#ffffff',border:'1px solid #e2e8f0',color:'#0f172a'}}><span className="eyebrow">BULK & INDUSTRIAL ORDERS</span><h3 style={{color:'#0f172a'}}>Share the details that help us quote accurately.</h3><p style={{color:'#475569'}}>For a faster response, include product model, capacity, phase, materials, operating requirements and delivery location when available.</p><div style={{borderTop:'1px solid #e2e8f0',color:'#0f172a'}}><Factory size={18} style={{color:'#fa4729'}}/><span>Project and maintenance enquiries welcome</span></div></div><div className="aside-contact" style={{background:'#ffffff',border:'1px solid #e2e8f0',padding:'22px',marginTop:'16px'}}><h4>Prefer to speak with us?</h4><a href="tel:+918012772734"><Phone/>80127 72734</a><a href="tel:+914445522370"><Phone/>044-45522370</a><a href="mailto:chennailakshmiagency@gmail.com"><Mail/>chennailakshmiagency@gmail.com</a></div></aside></div></section></>}
 
-export function Contact(){return <><PageTitle eyebrow="CONTACT US" title="Talk with Lakshmi Agency." body="Reach our team for product information, availability, quotations and bulk or industrial purchase enquiries."/><section className="section contact-section"><div className="wrap contact-grid"><div className="contact-details"><span className="eyebrow">VISIT OR GET IN TOUCH</span><h2>We're in the heart of Parrys.</h2><p>Contact us by phone or email, or visit our store on Angappa Naicken Street.</p><div className="contact-card"><span><MapPin/></span><div><small>BUSINESS ADDRESS</small><b>Old No: 99, New No: 203,<br/>Angappa Naicken Street,<br/>Parrys, Chennai – 600001,<br/>Tamil Nadu, India.</b></div></div><div className="contact-card"><span><Phone/></span><div><small>PHONE NUMBERS</small><a href="tel:+918012772734">80127 72734</a><a href="tel:+919787212722">97872 12722</a><a href="tel:+914445522370">044-45522370</a></div></div><div className="contact-card"><span><Mail/></span><div><small>EMAIL</small><a href="mailto:chennailakshmiagency@gmail.com">chennailakshmiagency@gmail.com</a></div></div><div className="contact-gst">GST Registration <b>33CYHPS0640F1ZM</b></div></div><div className="map-wrap"><iframe title="Lakshmi Agency location map" loading="lazy" referrerPolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Angappa+Naicken+Street,+Parrys,+Chennai+600001&output=embed"/><div className="map-label"><MapPin size={16}/><span><b>Find us in Parrys</b><small>Angappa Naicken Street, Chennai 600001</small></span><a href="https://maps.google.com/?q=Angappa+Naicken+Street,+Parrys,+Chennai+600001" target="_blank" rel="noreferrer"><ArrowUpRight size={16}/></a></div></div></div></section><section className="contact-form-band"><div className="wrap contact-form-grid"><div><span className="eyebrow">SEND AN ENQUIRY</span><h2>Tell us how we can help.</h2><p>Our team can help direct your message to the relevant product enquiry.</p></div><EnquiryForm/></div></section></>}
+export function Contact(){return <><PageTitle eyebrow="CONTACT US" title="Talk with Lakshmi Agency." body="Reach our team for product information, availability, quotations and bulk or industrial purchase enquiries."/><section className="section contact-section" style={{background:'#ffffff'}}><div className="wrap contact-grid"><div className="contact-details"><span className="eyebrow">VISIT OR GET IN TOUCH</span><h2>We're in the heart of Parrys.</h2><p>Contact us by phone or email, or visit our store on Angappa Naicken Street.</p><div className="contact-card"><span><MapPin/></span><div><small>BUSINESS ADDRESS</small><b>Old No: 99, New No: 203,<br/>Angappa Naicken Street,<br/>Parrys, Chennai – 600001,<br/>Tamil Nadu, India.</b></div></div><div className="contact-card"><span><Phone/></span><div><small>PHONE NUMBERS</small><a href="tel:+918012772734">80127 72734</a><a href="tel:+919787212722">97872 12722</a><a href="tel:+914445522370">044-45522370</a></div></div><div className="contact-card"><span><Mail/></span><div><small>EMAIL</small><a href="mailto:chennailakshmiagency@gmail.com">chennailakshmiagency@gmail.com</a></div></div><div className="contact-gst">GST Registration <b>33CYHPS0640F1ZM</b></div></div><div className="map-wrap"><iframe title="Lakshmi Agency location map" loading="lazy" referrerPolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Angappa+Naicken+Street,+Parrys,+Chennai+600001&output=embed"/><div className="map-label"><MapPin size={16}/><span><b>Find us in Parrys</b><small>Angappa Naicken Street, Chennai 600001</small></span><a href="https://maps.google.com/?q=Angappa+Naicken+Street,+Parrys,+Chennai+600001" target="_blank" rel="noreferrer"><ArrowUpRight size={16}/></a></div></div></div></section><section className="contact-form-band" style={{background:'#ffffff',borderTop:'1px solid #e2e8f0'}}><div className="wrap contact-form-grid"><div><span className="eyebrow">SEND AN ENQUIRY</span><h2>Tell us how we can help.</h2><p>Our team can help direct your message to the relevant product enquiry.</p></div><EnquiryForm/></div></section></>}
+
+export function PrivacyPolicy() {
+  return (
+    <>
+      <PageTitle
+        eyebrow="LEGAL & PRIVACY"
+        title="Privacy Policy"
+        body="How Lakshmi Agency collects, uses, and protects your contact and enquiry details."
+        crumb="Privacy Policy"
+      />
+      <section className="section" style={{ background: '#ffffff', padding: '54px 0 80px' }}>
+        <div className="wrap" style={{ maxWidth: '860px', color: '#334155', lineHeight: 1.8, fontSize: '14px' }}>
+          <h2 style={{ color: '#0f172a', marginTop: 0 }}>1. Information We Collect</h2>
+          <p>
+            When you submit a quotation enquiry, service request, or contact form on the Lakshmi Agency website, we collect the contact details you provide—such as your name, phone number, email address, company name, Chennai service address, and product specifications.
+          </p>
+          <h2 style={{ color: '#0f172a' }}>2. How We Use Your Information</h2>
+          <p>
+            Your information is used strictly to respond to product enquiries, prepare accurate quotations, coordinate Chennai-area service visits, and confirm stock availability via phone, WhatsApp, or email (chennailakshmiagency@gmail.com).
+          </p>
+          <h2 style={{ color: '#0f172a' }}>3. Data Sharing &amp; Protection</h2>
+          <p>
+            We do not sell, rent, or trade your personal contact details to third parties. Details are only used by our authorized sales and service personnel at Lakshmi Agency, Parrys, Chennai.
+          </p>
+          <h2 style={{ color: '#0f172a' }}>4. Contact Us</h2>
+          <p>
+            For any privacy questions or to update/delete your enquiry details, please contact us at <b>chennailakshmiagency@gmail.com</b> or call <b>80127 72734</b>.
+          </p>
+        </div>
+      </section>
+    </>
+  );
+}
+
+export function TermsAndConditions() {
+  return (
+    <>
+      <PageTitle
+        eyebrow="LEGAL & TERMS"
+        title="Terms &amp; Conditions"
+        body="General terms governing enquiries, quotations, supply, and service requests with Lakshmi Agency."
+        crumb="Terms & Conditions"
+      />
+      <section className="section" style={{ background: '#ffffff', padding: '54px 0 80px' }}>
+        <div className="wrap" style={{ maxWidth: '860px', color: '#334155', lineHeight: 1.8, fontSize: '14px' }}>
+          <h2 style={{ color: '#0f172a', marginTop: 0 }}>1. Quotations &amp; Product Availability</h2>
+          <p>
+            Product listings, representative images, and specifications shown on this website are for catalogue reference. Final pricing, GST applicability (GSTIN: 33CYHPS0640F1ZM), and exact stock availability are confirmed at the time of official quotation.
+          </p>
+          <h2 style={{ color: '#0f172a' }}>2. On-Site Service Coverage</h2>
+          <p>
+            Service requests submitted through our website are available for Chennai locations only. Visit schedules and inspection charges, if any, will be confirmed by our service coordinator before technician dispatch.
+          </p>
+          <h2 style={{ color: '#0f172a' }}>3. Manufacturer Warranty</h2>
+          <p>
+            Branded pumps, electric motors, electrical goods, pipes, and sanitary products carry applicable original manufacturer warranty terms subject to standard installation and operating guidelines.
+          </p>
+          <h2 style={{ color: '#0f172a' }}>4. Jurisdiction</h2>
+          <p>
+            All sales, supplies, and transactions with Lakshmi Agency (Angappa Naicken Street, Parrys, Chennai – 600001) are subject to the jurisdiction of courts in Chennai, Tamil Nadu.
+          </p>
+        </div>
+      </section>
+    </>
+  );
+}

@@ -69,7 +69,10 @@ export function getActiveCatalogue() {
           whatsapp_number: '918012772734',
           email: 'chennailakshmiagency@gmail.com',
           address: 'Old No: 99, New No: 203, Angappa Naicken Street, Parrys, Chennai – 600001, Tamil Nadu, India.',
-          gst_number: '33CYHPS0640F1ZM'
+          gst_number: '33CYHPS0640F1ZM',
+          youtube_url: 'https://www.youtube.com/@lakshmiagencychennai',
+          instagram_url: 'https://www.instagram.com/lakshmiagency_chennai',
+          facebook_url: 'https://www.facebook.com/lakshmiagencychennai'
         };
         for (const [k, v] of Object.entries(rawSettings)) {
           if (typeof v === 'object' && v !== null && 'value' in v) {
@@ -103,7 +106,10 @@ export function getActiveCatalogue() {
       whatsapp_number: '918012772734',
       email: 'chennailakshmiagency@gmail.com',
       address: 'Old No: 99, New No: 203, Angappa Naicken Street, Parrys, Chennai – 600001, Tamil Nadu, India.',
-      gst_number: '33CYHPS0640F1ZM'
+      gst_number: '33CYHPS0640F1ZM',
+      youtube_url: 'https://www.youtube.com/@lakshmiagencychennai',
+      instagram_url: 'https://www.instagram.com/lakshmiagency_chennai',
+      facebook_url: 'https://www.facebook.com/lakshmiagencychennai'
     }
   };
 }
@@ -123,35 +129,48 @@ export function fallbackProducts(query = {}) {
   const q = String(query.q || '').trim().toLowerCase();
   const category = String(query.category || '');
   const subcategory = String(query.subcategory || '');
+  const pumpType = String(query.type || '');
   const brand = String(query.brand || '');
   let items = (active.products || []).filter((product) => {
+    const text = `${product.name} ${product.subcategory_name || ''} ${product.description || ''} ${product.application_type || ''}`.toLowerCase();
     if (category === 'pumps-motors' || category === 'pumps' || category === 'electric-motors') {
       if (!['pumps', 'electric-motors'].includes(product.category_slug)) return false;
       if (subcategory) {
-        const text = `${product.name} ${product.subcategory_name || ''} ${product.description || ''} ${product.application_type || ''}`.toLowerCase();
         if (subcategory === 'domestic') {
-          const isDom = /mini|domestic|home|regenerative|shallow|residential|booster|monobloc/i.test(text) && !/heavy duty industrial|chemical|triplex|aerator/i.test(text);
-          const isThreePhase = product.phase && /3 phase|three phase/i.test(product.phase);
+          const isDom = /mini|domestic|home|regenerative|self[- ]?prim|open[- ]?well|\bjet\b|shallow|residential|borewell|submersible|monobloc/i.test(text) && !/heavy duty industrial|chemical|triplex|aerator|sewage|stp|etp|coolant|dosing|bentonite/i.test(text);
+          const isThreePhase = product.phase && /3 phase|three phase/i.test(product.phase) && !/single/i.test(product.phase);
           if (!isDom || isThreePhase) return false;
+          if (pumpType) {
+            if (pumpType === 'self-priming' && !/self[- ]?prim|mini pump|regenerative/i.test(text)) return false;
+            if (pumpType === 'openwell' && !/open[- ]?well/i.test(text)) return false;
+            if (pumpType === 'jet' && (!/\bjet\b|shallow[- ]?well/i.test(text) || /sewage|aerator/i.test(text))) return false;
+            if (pumpType === 'borewell-sub' && (!/borewell|submersible/i.test(text) || /sewage|drainage|cooler|aquarium|fish tank/i.test(text))) return false;
+          }
         } else if (subcategory === 'agriculture') {
-          const isAgri = /agri|borewell|submersible|diesel|sprayer|farm|irrigation|trolley|engine/i.test(text);
+          const isAgri = /agri|borewell|submersible|open[- ]?well|diesel|sprayer|farm|irrigation|trolley|engine/i.test(text);
           if (!isAgri) return false;
         } else if (subcategory === 'industrial') {
-          const isInd = /industrial|chemical|triplex|vacuum|gear|flange|aerator|ss304|stainless|heavy duty|agitator/i.test(text) || (product.phase && /3 phase|three phase/i.test(product.phase));
+          const isInd = /industrial|chemical|triplex|vacuum|gear|flange|aerator|ss304|stainless|heavy duty|agitator|coolant|dosing|sewage|stp|etp|stage pump/i.test(text) || (product.phase && /3 phase|three phase/i.test(product.phase));
           if (!isInd) return false;
+        } else if (subcategory === 'commercial') {
+          const isComm = /commercial|booster|pressure|washer|swimming pool|twin booster|multistage|car wash|high head/i.test(text);
+          if (!isComm) return false;
         }
       }
-    } else if (category === 'electrical-items') {
-      if (!['electrical-goods', 'lights', 'fans'].includes(product.category_slug)) return false;
+    } else if (category === 'electrical-plumbing' || category === 'electrical-items') {
+      if (!['electrical-goods', 'lights', 'fans', 'plumbing-hardware'].includes(product.category_slug)) return false;
+      if (product.category_slug === 'plumbing-hardware' && /\b(pipe|pipes|hose)\b/i.test(text) && !/valve|clamp|tank|fitting|coupler|tee|elbow/i.test(text)) return false;
     } else if (category === 'sanitary' || category === 'sanitary-ware') {
       if (!['sanitary-ware'].includes(product.category_slug)) return false;
     } else if (category === 'pipes' || category === 'plumbing-hardware') {
-      if (!['plumbing-hardware'].includes(product.category_slug)) return false;
+      const nameSub = `${product.name} ${product.subcategory_name || ''}`.toLowerCase();
+      const isPipe = (product.category_slug === 'plumbing-hardware' && !/valve|tank/i.test(nameSub)) || /\b(pipe|pipes|hose|cpvc|upvc|hdpe)\b/i.test(nameSub);
+      if (!isPipe) return false;
     } else if (category && product.category_slug !== category) {
       return false;
     }
 
-    if (subcategory && category !== 'pumps-motors' && product.subcategory_slug !== subcategory) return false;
+    if (subcategory && category !== 'pumps-motors' && category !== 'pumps' && category !== 'electric-motors' && product.subcategory_slug !== subcategory) return false;
     if (brand && !(product.brand_list || []).some((name) => toSlug(name) === brand)) return false;
     if (q && ![product.name, product.brands, product.category_name, product.subcategory_name, product.hp_rating, product.phase].join(' ').toLowerCase().includes(q)) return false;
     if ((String(query.featured) === '1' || query.featured === true) && !product.is_featured) return false;

@@ -38,6 +38,6 @@ export default function ContactPage(){
       </div>
       <div className="map-wrap"><iframe title="Lakshmi Agency location map" loading="lazy" referrerPolicy="no-referrer-when-downgrade" src={`https://www.google.com/maps?q=${mapQuery}&output=embed`}/><div className="map-label"><MapPin size={16}/><span><b>Find us in Parrys</b><small>{location}</small></span><a href={`https://maps.google.com/?q=${mapQuery}`} target="_blank" rel="noreferrer"><ArrowUpRight size={16}/></a></div></div>
     </div></section>
-    <section className="contact-form-band"><div className="wrap contact-form-grid"><div><span className="eyebrow">SEND AN ENQUIRY</span><h2>Tell us how we can help.</h2><p>Our team can help direct your message to the relevant product enquiry.</p></div><EnquiryForm/></div></section>
+    <section className="contact-form-band" style={{ background: '#ffffff', borderTop: '1px solid #e2e8f0' }}><div className="wrap contact-form-grid"><div><span className="eyebrow">SEND AN ENQUIRY</span><h2>Tell us how we can help.</h2><p>Our team can help direct your message to the relevant product enquiry.</p></div><EnquiryForm/></div></section>
   </>;
 }

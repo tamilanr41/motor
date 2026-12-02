@@ -160,7 +160,7 @@ export default function GalleryPage() {
       />
 
       {/* Featured Real Store Banner */}
-      <section className="section" style={{ background: '#f8fafc', padding: '48px 0' }}>
+      <section className="section" style={{ background: '#ffffff', padding: '48px 0', borderBottom: '1px solid #f1f5f9' }}>
         <div className="wrap">
           <div style={{
             display: 'grid',
@@ -171,7 +171,7 @@ export default function GalleryPage() {
             overflow: 'hidden',
             boxShadow: '0 10px 30px rgba(15, 23, 42, 0.04)',
           }}>
-            <div style={{ position: 'relative', minHeight: '380px', maxHeight: '480px', overflow: 'hidden', background: '#0f172a' }}>
+            <div style={{ position: 'relative', minHeight: '380px', maxHeight: '480px', overflow: 'hidden', background: '#ffffff' }}>
               <img
                 src="/images/lakshmi-agency-store.jpg"
                 alt="Lakshmi Agency Parrys Store"

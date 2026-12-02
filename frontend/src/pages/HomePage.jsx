@@ -1,24 +1,17 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
-  ArrowDownRight, ArrowRight, ArrowUpRight, Check, CheckCircle2, ChevronDown, ChevronUp, ChevronLeft, ChevronRight, Cog, Droplets,
-  Mail, MapPin, PackageCheck, Phone, ShieldCheck, Wrench, Zap,
+  ArrowRight, ArrowUpRight, ChevronDown, ChevronUp, ChevronLeft, ChevronRight,
+  Mail, MapPin, Phone, Quote, Sparkles, Star,
 } from 'lucide-react';
-import { motion, useScroll, useTransform, AnimatePresence } from 'framer-motion';
+import { motion, AnimatePresence } from 'framer-motion';
 import { api } from '../services/api.js';
-import { categoryImages, editorialImages } from '../utils/content.js';
-import { fallbackCatalogue, fallbackProducts } from '../utils/catalogue.js';
-import { ContactStrip, ProductCard } from '../components/Site.jsx';
+import { editorialImages } from '../utils/content.js';
+import { fallbackCatalogue } from '../utils/catalogue.js';
+import { ContactStrip } from '../components/Site.jsx';
 
 const reveal = { hidden: { opacity: 0, y: 24 }, show: { opacity: 1, y: 0, transition: { duration: .65, ease: [.2, .7, .2, 1] } } };
 const stagger = { hidden: {}, show: { transition: { staggerChildren: .08 } } };
-
-const productsServices = [
-  { icon: Droplets, title: 'Pumps & pumping systems', text: 'Monobloc, submersible, centrifugal, pressure and sewage pump ranges.', to: '/products?category=pumps' },
-  { icon: Cog, title: 'Electric motors', text: 'Motor ranges and customized motor cover enquiries.', to: '/products?category=electric-motors' },
-  { icon: Wrench, title: 'Plumbing & hardware', text: 'Everyday plumbing goods and hardware for site and maintenance work.', to: '/products?category=plumbing-hardware' },
-  { icon: Zap, title: 'Electrical & sanitary', text: 'Electrical goods, lights, fans and sanitary ware in one place.', to: '/products?category=electrical-goods' },
-];
 
 const heroSlides = [
   {
@@ -39,8 +32,91 @@ const heroSlides = [
     id: 3,
     image: '/images/hero-slide-3.jpg',
     alt: 'Lakshmi Agency - Electrical Products Powering a Better Life. Home, Commercial, Industrial, Construction',
-    to: '/products?category=electrical-items',
-    label: 'Electrical Products',
+    to: '/products?category=electrical-plumbing',
+    label: 'Electrical & Plumbing',
+  },
+];
+
+const productFamilies = [
+  {
+    slug: 'pumps-motors',
+    title: 'Pumps & Motors',
+    subtitle: 'Domestic · Agriculture · Industrial · Commercial',
+    image: '/products/crompton-monobloc-centrifugal-pump.jpg',
+    to: '/products?category=pumps-motors',
+    tag: '01 / PUMPS & MOTORS',
+  },
+  {
+    slug: 'electrical-plumbing',
+    title: 'Electrical & Plumbing',
+    subtitle: 'Control Panels · Fans · Lights · Valves & Fittings',
+    image: '/products/crompton-armor-submersible-pump-control-panel.jpg',
+    to: '/products?category=electrical-plumbing',
+    tag: '02 / ELECTRICAL & PLUMBING',
+  },
+  {
+    slug: 'sanitary',
+    title: 'Sanitary',
+    subtitle: 'Water Closets · Cisterns · Faucets & Washroom Ware',
+    image: '/products/floor-mounted-ceramic-european-water-closet.png',
+    to: '/products?category=sanitary',
+    tag: '03 / SANITARY',
+  },
+  {
+    slug: 'pipes',
+    title: 'Pipes',
+    subtitle: 'CPVC · uPVC · HDPE · Borewell Column & Suction Pipes',
+    image: '/products/waterflo-cpvc-pipes-fittings-range.jpg',
+    to: '/products?category=pipes',
+    tag: '04 / PIPES',
+  },
+];
+
+const customerTestimonials = [
+  {
+    id: '01',
+    name: 'Ramesh Kannan',
+    role: 'Homeowner · Anna Nagar, Chennai',
+    product: 'Domestic Self-Priming Pump',
+    story: 'Needed a quiet 1 HP self-priming pump for our apartment sump. The Lakshmi Agency team suggested the right CRI model, explained warranty terms clearly, and arranged quick same-day delivery.',
+  },
+  {
+    id: '02',
+    name: 'Senthil Murugan',
+    role: 'Plumbing & Electrical Contractor · Ambattur, Chennai',
+    product: 'Pipes, Sanitary & Control Panels',
+    story: 'For our commercial building projects, getting pumps, CPVC pipes, sanitary fittings, and motor panels under one roof in Parrys saves us days of sourcing across multiple shops.',
+  },
+  {
+    id: '03',
+    name: 'Aravindhan V.',
+    role: 'Farm & Borewell Owner · Red Hills, Chennai',
+    product: 'Agricultural Submersible Pump',
+    story: 'Genuine products with fair pricing. They helped calculate the exact head and stage requirement for our borewell submersible pump without overselling higher HP models.',
+  },
+];
+
+const upcomingProducts = [
+  {
+    n: '01',
+    title: 'Solar DC & Hybrid Water Pumping Systems',
+    badge: 'Coming Soon · Agriculture & Residential',
+    body: 'High-efficiency solar submersible and surface pump kits designed for zero electricity dependency and continuous irrigation.',
+    to: '/quote?product=Solar%20Water%20Pumping%20System',
+  },
+  {
+    n: '02',
+    title: 'Smart Wi-Fi Pump Controllers & Dry-Run Guards',
+    badge: 'Launching Next Month · Home & Apartments',
+    body: 'App-enabled water level automation, voltage surge cutoff, and dry-run protection panels for overhead & sump pumps.',
+    to: '/quote?product=Smart%20Pump%20Controller',
+  },
+  {
+    n: '03',
+    title: 'BLDC Energy-Saving Fans & Modern Sanitary Range',
+    badge: 'New Stock Arriving · Electrical & Sanitary',
+    body: 'Super-efficient BLDC ceiling and exhaust fans alongside rimless ceramic sanitary ware and designer brass faucets.',
+    to: '/quote?product=BLDC%20Fans%20%26%20Sanitary%20Range',
   },
 ];
 
@@ -67,11 +143,9 @@ const featuredPartnerBrands = [
 ];
 
 export default function HomePage() {
-  const [categories, setCategories] = useState([]);
-  const [brands, setBrands] = useState([]);
-  const [products, setProducts] = useState([]);
-  const [banner, setBanner] = useState(null);
-  const [settings, setSettings] = useState({});
+  const [categories, setCategories] = useState(() => fallbackCatalogue.categories || []);
+  const [brands, setBrands] = useState(() => fallbackCatalogue.brands || []);
+  const [settings, setSettings] = useState(() => fallbackCatalogue.settings || {});
   const [showMoreAbout, setShowMoreAbout] = useState(false);
   const [currentSlide, setCurrentSlide] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
@@ -104,69 +178,58 @@ export default function HomePage() {
     touchStartX.current = null;
   };
 
-  const heroRef = useRef(null);
-  const { scrollYProgress } = useScroll({ target: heroRef, offset: ['start start', 'end start'] });
-  const heroDrift = useTransform(scrollYProgress, [0, 1], [0, 70]);
-
   useEffect(() => {
     Promise.allSettled([
       api.get('/categories'), api.get('/brands'),
-      api.get('/products', { params: { featured: 1, limit: 12 } }),
-      api.get('/banners'), api.get('/settings/public'),
-    ]).then(([c, b, p, bn, s]) => {
-      setCategories(c.status === 'fulfilled' ? c.value.data : fallbackCatalogue.categories);
-      setBrands(b.status === 'fulfilled' ? b.value.data : fallbackCatalogue.brands);
-      setProducts(p.status === 'fulfilled' ? p.value.data.items : fallbackProducts({ featured: '1', limit: 12 }).items);
-      setBanner(bn.status === 'fulfilled' ? (bn.value.data[0] || null) : (fallbackCatalogue.banners?.[0] || null));
-      if (s.status === 'fulfilled') setSettings(s.value.data);
-      else if (fallbackCatalogue.settings) setSettings(fallbackCatalogue.settings);
+      api.get('/settings/public'),
+    ]).then(([c, b, s]) => {
+      if (c.status === 'fulfilled' && Array.isArray(c.value.data)) setCategories(c.value.data);
+      if (b.status === 'fulfilled' && Array.isArray(b.value.data)) setBrands(b.value.data);
+      if (s.status === 'fulfilled' && s.value.data) setSettings(s.value.data);
     });
   }, []);
 
   const totalProducts = categories.reduce((sum, c) => sum + Number(c.product_count || 0), 0) || fallbackCatalogue.products.length;
   const totalBrands = brands.length || fallbackCatalogue.brands.length;
-  const featuredCategories = (categories.some((c) => Boolean(c.is_featured)) ? categories.filter((c) => Boolean(c.is_featured)) : categories).slice(0, 4);
-  const brandNames = brands.slice(0, 18).map((b) => b.name);
-  const heroImage = banner?.image_url || editorialImages.hero;
   const rawPhones = typeof settings.phones === 'string' ? settings.phones : '80127 72734, 97872 12722, 044-45522370';
   const phone = rawPhones.split(',')[0].trim();
-  const email = settings.email || 'chennailakshmiagency@gmail.com';
 
   return <>
-    {/* Pure 3-Banner Hero Slider */}
+    {/* Compact 3-Banner Hero Slider on Full White Background */}
     <section
       className="hero-slider-pure-section"
-      ref={heroRef}
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
       onTouchStart={handleTouchStart}
       onTouchEnd={handleTouchEnd}
       style={{
         position: 'relative',
-        background: '#07091c',
+        background: '#ffffff',
         width: '100%',
-        paddingTop: '110px',
-        paddingBottom: '24px',
+        paddingTop: '18px',
+        paddingBottom: '18px',
+        borderBottom: '1px solid #f1f5f9',
         overflow: 'hidden',
       }}
     >
       <div style={{
         position: 'relative',
         width: '100%',
-        maxWidth: '1240px',
+        maxWidth: '900px',
         margin: '0 auto',
-        padding: '0 12px',
+        padding: '0 14px',
       }}>
-        {/* Slider Frame */}
+        {/* Compact Slider Frame */}
         <div style={{
           position: 'relative',
           overflow: 'hidden',
           width: '100%',
-          aspectRatio: '1024 / 616',
-          maxHeight: '660px',
+          aspectRatio: '1024 / 520',
+          maxHeight: '390px',
           borderRadius: '10px',
-          boxShadow: '0 16px 40px rgba(0, 0, 0, 0.45)',
-          background: '#07091c',
+          border: '1px solid #e2e8f0',
+          boxShadow: '0 10px 28px rgba(15, 23, 42, 0.08)',
+          background: '#ffffff',
         }}>
           <div style={{
             display: 'flex',
@@ -185,6 +248,7 @@ export default function HomePage() {
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
+                  background: '#ffffff',
                 }}
               >
                 <Link
@@ -207,7 +271,7 @@ export default function HomePage() {
                       height: '100%',
                       objectFit: 'contain',
                       display: 'block',
-                      background: '#07091c',
+                      background: '#ffffff',
                     }}
                   />
                 </Link>
@@ -223,25 +287,25 @@ export default function HomePage() {
             style={{
               position: 'absolute',
               top: '50%',
-              left: '12px',
+              left: '10px',
               transform: 'translateY(-50%)',
               zIndex: 10,
-              width: '46px',
-              height: '46px',
+              width: '38px',
+              height: '38px',
               borderRadius: '50%',
-              background: 'rgba(11, 13, 38, 0.72)',
-              border: '1px solid rgba(255, 255, 255, 0.25)',
-              color: '#ffffff',
+              background: 'rgba(255, 255, 255, 0.92)',
+              border: '1px solid #cbd5e1',
+              color: '#0f172a',
               display: 'grid',
               placeItems: 'center',
               cursor: 'pointer',
-              backdropFilter: 'blur(6px)',
+              boxShadow: '0 4px 12px rgba(15, 23, 42, 0.12)',
               transition: 'all 0.2s ease',
             }}
-            onMouseEnter={(e) => { e.currentTarget.style.background = '#ea580c'; }}
-            onMouseLeave={(e) => { e.currentTarget.style.background = 'rgba(11, 13, 38, 0.72)'; }}
+            onMouseEnter={(e) => { e.currentTarget.style.background = '#fa4729'; e.currentTarget.style.color = '#ffffff'; }}
+            onMouseLeave={(e) => { e.currentTarget.style.background = 'rgba(255, 255, 255, 0.92)'; e.currentTarget.style.color = '#0f172a'; }}
           >
-            <ChevronLeft size={24} />
+            <ChevronLeft size={20} />
           </button>
 
           {/* Next Arrow Button */}
@@ -252,42 +316,42 @@ export default function HomePage() {
             style={{
               position: 'absolute',
               top: '50%',
-              right: '12px',
+              right: '10px',
               transform: 'translateY(-50%)',
               zIndex: 10,
-              width: '46px',
-              height: '46px',
+              width: '38px',
+              height: '38px',
               borderRadius: '50%',
-              background: 'rgba(11, 13, 38, 0.72)',
-              border: '1px solid rgba(255, 255, 255, 0.25)',
-              color: '#ffffff',
+              background: 'rgba(255, 255, 255, 0.92)',
+              border: '1px solid #cbd5e1',
+              color: '#0f172a',
               display: 'grid',
               placeItems: 'center',
               cursor: 'pointer',
-              backdropFilter: 'blur(6px)',
+              boxShadow: '0 4px 12px rgba(15, 23, 42, 0.12)',
               transition: 'all 0.2s ease',
             }}
-            onMouseEnter={(e) => { e.currentTarget.style.background = '#ea580c'; }}
-            onMouseLeave={(e) => { e.currentTarget.style.background = 'rgba(11, 13, 38, 0.72)'; }}
+            onMouseEnter={(e) => { e.currentTarget.style.background = '#fa4729'; e.currentTarget.style.color = '#ffffff'; }}
+            onMouseLeave={(e) => { e.currentTarget.style.background = 'rgba(255, 255, 255, 0.92)'; e.currentTarget.style.color = '#0f172a'; }}
           >
-            <ChevronRight size={24} />
+            <ChevronRight size={20} />
           </button>
 
           {/* Bottom Dots Indicator */}
           <div style={{
             position: 'absolute',
-            bottom: '16px',
+            bottom: '10px',
             left: '50%',
             transform: 'translateX(-50%)',
             zIndex: 10,
             display: 'flex',
             alignItems: 'center',
-            gap: '8px',
-            background: 'rgba(11, 13, 38, 0.8)',
-            padding: '7px 16px',
-            borderRadius: '24px',
-            backdropFilter: 'blur(6px)',
-            border: '1px solid rgba(255, 255, 255, 0.18)',
+            gap: '7px',
+            background: 'rgba(255, 255, 255, 0.92)',
+            padding: '5px 12px',
+            borderRadius: '20px',
+            border: '1px solid #cbd5e1',
+            boxShadow: '0 4px 10px rgba(15, 23, 42, 0.1)',
           }}>
             {heroSlides.map((slide, i) => (
               <button
@@ -296,10 +360,10 @@ export default function HomePage() {
                 onClick={() => setCurrentSlide(i)}
                 aria-label={`Go to slide ${i + 1}`}
                 style={{
-                  width: currentSlide === i ? '26px' : '8px',
+                  width: currentSlide === i ? '22px' : '8px',
                   height: '8px',
                   borderRadius: '4px',
-                  background: currentSlide === i ? '#ea580c' : 'rgba(255, 255, 255, 0.45)',
+                  background: currentSlide === i ? '#fa4729' : '#cbd5e1',
                   border: 'none',
                   cursor: 'pointer',
                   padding: 0,
@@ -313,26 +377,25 @@ export default function HomePage() {
     </section>
 
     {/* About */}
-    <section className="fab-section fab-about" id="about">
+    <section className="fab-section fab-about" id="about" style={{ padding: '68px 0', background: '#ffffff' }}>
       <div className="wrap fab-about__grid" style={{ alignItems: 'start' }}>
-        <motion.div className="fab-about__visual" initial={{ opacity: 0, x: -24 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true, amount: .2 }} transition={{ duration: .7 }}>
-          <img loading="lazy" src="/images/lakshmi-agency-store.jpg" alt="Lakshmi Agency Parrys Store Showroom" style={{ objectFit: 'cover', height: '100%' }} />
-          <span className="fab-image-wash" />
+        <div className="fab-about__visual">
+          <img loading="eager" src="/images/lakshmi-agency-store.jpg" alt="Lakshmi Agency Parrys Store Showroom" style={{ objectFit: 'cover', height: '100%' }} />
           <div className="fab-about__badge"><span>AUTHORISED DEALERS</span><b>CRI · SUGUNA · CROMPTON<br />V-GUARD · SENBA</b></div>
           <span className="fab-about__note">PARRYS · CHENNAI</span>
-        </motion.div>
-        <motion.div className="fab-about__copy" initial="hidden" whileInView="show" viewport={{ once: true, amount: .2 }} variants={stagger}>
-          <motion.span className="fab-label" variants={reveal}>ABOUT LAKSHMI AGENCY</motion.span>
-          <motion.h2 variants={reveal}>Your Trusted Destination<br /><em>for Quality Products</em></motion.h2>
-          <motion.p variants={reveal} style={{ fontSize: '15px', color: '#1e293b', fontWeight: 600, lineHeight: 1.7, margin: '14px 0 10px' }}>
+        </div>
+        <div className="fab-about__copy">
+          <span className="fab-label">ABOUT LAKSHMI AGENCY</span>
+          <h2>Your Trusted Destination<br /><em>for Quality Products</em></h2>
+          <p style={{ fontSize: '15px', color: '#1e293b', fontWeight: 600, lineHeight: 1.7, margin: '14px 0 10px' }}>
             Welcome to Lakshmi Agency, your one-stop destination for Pumps &amp; Motors, Electrical Products, Pipes, Plumbing Materials and Sanitary Products.
-          </motion.p>
-          <motion.p variants={reveal} style={{ fontSize: '14px', color: '#475569', lineHeight: 1.7, margin: '0 0 18px' }}>
+          </p>
+          <p style={{ fontSize: '14px', color: '#475569', lineHeight: 1.7, margin: '0 0 18px' }}>
             We offer a wide selection of products across multiple categories and brands, making it convenient for customers to find their requirements under one roof.
-          </motion.p>
+          </p>
 
           {/* More About Us Toggle Button */}
-          <motion.div variants={reveal}>
+          <div>
             <button
               type="button"
               onClick={() => setShowMoreAbout(!showMoreAbout)}
@@ -350,9 +413,9 @@ export default function HomePage() {
               <span>{showMoreAbout ? 'Show Less Details' : 'More About Us'}</span>
               {showMoreAbout ? <ChevronUp size={16} /> : <ChevronDown size={16} />}
             </button>
-          </motion.div>
+          </div>
 
-          {/* Expandable About Us Content */}
+          {/* Expandable About Us Content — Vision, Mission, Goal */}
           <AnimatePresence>
             {showMoreAbout && (
               <motion.div
@@ -363,54 +426,36 @@ export default function HomePage() {
                 style={{ overflow: 'hidden' }}
               >
                 <div style={{
-                  background: '#f8fafc',
+                  background: '#ffffff',
                   border: '1px solid #e2e8f0',
-                  padding: '24px',
-                  borderRadius: '4px',
-                  marginTop: '10px',
+                  padding: '22px',
+                  borderRadius: '6px',
+                  marginTop: '8px',
                   marginBottom: '20px',
+                  boxShadow: '0 4px 16px rgba(15, 23, 42, 0.04)',
                 }}>
-                  <p style={{ fontSize: '13px', color: '#334155', lineHeight: 1.7, margin: '0 0 20px', fontStyle: 'italic', borderLeft: '3px solid #ea580c', paddingLeft: '12px' }}>
+                  <p style={{ fontSize: '13px', color: '#334155', lineHeight: 1.7, margin: '0 0 18px', fontStyle: 'italic', borderLeft: '3px solid #fa4729', paddingLeft: '12px' }}>
                     "Our focus is on providing quality products, competitive pricing and friendly customer service. Whether you need a single product for your home or bulk quantities for a commercial project, Lakshmi Agency welcomes your enquiry."
                   </p>
 
-                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '18px', marginBottom: '20px' }}>
-                    <div style={{ background: '#ffffff', padding: '16px', border: '1px solid #e2e8f0' }}>
-                      <span style={{ fontSize: '11px', fontWeight: 800, color: '#ea580c', letterSpacing: '.08em', display: 'block', marginBottom: '6px' }}>OUR MISSION</span>
+                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(170px, 1fr))', gap: '14px' }}>
+                    <div style={{ background: '#ffffff', padding: '16px', border: '1px solid #e2e8f0', borderTop: '3px solid #fa4729', borderRadius: '4px' }}>
+                      <span style={{ fontSize: '11px', fontWeight: 800, color: '#fa4729', letterSpacing: '.08em', display: 'block', marginBottom: '6px' }}>OUR VISION</span>
                       <p style={{ fontSize: '12px', color: '#475569', lineHeight: 1.6, margin: 0 }}>
-                        To provide quality products and reliable customer service while building long-term relationships with our customers.
+                        To become Chennai's most trusted one-stop destination for Pumps &amp; Motors, Electrical, Plumbing, Pipes and Sanitary Products.
                       </p>
                     </div>
-                    <div style={{ background: '#ffffff', padding: '16px', border: '1px solid #e2e8f0' }}>
-                      <span style={{ fontSize: '11px', fontWeight: 800, color: '#ea580c', letterSpacing: '.08em', display: 'block', marginBottom: '6px' }}>OUR VISION</span>
+                    <div style={{ background: '#ffffff', padding: '16px', border: '1px solid #e2e8f0', borderTop: '3px solid #181d4e', borderRadius: '4px' }}>
+                      <span style={{ fontSize: '11px', fontWeight: 800, color: '#181d4e', letterSpacing: '.08em', display: 'block', marginBottom: '6px' }}>OUR MISSION</span>
                       <p style={{ fontSize: '12px', color: '#475569', lineHeight: 1.6, margin: 0 }}>
-                        To become a trusted destination in Chennai for Pumps &amp; Motors, Electrical, Plumbing, Pipes and Sanitary Products.
+                        To provide quality products, competitive pricing and reliable customer service while building long-term customer relationships.
                       </p>
                     </div>
-                  </div>
-
-                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '18px' }}>
-                    <div style={{ background: '#ffffff', padding: '16px', border: '1px solid #e2e8f0' }}>
-                      <span style={{ fontSize: '11px', fontWeight: 800, color: '#0f172a', letterSpacing: '.08em', display: 'block', marginBottom: '10px' }}>WHAT WE OFFER</span>
-                      <ul style={{ margin: 0, paddingLeft: '18px', fontSize: '12px', color: '#475569', lineHeight: 1.8 }}>
-                        <li>Pumps &amp; Motors</li>
-                        <li>Electrical Products</li>
-                        <li>Plumbing Materials</li>
-                        <li>PVC, CPVC and Other Pipes</li>
-                        <li>Sanitary Products</li>
-                        <li>Wholesale &amp; Retail Supply</li>
-                      </ul>
-                    </div>
-                    <div style={{ background: '#ffffff', padding: '16px', border: '1px solid #e2e8f0' }}>
-                      <span style={{ fontSize: '11px', fontWeight: 800, color: '#0f172a', letterSpacing: '.08em', display: 'block', marginBottom: '10px' }}>WHY CHOOSE LAKSHMI AGENCY?</span>
-                      <ul style={{ margin: 0, paddingLeft: '18px', fontSize: '12px', color: '#475569', lineHeight: 1.8 }}>
-                        <li>Multiple product categories under one roof</li>
-                        <li>Wide range of brands</li>
-                        <li>Competitive prices</li>
-                        <li>Retail and wholesale enquiries</li>
-                        <li>Convenient Parrys, Chennai location</li>
-                        <li>Customer-focused service</li>
-                      </ul>
+                    <div style={{ background: '#ffffff', padding: '16px', border: '1px solid #e2e8f0', borderTop: '3px solid #fa4729', borderRadius: '4px' }}>
+                      <span style={{ fontSize: '11px', fontWeight: 800, color: '#fa4729', letterSpacing: '.08em', display: 'block', marginBottom: '6px' }}>OUR GOAL</span>
+                      <p style={{ fontSize: '12px', color: '#475569', lineHeight: 1.6, margin: 0 }}>
+                        To deliver the right product on time for every domestic, agricultural, commercial and industrial need—all under one roof.
+                      </p>
                     </div>
                   </div>
                 </div>
@@ -418,29 +463,29 @@ export default function HomePage() {
             )}
           </AnimatePresence>
 
-          <motion.div variants={reveal} style={{ display: 'flex', gap: '16px', alignItems: 'center' }}>
+          <div style={{ display: 'flex', gap: '16px', alignItems: 'center', flexWrap: 'wrap' }}>
             <Link className="fab-text-link" to="/about">Read complete business profile <ArrowRight size={16} /></Link>
-            <Link className="fab-text-link" to="/gallery" style={{ color: '#ea580c' }}>View store gallery <ArrowUpRight size={15} /></Link>
-          </motion.div>
-        </motion.div>
+            <Link className="fab-text-link" to="/gallery" style={{ color: '#fa4729' }}>View store gallery <ArrowUpRight size={15} /></Link>
+          </div>
+        </div>
       </div>
     </section>
 
     {/* Brand strip */}
-    <section className="fab-clients" style={{ padding: '60px 0 68px', background: '#ffffff', borderTop: '1px solid #e2e8f0', borderBottom: '1px solid #e2e8f0' }}>
+    <section className="fab-clients" style={{ padding: '48px 0 54px', background: '#ffffff', borderTop: '1px solid #e2e8f0', borderBottom: '1px solid #e2e8f0' }}>
       <div className="wrap">
-        <div style={{ textAlign: 'center', maxWidth: '820px', margin: '0 auto 36px' }}>
-          <span className="fab-label" style={{ color: '#ea580c', letterSpacing: '.12em' }}>BRAND REFERENCES</span>
-          <h2 style={{ fontSize: 'clamp(28px, 3.4vw, 38px)', fontWeight: 700, margin: '10px 0 14px', color: '#0f172a' }}>
+        <div style={{ textAlign: 'center', maxWidth: '820px', margin: '0 auto 26px' }}>
+          <span className="fab-label" style={{ color: '#fa4729', letterSpacing: '.12em' }}>BRAND REFERENCES</span>
+          <h2 style={{ fontSize: 'clamp(26px, 3.2vw, 36px)', fontWeight: 700, margin: '8px 0 12px', color: '#0f172a' }}>
             Explore Our Trusted Brands
           </h2>
-          <p style={{ color: '#64748b', fontSize: '15px', lineHeight: 1.7, margin: 0 }}>
+          <p style={{ color: '#475569', fontSize: '14px', lineHeight: 1.65, margin: 0 }}>
             We bring you a wide range of quality Pumps, Motors, Electrical, Plumbing and Sanitary products from multiple trusted brands, all under one roof.
           </p>
         </div>
       </div>
-      <div className="fab-marquee" style={{ border: 0, padding: '16px 0', background: 'transparent' }}>
-        <div className="fab-marquee__track" style={{ gap: '22px' }}>
+      <div className="fab-marquee" style={{ border: 0, padding: '12px 0', background: '#ffffff' }}>
+        <div className="fab-marquee__track" style={{ gap: '18px' }}>
           {[featuredPartnerBrands, featuredPartnerBrands].flat().map((b, i) => (
             <Link
               key={`${b.slug}-${i}`}
@@ -450,28 +495,28 @@ export default function HomePage() {
               style={{
                 display: 'flex',
                 alignItems: 'center',
-                gap: '14px',
-                padding: '10px 18px',
+                gap: '12px',
+                padding: '8px 14px',
                 background: '#ffffff',
                 border: '1px solid #e2e8f0',
-                boxShadow: '0 4px 14px rgba(15, 23, 42, 0.05)',
+                boxShadow: '0 4px 12px rgba(15, 23, 42, 0.04)',
                 borderRadius: '8px',
                 textDecoration: 'none',
-                minWidth: '220px',
-                height: '76px',
+                minWidth: '190px',
+                height: '62px',
                 flexShrink: 0,
                 transition: 'all 0.2s ease',
               }}
             >
               <div
                 style={{
-                  width: '92px',
-                  height: '52px',
+                  width: '72px',
+                  height: '42px',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
-                  padding: '4px',
-                  background: '#f8fafc',
+                  padding: '3px',
+                  background: '#ffffff',
                   borderRadius: '6px',
                   border: '1px solid #f1f5f9',
                   flexShrink: 0,
@@ -481,7 +526,7 @@ export default function HomePage() {
                   <img
                     src={b.logo}
                     alt={`${b.name} logo`}
-                    loading="lazy"
+                    loading="eager"
                     style={{
                       maxWidth: '100%',
                       maxHeight: '100%',
@@ -493,8 +538,8 @@ export default function HomePage() {
                   <span
                     style={{
                       fontWeight: 800,
-                      fontSize: '13px',
-                      color: '#ea580c',
+                      fontSize: '12px',
+                      color: '#fa4729',
                       letterSpacing: '.05em',
                     }}
                   >
@@ -507,7 +552,7 @@ export default function HomePage() {
                   style={{
                     display: 'block',
                     color: '#0f172a',
-                    fontSize: '13px',
+                    fontSize: '12px',
                     fontWeight: 700,
                     whiteSpace: 'nowrap',
                     overflow: 'hidden',
@@ -518,8 +563,8 @@ export default function HomePage() {
                 </b>
                 <small
                   style={{
-                    color: '#ea580c',
-                    fontSize: '10px',
+                    color: '#fa4729',
+                    fontSize: '9px',
                     textTransform: 'uppercase',
                     letterSpacing: '.06em',
                     fontWeight: 600,
@@ -537,111 +582,114 @@ export default function HomePage() {
           ))}
         </div>
       </div>
-      <div className="wrap" style={{ textAlign: 'center', marginTop: '24px' }}>
-        <Link className="fab-text-link" to="/brands" style={{ fontSize: '12px' }}>
+      <div className="wrap" style={{ textAlign: 'center', marginTop: '18px' }}>
+        <Link className="fab-text-link" to="/brands" style={{ fontSize: '11px' }}>
           Explore all {brands.length || totalBrands}+ brand relationships <ArrowUpRight size={15} />
         </Link>
       </div>
     </section>
 
-
-    {/* Portfolio-style product families */}
-    <section className="fab-section fab-portfolio">
+    {/* 4 Product Family Links — Fixed visibility on back navigation */}
+    <section className="fab-section fab-portfolio" style={{ padding: '72px 0', background: '#ffffff' }}>
       <div className="wrap">
         <div className="fab-section-head">
           <div><span className="fab-label">FROM THE CATALOGUE</span><h2>Explore by <em>product family.</em></h2></div>
-          <div><p>Each card opens a filtered view of the catalogue. Exact models, specifications and prices are confirmed on enquiry.</p><Link className="fab-text-link" to="/products">View the full catalogue <ArrowUpRight size={16} /></Link></div>
+          <div><p>Choose from our 4 core categories — Pumps &amp; Motors, Electrical &amp; Plumbing, Sanitary, and Pipes.</p><Link className="fab-text-link" to="/products">View the full catalogue <ArrowUpRight size={16} /></Link></div>
         </div>
-        <motion.div className="fab-portfolio__grid" variants={stagger} initial="hidden" whileInView="show" viewport={{ once: true, amount: .12 }}>
-          {featuredCategories.map((c, i) => (
-            <motion.div className="fab-portfolio__card" variants={reveal} key={c.slug}>
-              <Link to={`/products?category=${c.slug}`}>
-                <img loading="lazy" src={c.image_url || categoryImages[c.slug] || categoryImages.default} alt="" />
-                <span className="fab-image-wash" />
-                <span className="fab-portfolio__tag">0{i + 1} / {String(c.product_count || 0).padStart(2, '0')} LISTED</span>
-                <span className="fab-portfolio__title">{c.name}</span>
+        <div className="fab-portfolio__grid">
+          {productFamilies.map((fam) => (
+            <div className="fab-portfolio__card" key={fam.slug}>
+              <Link to={fam.to}>
+                <img
+                  loading="eager"
+                  src={fam.image}
+                  alt={fam.title}
+                  onError={(e) => {
+                    if (!e.currentTarget.dataset.fallback) {
+                      e.currentTarget.dataset.fallback = '1';
+                      e.currentTarget.src = '/products/self-priming-regenerative-domestic-water-pump.jpg';
+                    }
+                  }}
+                />
+                <span className="fab-portfolio__tag">{fam.tag}</span>
+                <span className="fab-portfolio__title">
+                  {fam.title}
+                  <small style={{ display: 'block', fontSize: '12px', fontWeight: 500, color: '#64748b', marginTop: '4px', letterSpacing: 0 }}>{fam.subtitle}</small>
+                </span>
                 <span className="fab-portfolio__arrow"><ArrowUpRight size={18} /></span>
               </Link>
-            </motion.div>
+            </div>
           ))}
-        </motion.div>
-        {products.length > 0 && <p className="fab-portfolio__note">Representative category imagery. Confirm the exact product, specifications and availability with our team.</p>}
+        </div>
       </div>
     </section>
 
-    {/* Featured & authentic products spotlight */}
-    {products.length > 0 && (
-      <section className="fab-section fab-featured-products" style={{ background: '#f8fafc', borderTop: '1px solid #e2e8f0', borderBottom: '1px solid #e2e8f0', padding: '64px 0' }}>
-        <div className="wrap">
-          <div className="fab-section-head">
-            <div>
-              <span className="fab-label">FEATURED &amp; RECENT ADDITIONS</span>
-              <h2>Industrial equipment &amp; <em>authentic products.</em></h2>
-            </div>
-            <div>
-              <p>Direct from our warehouse in Parrys, Chennai. Explore our latest machinery, pumps, motors and accessories.</p>
-              <Link className="fab-text-link" to="/products">View all {totalProducts} products <ArrowUpRight size={16} /></Link>
-            </div>
-          </div>
-          <div className="product-grid" style={{ marginTop: '28px' }}>
-            {products.map((p, i) => (
-              <ProductCard key={`home-prod-${p.id || p.slug}-${i}`} product={p} />
-            ))}
-          </div>
-        </div>
-      </section>
-    )}
-
-    {/* Dark values section */}
-    <section className="fab-values">
+    {/* Testimonials / Customer Stories (Light White Section) */}
+    <section className="fab-values" style={{ padding: '72px 0', background: '#ffffff' }}>
       <div className="wrap">
-        <div className="fab-values__head"><span className="fab-label fab-label--light">WHY LAKSHMI AGENCY</span><h2>A dependable partner for <em>every enquiry.</em></h2></div>
+        <div className="fab-values__head">
+          <span className="fab-label">TESTIMONIALS · CUSTOMER STORIES</span>
+          <h2>Trusted by Chennai <em>customers &amp; builders.</em></h2>
+        </div>
         <div className="fab-values__grid">
-          <div className="fab-value"><PackageCheck size={29} strokeWidth={1.4} /><h3>Product know-how</h3><p>Share the application, capacity and brand preference you know. Our team helps review the options in that category.</p><span>01</span></div>
-          <div className="fab-value"><ShieldCheck size={29} strokeWidth={1.4} /><h3>Enquiry-led support</h3><p>Model, specification, price and availability are confirmed with our team before you make a decision.</p><span>02</span></div>
-          <div className="fab-value"><MapPin size={29} strokeWidth={1.4} /><h3>Local presence</h3><p>Visit our store on Angappa Naicken Street in Parrys, or reach us by phone and email.</p><span>03</span></div>
+          {customerTestimonials.map((t) => (
+            <div className="fab-value" key={t.id}>
+              <Quote size={26} strokeWidth={1.6} />
+              <span>{t.id}</span>
+              <div style={{ display: 'flex', gap: '3px', margin: '14px 0 8px' }}>
+                {[1, 2, 3, 4, 5].map((star) => (
+                  <Star key={star} size={14} fill="#fa4729" color="#fa4729" />
+                ))}
+              </div>
+              <p style={{ fontSize: '13px', color: '#334155', lineHeight: 1.7, marginBottom: '16px' }}>
+                "{t.story}"
+              </p>
+              <div style={{ borderTop: '1px solid #f1f5f9', paddingTop: '12px' }}>
+                <b style={{ display: 'block', fontSize: '15px', color: '#0f172a', fontFamily: "'Outfit', sans-serif" }}>{t.name}</b>
+                <small style={{ display: 'block', fontSize: '11px', color: '#64748b', marginTop: '2px' }}>{t.role}</small>
+                <small style={{ display: 'inline-block', marginTop: '6px', fontSize: '10px', fontWeight: 700, color: '#fa4729', textTransform: 'uppercase', letterSpacing: '.06em' }}>{t.product}</small>
+              </div>
+            </div>
+          ))}
         </div>
       </div>
     </section>
 
-    {/* Process */}
-    <section className="fab-section fab-process">
+    {/* Upcoming Products (Replaces Work Process) */}
+    <section className="fab-section fab-process" style={{ padding: '72px 0', background: '#ffffff' }}>
       <div className="wrap fab-process__grid">
         <div className="fab-process__visual">
-          <img loading="lazy" src={editorialImages.process} alt="Industrial work in progress" />
-          <span className="fab-image-wash" />
-          <div className="fab-process__stamp"><span>SPEC</span><b>→ SOURCE<br />→ SUPPLY</b></div>
+          <img loading="eager" src={editorialImages.process} alt="Upcoming industrial & domestic products at Lakshmi Agency" />
+          <div className="fab-process__stamp"><span>UPCOMING</span><b>NEW STOCK<br />ARRIVING SOON</b></div>
         </div>
         <div className="fab-process__copy">
-          <span className="fab-label">WORK PROCESS</span>
-          <h2>From requirement to <em>the right product.</em></h2>
-          <p>We don't guess at the important details. Send what you know and our team will help fill in the gaps.</p>
+          <span className="fab-label">UPCOMING PRODUCTS</span>
+          <h2>Latest additions &amp; <em>upcoming launches.</em></h2>
+          <p>Explore new product lines arriving soon at our Parrys store. Pre-book or enquire early for priority availability.</p>
           <div className="fab-steps">
-            {[
-              ['01', 'Share the need', 'Application, capacity, brand preference and quantity.'],
-              ['02', 'Review options', 'We check the product families and brands listed for your category.'],
-              ['03', 'Confirm details', 'Our team follows up on model, price, suitability and availability.'],
-            ].map(([n, title, body]) => <div className="fab-step" key={n}><span>{n}</span><div><b>{title}</b><p>{body}</p></div><ArrowUpRight size={18} /></div>)}
+            {upcomingProducts.map((item) => (
+              <Link className="fab-step" key={item.n} to={item.to} style={{ textDecoration: 'none' }}>
+                <span>{item.n}</span>
+                <div>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
+                    <b>{item.title}</b>
+                    <small style={{ background: '#fff4f1', color: '#fa4729', fontSize: '9px', fontWeight: 700, padding: '2px 7px', borderRadius: '4px' }}>
+                      <Sparkles size={10} style={{ display: 'inline', marginRight: '3px' }} />{item.badge}
+                    </small>
+                  </div>
+                  <p>{item.body}</p>
+                </div>
+                <ArrowUpRight size={18} />
+              </Link>
+            ))}
           </div>
-          <Link className="fab-btn fab-btn--navy" to="/quote">Build an enquiry <ArrowRight size={16} /></Link>
-        </div>
-      </div>
-    </section>
-
-    {/* Brief CTA */}
-    <section className="fab-brief">
-      <div className="wrap fab-brief__inner">
-        <div><span className="fab-label fab-label--light">HAVE A PROJECT?</span><h2>Have a requirement?<br /><em>Send a brief!</em></h2></div>
-        <div className="fab-brief__actions">
-          <p>Tell us what you are working on. We will help get the right product conversation started.</p>
-          <a className="fab-brief__mail" href={`mailto:${email}`}><Mail size={19} /> {email}</a>
-          <Link className="fab-btn" to="/contact">Send brief <ArrowUpRight size={17} /></Link>
+          <Link className="fab-btn" to="/quote" style={{ marginTop: '24px' }}>Pre-book / Enquire Upcoming Stock <ArrowRight size={16} /></Link>
         </div>
       </div>
     </section>
 
     {/* Catalogue at a glance */}
-    <section className="fab-section fab-stats">
+    <section className="fab-section fab-stats" style={{ padding: '64px 0', background: '#ffffff', borderTop: '1px solid #f1f5f9' }}>
       <div className="wrap">
         <div className="fab-section-head fab-section-head--compact"><div><span className="fab-label">CATALOGUE AT A GLANCE</span><h2>A wide range, <em>one enquiry.</em></h2></div><p>These counts reflect the product families, listed range entries and brand references in our catalogue.</p></div>
         <div className="fab-stats__grid">
@@ -650,20 +698,6 @@ export default function HomePage() {
             { n: totalProducts, label: 'RANGE ENTRIES', width: '88%' },
             { n: totalBrands, label: 'BRAND REFERENCES', width: '76%' },
           ].map((s) => <div className="fab-stat" key={s.label}><b>{s.n}<i>+</i></b><span>{s.label}</span><div className="fab-stat__bar"><i style={{ width: s.width }} /></div></div>)}
-        </div>
-      </div>
-    </section>
-
-    {/* Useful starting points */}
-    <section className="fab-section fab-guides">
-      <div className="wrap">
-        <div className="fab-section-head fab-section-head--compact"><div><span className="fab-label">FROM OUR CATALOGUE</span><h2>Useful starting points.</h2></div><Link className="fab-text-link" to="/products">Search the catalogue <ArrowUpRight size={16} /></Link></div>
-        <div className="fab-guides__grid">
-          {[
-            { slug: 'pumps', name: 'Pumps', img: editorialImages.guidePumps, text: 'Monobloc, submersible, centrifugal and pressure ranges.' },
-            { slug: 'electric-motors', name: 'Electric Motors', img: editorialImages.guideMotors, text: 'Motor ranges and custom motor cover enquiries.' },
-            { slug: 'plumbing-hardware', name: 'Plumbing & Hardware', img: editorialImages.guidePlumbing, text: 'Plumbing goods and hardware for everyday site work.' },
-          ].map((g, i) => <Link className="fab-guide" to={`/products?category=${g.slug}`} key={g.slug}><div className="fab-guide__image"><img loading="lazy" src={g.img} alt="" /><span className="fab-image-wash" /><span className="fab-guide__label">0{i + 1} / CATEGORY</span></div><div className="fab-guide__body"><h3>{g.name}</h3><p>{g.text}</p><span>View products <ArrowRight size={15} /></span></div></Link>)}
         </div>
       </div>
     </section>
