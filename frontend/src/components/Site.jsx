@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
-import { ArrowUpRight, Menu, Phone, MessageCircle, X, MapPin, Mail, ArrowRight, Droplets, Facebook, Instagram, Youtube, UserRound } from 'lucide-react';
+import { ArrowUpRight, Menu, Phone, MessageCircle, X, MapPin, Mail, ArrowRight, Droplets, Facebook, Instagram, Youtube, UserRound, ChevronDown } from 'lucide-react';
 import { api } from '../services/api.js';
 import { productImageFor, productMessage, waLink } from '../utils/content.js';
 import { fallbackCatalogue } from '../utils/catalogue.js';
@@ -10,6 +10,35 @@ import { LanguageSwitcher } from '../i18n/LanguageSwitcher.jsx';
 
 const nav=[['Home','/'],['About Us','/about'],['Product','/products'],['Service','/services'],['Gallery','/gallery'],['Contact','/contact']];
 
+const productDropdownColumns = [
+  {
+    title: 'Pumps & Motors',
+    to: '/products?category=pumps-motors',
+    links: [
+      { label: 'Domestic Pumps (All)', to: '/products?category=pumps-motors&subcategory=domestic' },
+      { label: 'Self Priming Pumps', to: '/products?category=pumps-motors&subcategory=domestic&type=self-priming' },
+      { label: 'Openwell Submersible', to: '/products?category=pumps-motors&subcategory=domestic&type=openwell' },
+      { label: 'Jet & Shallow Well Pumps', to: '/products?category=pumps-motors&subcategory=domestic&type=jet' },
+      { label: 'Borewell Submersible', to: '/products?category=pumps-motors&subcategory=domestic&type=borewell-sub' },
+      { label: 'Agriculture Pumps', to: '/products?category=pumps-motors&subcategory=agriculture' },
+      { label: 'Industrial Pumps', to: '/products?category=pumps-motors&subcategory=industrial' },
+      { label: 'Commercial Pumps', to: '/products?category=pumps-motors&subcategory=commercial' },
+    ],
+  },
+  {
+    title: 'Product Families',
+    to: '/products',
+    links: [
+      { label: 'All Products Catalogue', to: '/products' },
+      { label: 'Electrical & Plumbing', to: '/products?category=electrical-plumbing' },
+      { label: 'Sanitary Ware', to: '/products?category=sanitary' },
+      { label: 'Pipes & Fittings', to: '/products?category=pipes' },
+      { label: 'Refer Senba Pumps', to: '/products?category=pumps-motors&brand=senba' },
+      { label: 'Explore All Brands', to: '/brands' },
+    ],
+  },
+];
+
 const getPhoneText = (val) => {
   if (typeof val === 'string' && val.trim()) return val;
   if (val && typeof val === 'object' && typeof val.value === 'string' && val.value.trim()) return val.value;
@@ -17,8 +46,8 @@ const getPhoneText = (val) => {
 };
 
 export function Header(){
-  const [open,setOpen]=useState(false),[settings,setSettings]=useState(() => fallbackCatalogue.settings || {}),[scrolled,setScrolled]=useState(false);const loc=useLocation();
-  useEffect(()=>{setOpen(false);api.get('/settings/public').then(r=>setSettings(r.data)).catch(()=>{ setSettings(fallbackCatalogue.settings || {}); });},[loc.pathname]);
+  const [open,setOpen]=useState(false),[productMenuOpen,setProductMenuOpen]=useState(false),[settings,setSettings]=useState(() => fallbackCatalogue.settings || {}),[scrolled,setScrolled]=useState(false);const loc=useLocation();
+  useEffect(()=>{setOpen(false);setProductMenuOpen(false);api.get('/settings/public').then(r=>setSettings(r.data)).catch(()=>{ setSettings(fallbackCatalogue.settings || {}); });},[loc.pathname,loc.search]);
   useEffect(()=>{const onScroll=()=>setScrolled(window.scrollY>10);onScroll();window.addEventListener('scroll',onScroll,{passive:true});return()=>window.removeEventListener('scroll',onScroll);},[]);
   const accountUrl=localStorage.getItem('la_customer_token')?'/account/dashboard':'/account/login';
   const headerClass=`site-header${loc.pathname==='/'?' home':''}${scrolled?' scrolled':''}`;
@@ -32,7 +61,40 @@ export function Header(){
         </span>
       </Link>
       <nav className={open?'main-nav open':'main-nav'}>
-        {nav.map(([label,url])=><NavLink end={url==='/'} key={url} to={url}>{label}</NavLink>)}
+        {nav.map(([label,url])=>url==='/products'?(
+          <div
+            key={url}
+            className={`nav-dropdown-wrap${productMenuOpen?' is-open':''}`}
+            onMouseEnter={()=>setProductMenuOpen(true)}
+            onMouseLeave={()=>setProductMenuOpen(false)}
+          >
+            <NavLink to={url} className={({isActive})=>`nav-dropdown-trigger${isActive||loc.pathname.startsWith('/products')?' active':''}`}>
+              <span>{label}</span>
+              <ChevronDown size={14} className="nav-dropdown-chevron"/>
+            </NavLink>
+            <div className="nav-mega-dropdown" role="menu" aria-label="Product categories">
+              <div className="nav-mega-grid">
+                {productDropdownColumns.map(col=>(
+                  <div key={col.title} className="nav-mega-col">
+                    <Link to={col.to} className="nav-mega-heading" onClick={()=>setProductMenuOpen(false)}>{col.title}</Link>
+                    <ul>
+                      {col.links.map(item=>(
+                        <li key={item.to}><Link to={item.to} onClick={()=>setProductMenuOpen(false)}>{item.label}</Link></li>
+                      ))}
+                    </ul>
+                  </div>
+                ))}
+                <div className="nav-mega-col nav-mega-support">
+                  <span className="nav-mega-eyebrow">TECHNICAL TEAM SUPPORT</span>
+                  <p>Call or WhatsApp for Senba Pumps, Agriculture &amp; Domestic pump selection.</p>
+                  <a href="tel:+918012772734" className="nav-mega-contact"><Phone size={14}/> Call: 80127 72734</a>
+                  <a href={waLink('918012772734','Hello Lakshmi Agency Technical Team, I need pump & product guidance.')} target="_blank" rel="noreferrer" className="nav-mega-contact is-wa"><MessageCircle size={14}/> WhatsApp: +91 80127 72734</a>
+                  <a href={YOUTUBE_CHANNEL_URL} target="_blank" rel="noreferrer" className="nav-mega-contact is-yt"><Youtube size={14}/> YouTube Channel</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        ):<NavLink end={url==='/'} key={url} to={url}>{label}</NavLink>)}
         <LanguageSwitcher />
         <Link className="nav-account" to={accountUrl}><UserRound size={15}/>{localStorage.getItem('la_customer_token')?'My account':'Sign in'}</Link>
         <Link className="nav-quote" to="/quote">Request a quote <ArrowUpRight size={15}/></Link>
@@ -132,23 +194,26 @@ export function ProductCard({product}){
   const brandList=product.brand_list||String(product.brands||'').split(',').map(x=>x.trim()).filter(Boolean);
   const brandLabel=brandList.length>3?`${brandList.slice(0,2).join(', ')} +${brandList.length-2}`:brandList.join(', ');
   const priceText=product.price?`₹${Number(product.price).toLocaleString('en-IN')}`:'Enquire for Price';
-  return <article className="product-card" style={{background:'#ffffff',border:'1px solid #e5e7eb',borderRadius:'10px',overflow:'hidden'}}>
-    <Link to={`/products/${product.slug}`} className="product-image">
+  const catTrail=[product.category_name,product.subcategory_name].filter(Boolean).join(' › ')||'Industrial Product';
+  return <article className="product-card senba-product-card">
+    <Link to={`/products/${product.slug}`} className="product-image senba-product-image">
       <img loading="lazy" src={image} alt={`${product.category_name||'Industrial'} range image for ${product.name}`} onError={(e)=>{if(!e.currentTarget.dataset.fallback){e.currentTarget.dataset.fallback='1';e.currentTarget.src='/products/self-priming-regenerative-domestic-water-pump.jpg';}}}/>
-      <span className="image-arrow"><ArrowUpRight size={17}/></span>
     </Link>
-    <div className="product-info">
-      <span className="product-category">{product.subcategory_name||product.category_name||'Industrial product'}</span>
+    <div className="product-info senba-product-info">
+      <p className="senba-card-crumb">{catTrail}</p>
       <h3><Link to={`/products/${product.slug}`}>{product.name}</Link></h3>
       <div className="product-meta">
         {brandLabel&&<span title={brandList.join(', ')}><b>Brand:</b> {brandLabel}</span>}
         {product.hp_rating&&<span><b>HP:</b> {product.hp_rating}</span>}
         {product.phase&&<span><b>Spec:</b> {product.phase}</span>}
-        <span style={{background:'linear-gradient(90deg, rgba(0, 179, 255, 0.14), rgba(231, 0, 130, 0.14))',color:'#e70082',fontWeight:700}}>{priceText}</span>
       </div>
-      <div className="product-actions">
-        <Link to={`/products/${product.slug}`}>View details <ArrowRight size={14}/></Link>
-        <Link to={`/quote?product=${encodeURIComponent(product.name)}`}>Enquire</Link>
+      <div className="senba-card-price-row">
+        <div>
+          {product.price&&<small className="senba-from-label">From </small>}
+          <span className="senba-card-price">{priceText}</span>
+          {product.price&&<span className="senba-gst-note">+ GST</span>}
+        </div>
+        <Link to={`/quote?product=${encodeURIComponent(product.name)}`} className="senba-card-enquire">Enquire <ArrowUpRight size={13}/></Link>
       </div>
     </div>
   </article>;

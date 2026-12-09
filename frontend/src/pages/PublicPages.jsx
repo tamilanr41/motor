@@ -92,7 +92,7 @@ export function Products(){
   };
   const submit=e=>{e.preventDefault();update('q',q.trim());};
   return <><PageTitle eyebrow="PRODUCT CATALOGUE" title="Quality Products, Selected for Your Requirements." body="Browse our 4 core families: Pumps & Motors (Domestic, Agriculture, Industrial, Commercial), Electrical & Plumbing, Sanitary, and Pipes." crumb="Products"/>
-    <section className="catalog-section" style={{background:'#ffffff'}}><div className="wrap catalog-layout"><aside className="catalog-sidebar" style={{background:'#ffffff'}}><div className="sidebar-title"><span>REFINE PRODUCTS</span><SlidersHorizontal size={16}/></div><form className="search-box" onSubmit={submit}><Search size={17}/><input value={q} onChange={e=>setQ(e.target.value)} placeholder="Search catalogue"/><button aria-label="Search"><ArrowRight size={15}/></button></form>
+    <section className="catalog-section" style={{background:'#ffffff'}}><div className="wrap catalog-layout"><aside className="catalog-sidebar" style={{background:'#ffffff',border:0,padding:0}}><div className="senba-filter-card"><div className="sidebar-title" style={{marginBottom:'10px'}}><span>SEARCH CATALOGUE</span><SlidersHorizontal size={16}/></div><form className="search-box" onSubmit={submit}><Search size={17}/><input value={q} onChange={e=>setQ(e.target.value)} placeholder="Search pumps, motors, models..."/><button aria-label="Search"><ArrowRight size={15}/></button></form></div>
     <div className="mobile-filters">
       <select value={category} onChange={e=>update('category',e.target.value)}>
         <option value="">All Categories</option>
@@ -118,8 +118,8 @@ export function Products(){
       )}
       <select value={brand} onChange={e=>update('brand',e.target.value)}><option value="">All brands</option>{brands.map((b,i)=><option key={`m-br-${b.id||b.slug}-${i}`} value={b.slug}>{b.name}</option>)}</select>
     </div>
-    <div className="filter-group">
-      <b>Core Categories</b>
+    <div className="senba-filter-card">
+      <b>Product Families</b>
       <button className={!category?'filter-option active':''} onClick={()=>update('category','')}>All products <span>{data.total}</span></button>
       <button className={isPumpsAndMotors?'filter-option active':''} onClick={()=>update('category','pumps-motors')}>1. Pumps &amp; Motors</button>
       {isPumpsAndMotors && (
@@ -155,8 +155,8 @@ export function Products(){
       <button className={category==='sanitary' || category==='sanitary-ware'?'filter-option active':''} onClick={()=>update('category','sanitary')}>3. Sanitary</button>
       <button className={category==='pipes'?'filter-option active':''} onClick={()=>update('category','pipes')}>4. Pipes</button>
     </div>
-    <div className="filter-group"><b>Brands</b><select value={brand} onChange={e=>update('brand',e.target.value)}><option value="">All brands</option>{brands.map((b,i)=><option key={`d-br-${b.id||b.slug}-${i}`} value={b.slug}>{b.name}</option>)}</select></div>
-    <div className="help-card" style={{background:'#f3f5f9',border:'1px solid #e5e7eb',borderRadius:'10px'}}>
+    <div className="senba-filter-card"><b>Brands</b><select value={brand} onChange={e=>update('brand',e.target.value)} style={{width:'100%',padding:'8px 10px',border:'1px solid #e5e7eb',borderRadius:'6px',fontSize:'12px'}}><option value="">All brands</option>{brands.map((b,i)=><option key={`d-br-${b.id||b.slug}-${i}`} value={b.slug}>{b.name}</option>)}</select></div>
+    <div className="help-card" style={{background:'#f8fafc',border:'1px solid #e5e7eb',borderRadius:'10px'}}>
       <span className="eyebrow">CALL OUR TECHNICAL TEAM</span>
       <p style={{marginBottom:'10px'}}>For Senba Pumps, Agriculture &amp; Domestic Pump sizing and support:</p>
       <div style={{display:'grid',gap:'6px',fontSize:'12px',fontWeight:700}}>
@@ -396,7 +396,7 @@ export function Products(){
 }
 
 export function ProductDetail(){
-  const {slug}=useParams(),[p,setP]=useState(null),[loading,setLoading]=useState(true),[image,setImage]=useState(''),[whatsapp,setWhatsapp]=useState('');
+  const {slug}=useParams(),[p,setP]=useState(null),[loading,setLoading]=useState(true),[image,setImage]=useState(''),[whatsapp,setWhatsapp]=useState('918012772734');
   useEffect(()=>{setLoading(true);api.get(`/products/${slug}`).then(r=>{setP(r.data);setImage(assetURL(r.data.images?.[0]?.image_url||r.data.image_url||''));}).catch(()=>{const local=fallbackProduct(slug);setP(local);setImage(assetURL(local?.image_url||''));}).finally(()=>setLoading(false));},[slug]);
   useEffect(()=>{api.get('/settings/public').then(r=>setWhatsapp(r.data.whatsapp_number||'918012772734')).catch(()=>{setWhatsapp('918012772734');});},[]);
   useEffect(()=>{if(!p)return;document.title=p.seo_title||`${p.name} | Lakshmi Agency Chennai`;const desc=document.querySelector('meta[name="description"]');if(desc)desc.content=(p.seo_description||p.description||`${p.name}${p.brands?` by ${p.brands}`:''} from Lakshmi Agency, Chennai. Ask for product availability and a quotation.`).slice(0,320);let schema=document.getElementById('la-product-schema');if(!schema){schema=document.createElement('script');schema.id='la-product-schema';schema.type='application/ld+json';document.head.append(schema);}schema.textContent=JSON.stringify({'@context':'https://schema.org','@type':'Product',name:p.name,description:p.description||undefined,category:p.category_name,brand:p.brands?{'@type':'Brand',name:p.brands}:undefined,model:p.model_number||undefined,image:p.images?.map(i=>new URL(assetURL(i.image_url),window.location.origin).href)||undefined,additionalProperty:[...(p.hp_rating?[{'@type':'PropertyValue',name:'Capacity',value:p.hp_rating}]:[]),...(p.phase?[{'@type':'PropertyValue',name:'Phase',value:p.phase}]:[])]});return()=>{document.getElementById('la-product-schema')?.remove();};},[p]);
@@ -404,21 +404,92 @@ export function ProductDetail(){
   if(!p)return <PageTitle eyebrow="PRODUCT" title="Product details unavailable" body="This product may have been updated. Browse the catalogue or contact our team."/>;
   const specs=Array.isArray(p.specifications)?p.specifications:Object.entries(typeof p.specifications==='object'&&p.specifications?p.specifications:{}).map(([name,value])=>({name,value}));
   const priceDisplay = p.price ? `₹${Number(p.price).toLocaleString('en-IN')}` : 'Best Market Price (Request Quote)';
+  const mainImage = image || productImageFor(p);
   const specSummary = [p.phase, p.body_material, p.stage_type, ...specs.slice(0, 2).map(s => `${s.name||s.spec_name}: ${s.value??s.spec_value}`)].filter(Boolean).join(' · ') || 'Standard Manufacturer Specification';
-  return <><div className="wrap detail-breadcrumb"><Link to="/">Home</Link> / <Link to="/products">Products</Link> / {p.name}</div><section className="wrap product-detail"><div className="detail-gallery"><div className="detail-main-image"><img src={image||productImageFor(p)} alt={`${p.category_name||'Industrial'} range image for ${p.name}`}/></div>{p.images?.length>1&&<div className="thumb-row">{p.images.map(i=><button key={i.image_url} onClick={()=>setImage(assetURL(i.image_url))}><img src={assetURL(i.image_url)} alt={i.alt_text||p.name}/></button>)}</div>}</div><div className="detail-copy"><span className="eyebrow">{p.category_name}{p.subcategory_name?` / ${p.subcategory_name}`:''}</span><h1>{p.name}</h1><div className="detail-status"><CircleCheck size={16}/>{p.availability||'In Stock · Availability confirmed on enquiry'}</div>{p.description&&<p className="detail-description">{p.description}</p>}
-    {/* Image, Spec, HP, Brand, Price Highlight Grid */}
-    <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fit, minmax(170px, 1fr))',gap:'12px',padding:'18px',background:'#ffffff',border:'1px solid #e5e7eb',borderRadius:'10px',margin:'18px 0'}}>
-      <div><small style={{fontSize:'9px',fontWeight:800,color:'#52525b',letterSpacing:'.1em',display:'block'}}>BRAND</small><b style={{fontSize:'13px',color:'#090909',marginTop:'4px',display:'block'}}>{p.brands||'Multi-Brand Stockist'}</b></div>
-      <div><small style={{fontSize:'9px',fontWeight:800,color:'#52525b',letterSpacing:'.1em',display:'block'}}>HP / CAPACITY</small><b style={{fontSize:'13px',color:'#090909',marginTop:'4px',display:'block'}}>{p.hp_rating||'Multiple Ratings Available'}</b></div>
-      <div><small style={{fontSize:'9px',fontWeight:800,color:'#52525b',letterSpacing:'.1em',display:'block'}}>SPECIFICATION</small><b style={{fontSize:'13px',color:'#090909',marginTop:'4px',display:'block'}}>{specSummary}</b></div>
-      <div><small style={{fontSize:'9px',fontWeight:800,color:'#e70082',letterSpacing:'.1em',display:'block'}}>PRICE</small><b style={{fontSize:'14px',color:'#e70082',marginTop:'4px',display:'block'}}>{priceDisplay}</b></div>
+  return <><section className="senba-detail-wrap">
+    <div className="wrap">
+      <nav aria-label="Breadcrumb" className="senba-breadcrumb">
+        <Link to="/">Home</Link>
+        <ChevronRight size={14}/>
+        <Link to="/products">Products</Link>
+        {p.category_name && <><ChevronRight size={14}/><Link to={`/products?category=${p.category_slug || 'pumps-motors'}`}>{p.category_name}</Link></>}
+        {p.subcategory_name && <><ChevronRight size={14}/><span>{p.subcategory_name}</span></>}
+        <ChevronRight size={14}/>
+        <span aria-current="page">{p.name}</span>
+      </nav>
+
+      <div className="senba-detail-grid">
+        <div>
+          <div className="senba-detail-stage">
+            <img src={mainImage} alt={`${p.category_name||'Industrial'} range image for ${p.name}`}/>
+          </div>
+          {p.images?.length>1&&(
+            <div className="senba-thumb-row">
+              {p.images.map(i=>(
+                <button
+                  key={i.image_url}
+                  type="button"
+                  className={`senba-thumb-btn${mainImage===assetURL(i.image_url)?' is-active':''}`}
+                  onClick={()=>setImage(assetURL(i.image_url))}
+                >
+                  <img src={assetURL(i.image_url)} alt={i.alt_text||p.name}/>
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
+
+        <div>
+          <h1 className="senba-detail-title">{p.name}</h1>
+          <div className="senba-detail-meta">
+            <span>Brand: <b style={{color:'#090909'}}>{p.brands||'Multi-Brand Stockist'}</b></span>
+            <span className="senba-stock-pill"><CircleCheck size={14}/> {p.availability||'In Stock'}</span>
+          </div>
+
+          <div className="senba-price-card">
+            <div className="senba-price-value">{priceDisplay}</div>
+            <p className="senba-price-sub">Price excludes GST, confirmed on official quotation.</p>
+          </div>
+
+          {p.description&&<p className="senba-detail-desc">{p.description}</p>}
+
+          <dl className="senba-dl-specs">
+            {p.model_number && <><dt>Model</dt><dd>{p.model_number}</dd></>}
+            <dt>Brand</dt><dd>{p.brands||'Multi-Brand Stockist'}</dd>
+            <dt>HP / Capacity</dt><dd>{p.hp_rating||'Multiple Ratings Available'}</dd>
+            <dt>Phase / Spec</dt><dd>{specSummary}</dd>
+            {p.body_material && <><dt>Body Material</dt><dd>{p.body_material}</dd></>}
+            <dt>Availability</dt><dd style={{color:'#15803d'}}>{p.availability||'In Stock · Ready in Chennai'}</dd>
+          </dl>
+
+          <div className="senba-detail-actions">
+            <Link className="button button-amber" to={`/quote?product=${encodeURIComponent(p.name)}`}>Request a Quotation <ArrowRight size={16}/></Link>
+            <a className="button" style={{background:'#16a34a',color:'#ffffff'}} href={waLink(whatsapp,productMessage(p))} target="_blank" rel="noreferrer"><MessageCircle size={15}/> WhatsApp: +91 80127 72734</a>
+            <a className="button button-dark" href="tel:+918012772734"><Phone size={15}/> Call Technical Team: 80127 72734</a>
+            <a className="button button-outline-dark" href={YOUTUBE_CHANNEL_URL} target="_blank" rel="noreferrer"><Youtube size={16} color="#e70082"/> YouTube Channel</a>
+          </div>
+
+          <div style={{marginTop:'16px',padding:'14px 16px',background:'#f8fafc',border:'1px solid #e5e7eb',borderRadius:'10px',fontSize:'12px',color:'#090909',display:'flex',flexWrap:'wrap',gap:'14px',alignItems:'center'}}>
+            <span><b>Call Our Technical Team:</b> <a href="tel:+918012772734" style={{color:'#e70082',fontWeight:700}}>80127 72734</a> / <a href="tel:+919787212722" style={{color:'#bf2bdd',fontWeight:700}}>97872 12722</a></span>
+            <span><b>WhatsApp Number:</b> <a href={waLink(whatsapp||'918012772734',productMessage(p))} target="_blank" rel="noreferrer" style={{color:'#16a34a',fontWeight:700}}>+91 80127 72734</a></span>
+          </div>
+          <small className="detail-note">Confirm suitability, final price and current stock availability with our Parrys store team.</small>
+        </div>
+      </div>
+
+      {specs.length>0&&(
+        <div className="senba-spec-card">
+          <h3>Technical Specifications</h3>
+          {specs.map((s,i)=>(
+            <div className="senba-spec-row" key={i}>
+              <span>{s.name||s.spec_name}</span>
+              <b>{s.value??s.spec_value}</b>
+            </div>
+          ))}
+        </div>
+      )}
     </div>
-    {specs.length>0&&<div className="spec-table"><h3>Specifications</h3>{specs.map((s,i)=><div key={i}><span>{s.name||s.spec_name}</span><b>{s.value??s.spec_value}</b></div>)}</div>}<div className="detail-actions"><Link className="button button-dark" to={`/quote?product=${encodeURIComponent(p.name)}`}>Request a quotation <ArrowRight size={16}/></Link>{whatsapp&&<a className="button" style={{background:'#16a34a',color:'#ffffff'}} href={waLink(whatsapp,productMessage(p))} target="_blank" rel="noreferrer"><MessageCircle size={15}/> WhatsApp: +91 80127 72734</a>}<a className="button button-outline-dark" href="tel:+918012772734"><Phone size={15}/> Call Technical Team: 80127 72734</a><a className="button button-outline-dark" href={YOUTUBE_CHANNEL_URL} target="_blank" rel="noreferrer"><Youtube size={16} color="#e70082"/> YouTube Channel</a></div>
-    <div style={{marginTop:'14px',padding:'14px 16px',background:'#f3f5f9',border:'1px solid #e5e7eb',borderRadius:'8px',fontSize:'12px',color:'#090909',display:'flex',flexWrap:'wrap',gap:'14px',alignItems:'center'}}>
-      <span><b>Call Our Technical Team:</b> <a href="tel:+918012772734" style={{color:'#e70082',fontWeight:700}}>80127 72734</a> / <a href="tel:+919787212722" style={{color:'#bf2bdd',fontWeight:700}}>97872 12722</a></span>
-      <span><b>WhatsApp Number:</b> <a href={waLink(whatsapp||'918012772734',productMessage(p))} target="_blank" rel="noreferrer" style={{color:'#16a34a',fontWeight:700}}>+91 80127 72734</a></span>
-    </div>
-    <small className="detail-note">Confirm suitability, final price and current stock availability with our Parrys store team.</small></div></section>{p.related?.length>0&&<section className="section"><div className="wrap"><div className="section-head"><div><span className="eyebrow">KEEP EXPLORING</span><h2>Related products</h2></div></div><div className="product-grid">{p.related.map(r=><ProductCard key={r.slug} product={{...r,category_name:p.category_name}}/>)}</div></div></section>}</>;
+  </section>{p.related?.length>0&&<section className="section" style={{paddingTop:0}}><div className="wrap"><div className="section-head"><div><span className="eyebrow">KEEP EXPLORING</span><h2>Related products</h2></div></div><div className="product-grid">{p.related.map(r=><ProductCard key={r.slug} product={{...r,category_name:p.category_name}}/>)}</div></div></section>}</>;
 }
 
 export function Brands(){
