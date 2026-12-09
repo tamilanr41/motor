@@ -134,7 +134,7 @@ export function getInitialStore() {
     google_maps_query: { value: 'Lakshmi Agency Angappa Naicken Street Parrys Chennai', is_private: false },
     facebook_url: { value: 'https://www.facebook.com/profile.php?id=61561044416459', is_private: false },
     instagram_url: { value: 'https://www.instagram.com/chennailakshmiagency/', is_private: false },
-    youtube_url: { value: 'https://www.youtube.com/@lakshmiagencychennai', is_private: false },
+    youtube_url: { value: 'https://youtube.com/@lakshmiagency-t7p?si=qs1zJovlxavLWQ3E', is_private: false },
     linkedin_url: { value: 'https://linkedin.com/company/lakshmi-agency-chennai', is_private: false },
     footer_text: { value: 'Lakshmi Agency — Industrial Pumps, Electric Motors, Plumbing Goods & Engineering Equipment in Parrys, Chennai since 1985.', is_private: false },
     bank_name: { value: 'State Bank of India', is_private: true },

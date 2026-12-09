@@ -46,11 +46,15 @@ export function Header(){
   </header>;
 }
 
+export const YOUTUBE_CHANNEL_URL = 'https://youtube.com/@lakshmiagency-t7p?si=qs1zJovlxavLWQ3E';
+export const resolveYoutubeUrl = (val) => (!val || String(val).includes('lakshmiagencychennai')) ? YOUTUBE_CHANNEL_URL : val;
+
 export function Footer(){
   const [s,setS]=useState(() => fallbackCatalogue.settings || {});useEffect(()=>{api.get('/settings/public').then(r=>setS(r.data)).catch(()=>{ setS(fallbackCatalogue.settings || {}); });},[]);
   const phones=getPhoneText(s?.phones).split(',').map(x=>x.trim()).filter(Boolean);
+  const emailAddress = s.email || 'chennailakshmiagency@gmail.com';
   const socials=[
-    ['youtube_url', Youtube, s.youtube_url || 'https://www.youtube.com/@lakshmiagencychennai', 'YouTube'],
+    ['youtube_url', Youtube, resolveYoutubeUrl(s.youtube_url), 'YouTube'],
     ['instagram_url', Instagram, s.instagram_url || 'https://www.instagram.com/chennailakshmiagency/', 'Instagram'],
     ['facebook_url', Facebook, s.facebook_url || 'https://www.facebook.com/profile.php?id=61561044416459', 'Facebook'],
   ];
@@ -85,7 +89,13 @@ export function Footer(){
       <div>
         <h4>Contact</h4>
         <p><MapPin size={15}/>{s.address||'Old No: 99, New No: 203, Angappa Naicken Street, Parrys, Chennai – 600001, Tamil Nadu, India.'}</p>
-        <a href={`mailto:${s.email||'chennailakshmiagency@gmail.com'}`}><Mail size={15}/>{s.email||'chennailakshmiagency@gmail.com'}</a>
+        <a
+          className="footer-email-big"
+          href={`mailto:${emailAddress}`}
+          style={{ fontSize: '18px', fontWeight: 700, color: '#090909', lineHeight: 1.35 }}
+        >
+          <Mail size={19}/>{emailAddress}
+        </a>
         {phones.map((p,i)=><a key={i} href={`tel:${p.replace(/[^\d+]/g,'')}`}><Phone size={15}/>{p}</a>)}
       </div>
       <div className="footer-cta">
@@ -113,9 +123,9 @@ export function FloatingWhatsApp({product}){
 
 export function PageTitle({eyebrow,title,body,crumb}){return <div className="page-title"><div className="wrap"><div className="breadcrumbs"><Link to="/">Home</Link><span>/</span><span>{crumb||title}</span></div><span className="eyebrow">{eyebrow}</span><h1>{title}</h1>{body&&<p>{body}</p>}</div></div>}
 
-export function ContactStrip(){const [s,setS]=useState(() => fallbackCatalogue.settings || {});useEffect(()=>{api.get('/settings/public').then(r=>setS(r.data)).catch(()=>{ setS(fallbackCatalogue.settings || {}); });},[]);const phone=getPhoneText(s?.phones).split(',')[0].trim();return <div className="contact-strip"><div className="wrap strip-inner"><div><span className="strip-icon"><Phone size={18}/></span><span><small>Call our team</small><b>{phone}</b></span></div><div><span className="strip-icon"><MapPin size={18}/></span><span><small>Find our store</small><b>Parrys, Chennai</b></span></div><Link to="/quote" className="button button-dark">Send an enquiry <ArrowRight size={16}/></Link></div></div>}
+export function ContactStrip(){const [s,setS]=useState(() => fallbackCatalogue.settings || {});useEffect(()=>{api.get('/settings/public').then(r=>setS(r.data)).catch(()=>{ setS(fallbackCatalogue.settings || {}); });},[]);const phone=getPhoneText(s?.phones).split(',')[0].trim();const email=s.email||'chennailakshmiagency@gmail.com';return <div className="contact-strip"><div className="wrap strip-inner" style={{flexWrap:'wrap',gap:'18px'}}><div><span className="strip-icon"><Phone size={18}/></span><span><small>Call our team</small><b style={{fontSize:'14px'}}>{phone}</b></span></div><div><span className="strip-icon"><Mail size={18}/></span><span><small>Email us</small><a href={`mailto:${email}`} style={{fontSize:'18px',fontWeight:700,color:'#090909',textDecoration:'none',display:'block'}}>{email}</a></span></div><div><span className="strip-icon"><MapPin size={18}/></span><span><small>Find our store</small><b>Parrys, Chennai</b></span></div><Link to="/quote" className="button button-dark">Send an enquiry <ArrowRight size={16}/></Link></div></div>}
 
-export function EmptyCatalog(){return <div className="empty-catalog"><div className="empty-icon"><Droplets/></div><h3>Catalogue details are being updated</h3><p>Our team can help confirm products, brands and specifications. Send us your requirement for availability and a quotation.</p><Link to="/quote" className="button button-dark">Ask our team <ArrowRight size={16}/></Link></div>}
+export function EmptyCatalog(){return <div className="empty-catalog"><div className="empty-icon"><Droplets/></div><h3>Call our technical team for product availability</h3><p>For Senba Pumps, Agriculture, Domestic, Industrial or Commercial pumps, speak directly with our technical team or WhatsApp us for immediate sizing &amp; pricing.</p><div style={{display:'flex',gap:'10px',justifyContent:'center',flexWrap:'wrap',marginTop:'14px'}}><a href="tel:+918012772734" className="button button-dark"><Phone size={15}/> Call Technical Team: 80127 72734</a><a href="https://wa.me/918012772734?text=Hello%20Lakshmi%20Agency%2C%20I%20would%20like%20to%20speak%20with%20your%20technical%20team%20for%20pump%20details." target="_blank" rel="noreferrer" className="button" style={{background:'#16a34a',color:'#ffffff'}}><MessageCircle size={15}/> WhatsApp: +91 80127 72734</a><Link to="/quote" className="button button-outline-dark">Ask our team <ArrowRight size={16}/></Link></div></div>}
 
 export function ProductCard({product}){
   const image=productImageFor(product);

@@ -40,7 +40,7 @@ const defaultSettings = {
   address: 'Old No: 99, New No: 203, Angappa Naicken Street, Parrys, Chennai – 600001, Tamil Nadu, India.',
   gst_number: '33CYHPS0640F1ZM',
   google_maps_query: 'Angappa Naicken Street, Parrys, Chennai 600001',
-  youtube_url: 'https://www.youtube.com/@lakshmiagencychennai',
+  youtube_url: 'https://youtube.com/@lakshmiagency-t7p?si=qs1zJovlxavLWQ3E',
   instagram_url: 'https://www.instagram.com/chennailakshmiagency/',
   facebook_url: 'https://www.facebook.com/profile.php?id=61561044416459'
 };

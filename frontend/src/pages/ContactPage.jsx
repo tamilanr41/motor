@@ -33,7 +33,7 @@ export default function ContactPage(){
       <div className="contact-details"><span className="eyebrow">VISIT OR GET IN TOUCH</span><h2>We're in the heart of Parrys.</h2><p>Contact us by phone or email, or visit our store on Angappa Naicken Street.</p>
         <div className="contact-card"><span><MapPin/></span><div><small>BUSINESS ADDRESS</small><b>{address}</b></div></div>
         <div className="contact-card"><span><Phone/></span><div><small>PHONE NUMBERS</small>{phones.map((p,i)=><a key={i} href={`tel:${p.replace(/[^\d+]/g,'')}`}>{p}</a>)}</div></div>
-        <div className="contact-card"><span><Mail/></span><div><small>EMAIL</small><a href={`mailto:${email}`}>{email}</a></div></div>
+        <div className="contact-card"><span><Mail/></span><div><small>EMAIL</small><a href={`mailto:${email}`} style={{fontSize:'17px',fontWeight:700,color:'#090909'}}>{email}</a></div></div>
         {settings.gst_number&&<div className="contact-gst">GST Registration <b>{settings.gst_number}</b></div>}
       </div>
       <div className="map-wrap"><iframe title="Lakshmi Agency location map" loading="lazy" referrerPolicy="no-referrer-when-downgrade" src={`https://www.google.com/maps?q=${mapQuery}&output=embed`}/><div className="map-label"><MapPin size={16}/><span><b>Find us in Parrys</b><small>{location}</small></span><a href={`https://maps.google.com/?q=${mapQuery}`} target="_blank" rel="noreferrer"><ArrowUpRight size={16}/></a></div></div>

@@ -1,11 +1,11 @@
 import { useEffect, useState } from 'react';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
-import { AlertCircle, ArrowRight, ArrowUpRight, Check, ChevronLeft, ChevronRight, CircleCheck, Factory, Mail, MapPin, MessageCircle, Phone, Search, ShieldCheck, Wrench, Boxes, Gauge, SlidersHorizontal } from 'lucide-react';
+import { AlertCircle, ArrowRight, ArrowUpRight, Check, ChevronLeft, ChevronRight, CircleCheck, Factory, Mail, MapPin, MessageCircle, Phone, Search, ShieldCheck, Wrench, Boxes, Gauge, SlidersHorizontal, Youtube } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { api, assetURL } from '../services/api.js';
 import { brandImageFor, categoryImages, editorialImages, productImageFor, productMessage, serviceImageFor, services, waLink } from '../utils/content.js';
 import { fallbackBrand, fallbackCatalogue, fallbackProduct, fallbackProducts } from '../utils/catalogue.js';
-import { ContactStrip, EmptyCatalog, PageTitle, ProductCard } from '../components/Site.jsx';
+import { ContactStrip, EmptyCatalog, PageTitle, ProductCard, YOUTUBE_CHANNEL_URL, resolveYoutubeUrl } from '../components/Site.jsx';
 
 const reveal={hidden:{opacity:0,y:18},show:{opacity:1,y:0,transition:{duration:.45}}};
 const wrap={hidden:{},show:{transition:{staggerChildren:.07}}};
@@ -31,9 +31,15 @@ export function Home(){
 }
 
 export function Products(){
-  const [params,setParams]=useSearchParams(),[data,setData]=useState({items:[],pages:0,total:0}),[categories,setCategories]=useState([]),[brands,setBrands]=useState([]),[q,setQ]=useState(params.get('q')||''),[loading,setLoading]=useState(true);
+  const [params,setParams]=useSearchParams(),[data,setData]=useState({items:[],pages:0,total:0}),[categories,setCategories]=useState([]),[brands,setBrands]=useState([]),[settings,setSettings]=useState(() => fallbackCatalogue.settings || {}),[q,setQ]=useState(params.get('q')||''),[loading,setLoading]=useState(true);
   const category=params.get('category')||'',brand=params.get('brand')||'',subcategory=params.get('subcategory')||'',pumpType=params.get('type')||'',page=Number(params.get('page')||1);
   const availableSubcategories=category?categories.find(c=>c.slug===category)?.subcategories||[]:[];
+
+  const waNumber = String(settings.whatsapp_number || '918012772734').replace(/\D/g, '') || '918012772734';
+  const youtubeUrl = resolveYoutubeUrl(settings.youtube_url);
+  const phonesList = String(settings.phones || '80127 72734, 97872 12722').split(',').map(p => p.trim()).filter(Boolean).slice(0, 2);
+  const techPhonePrimary = phonesList[0] || '80127 72734';
+  const techPhoneSecondary = phonesList[1] || '97872 12722';
 
   const primaryCategories = [
     { slug: '', name: 'All Products' },
@@ -61,8 +67,20 @@ export function Products(){
 
   const isPumpsAndMotors = category === 'pumps-motors' || category === 'pumps' || category === 'electric-motors';
 
-  useEffect(()=>{Promise.allSettled([api.get('/categories'),api.get('/brands')]).then(([c,b])=>{setCategories(c.status==='fulfilled'?c.value.data:fallbackCatalogue.categories);setBrands(b.status==='fulfilled'?b.value.data:fallbackCatalogue.brands);});},[]);
+  useEffect(()=>{Promise.allSettled([api.get('/categories'),api.get('/brands'),api.get('/settings/public')]).then(([c,b,s])=>{setCategories(c.status==='fulfilled'?c.value.data:fallbackCatalogue.categories);setBrands(b.status==='fulfilled'?b.value.data:fallbackCatalogue.brands);if(s.status==='fulfilled'&&s.value.data)setSettings(s.value.data);});},[]);
   useEffect(()=>{const query=Object.fromEntries(params.entries());setLoading(true);api.get('/products',{params:query}).then(r=>setData(r.data)).catch(()=>setData(fallbackProducts(query))).finally(()=>setLoading(false));},[params.toString()]);
+  const activeContextLabel = brand === 'senba'
+    ? 'Senba Pumps'
+    : subcategory === 'agriculture'
+      ? 'Agriculture Pumps'
+      : subcategory === 'domestic'
+        ? (pumpType ? `Domestic Pumps (${domesticPumpTypes.find(d => d.slug === pumpType)?.label || pumpType})` : 'Domestic Pumps')
+        : subcategory === 'industrial'
+          ? 'Industrial Pumps'
+          : subcategory === 'commercial'
+            ? 'Commercial Pumps'
+            : (primaryCategories.find(c => c.slug === category)?.name || 'All Products & Pumps');
+  const techWaMessage = `Hello Lakshmi Agency Technical Team, I need product guidance for ${activeContextLabel} (Senba / Pumps & Motors). Please share details.`;
   const update=(key,value)=>{
     const next=new URLSearchParams(params);
     if(value)next.set(key,value);else next.delete(key);
@@ -137,7 +155,18 @@ export function Products(){
       <button className={category==='sanitary' || category==='sanitary-ware'?'filter-option active':''} onClick={()=>update('category','sanitary')}>3. Sanitary</button>
       <button className={category==='pipes'?'filter-option active':''} onClick={()=>update('category','pipes')}>4. Pipes</button>
     </div>
-    <div className="filter-group"><b>Brands</b><select value={brand} onChange={e=>update('brand',e.target.value)}><option value="">All brands</option>{brands.map((b,i)=><option key={`d-br-${b.id||b.slug}-${i}`} value={b.slug}>{b.name}</option>)}</select></div><div className="help-card" style={{background:'#f3f5f9',border:'1px solid #e5e7eb'}}><span className="eyebrow">NEED A HAND?</span><p>Tell us what you're looking for and our team can help with product availability.</p><Link to="/quote" className="text-link">Ask our team <ArrowRight size={14}/></Link></div></aside>
+    <div className="filter-group"><b>Brands</b><select value={brand} onChange={e=>update('brand',e.target.value)}><option value="">All brands</option>{brands.map((b,i)=><option key={`d-br-${b.id||b.slug}-${i}`} value={b.slug}>{b.name}</option>)}</select></div>
+    <div className="help-card" style={{background:'#f3f5f9',border:'1px solid #e5e7eb',borderRadius:'10px'}}>
+      <span className="eyebrow">CALL OUR TECHNICAL TEAM</span>
+      <p style={{marginBottom:'10px'}}>For Senba Pumps, Agriculture &amp; Domestic Pump sizing and support:</p>
+      <div style={{display:'grid',gap:'6px',fontSize:'12px',fontWeight:700}}>
+        <a href={`tel:+91${techPhonePrimary.replace(/\D/g,'')}`} style={{display:'inline-flex',alignItems:'center',gap:'6px',color:'#090909'}}><Phone size={13} color="#e70082"/> {techPhonePrimary}</a>
+        <a href={`tel:+91${techPhoneSecondary.replace(/\D/g,'')}`} style={{display:'inline-flex',alignItems:'center',gap:'6px',color:'#090909'}}><Phone size={13} color="#bf2bdd"/> {techPhoneSecondary}</a>
+        <a href={waLink(waNumber, techWaMessage)} target="_blank" rel="noreferrer" style={{display:'inline-flex',alignItems:'center',gap:'6px',color:'#16a34a'}}><MessageCircle size={13}/> WhatsApp: +91 80127 72734</a>
+        <a href={youtubeUrl} target="_blank" rel="noreferrer" style={{display:'inline-flex',alignItems:'center',gap:'6px',color:'#e70082',marginTop:'4px'}}><Youtube size={14}/> Product YouTube Channel</a>
+      </div>
+      <Link to="/products?category=pumps-motors&brand=senba" className="text-link" style={{marginTop:'10px'}}>Refer Senba Pumps <ArrowRight size={14}/></Link>
+    </div></aside>
       <div className="catalog-results">
         {/* 4 Core Product Family Links */}
         <div style={{ marginBottom: '20px' }}>
@@ -257,6 +286,110 @@ export function Products(){
               })}
             </div>
           )}
+
+          {/* Call Our Technical Team, WhatsApp Number, Refer Senba Pumps & YouTube Channel */}
+          <div style={{
+            marginTop: '14px',
+            padding: '16px 18px',
+            background: '#ffffff',
+            border: '1px solid #e5e7eb',
+            borderTop: '3px solid #bf2bdd',
+            borderRadius: '10px',
+            display: 'flex',
+            flexWrap: 'wrap',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            gap: '14px',
+            boxShadow: '0 8px 24px rgba(9, 9, 9, 0.04)',
+          }}>
+            <div style={{ flex: '1 1 280px' }}>
+              <span style={{ fontSize: '10px', fontWeight: 800, color: '#bf2bdd', letterSpacing: '.1em', textTransform: 'uppercase', display: 'block' }}>
+                TECHNICAL SUPPORT · {activeContextLabel}
+              </span>
+              <h3 style={{ margin: '4px 0 4px', fontSize: '17px', fontWeight: 700, color: '#090909' }}>
+                Call Our Technical Team &amp; Refer Senba Pumps
+              </h3>
+              <p style={{ margin: 0, fontSize: '12px', color: '#52525b', lineHeight: 1.55 }}>
+                Need selection help for <b>Senba Pumps</b>, <b>Agriculture</b>, or <b>Domestic Pumps</b>? Call our technical team or WhatsApp us directly:
+              </p>
+            </div>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', alignItems: 'center' }}>
+              <a
+                href={`tel:+91${techPhonePrimary.replace(/\D/g, '')}`}
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '7px',
+                  padding: '9px 14px',
+                  background: '#090909',
+                  color: '#ffffff',
+                  borderRadius: '8px',
+                  fontSize: '12px',
+                  fontWeight: 700,
+                  textDecoration: 'none',
+                }}
+              >
+                <Phone size={14} /> Call Technical Team: {techPhonePrimary}
+              </a>
+              <a
+                href={waLink(waNumber, techWaMessage)}
+                target="_blank"
+                rel="noreferrer"
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '7px',
+                  padding: '9px 14px',
+                  background: '#16a34a',
+                  color: '#ffffff',
+                  borderRadius: '8px',
+                  fontSize: '12px',
+                  fontWeight: 700,
+                  textDecoration: 'none',
+                }}
+              >
+                <MessageCircle size={14} /> WhatsApp Number: +91 80127 72734
+              </a>
+              <Link
+                to="/products?category=pumps-motors&brand=senba"
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '6px',
+                  padding: '9px 14px',
+                  background: 'linear-gradient(90deg, rgba(0, 179, 255, 0.14), rgba(231, 0, 130, 0.14))',
+                  color: '#090909',
+                  border: '1px solid rgba(191, 43, 221, 0.35)',
+                  borderRadius: '8px',
+                  fontSize: '12px',
+                  fontWeight: 700,
+                  textDecoration: 'none',
+                }}
+              >
+                Refer Senba Pumps <ArrowRight size={13} />
+              </Link>
+              <a
+                href={youtubeUrl}
+                target="_blank"
+                rel="noreferrer"
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '7px',
+                  padding: '9px 14px',
+                  background: '#ffffff',
+                  color: '#e70082',
+                  border: '1px solid #e5e7eb',
+                  borderRadius: '8px',
+                  fontSize: '12px',
+                  fontWeight: 700,
+                  textDecoration: 'none',
+                }}
+              >
+                <Youtube size={16} /> YouTube Channel
+              </a>
+            </div>
+          </div>
         </div>
 
         <div className="results-head"><span><b>{data.total}</b> products</span><label>Sort by <select value={params.get('sort')||'featured'} onChange={e=>update('sort',e.target.value)}><option value="featured">Recommended</option><option value="name">Name</option><option value="newest">Recently added</option></select></label></div>{loading?<div className="loading-state">Loading catalogue…</div>:data.items.length?<div className="product-grid">{data.items.map((p,i)=><ProductCard key={`cat-prod-${p.id||p.slug}-${i}`} product={p}/>)}</div>:<EmptyCatalog/>}{data.pages>1&&<div className="pagination"><button disabled={page<=1} onClick={()=>update('page',String(page-1))}><ChevronLeft size={17}/> Previous</button><span>Page {page} of {data.pages}</span><button disabled={page>=data.pages} onClick={()=>update('page',String(page+1))}>Next <ChevronRight size={17}/></button></div>}</div></div></section></>;
@@ -280,7 +413,12 @@ export function ProductDetail(){
       <div><small style={{fontSize:'9px',fontWeight:800,color:'#52525b',letterSpacing:'.1em',display:'block'}}>SPECIFICATION</small><b style={{fontSize:'13px',color:'#090909',marginTop:'4px',display:'block'}}>{specSummary}</b></div>
       <div><small style={{fontSize:'9px',fontWeight:800,color:'#e70082',letterSpacing:'.1em',display:'block'}}>PRICE</small><b style={{fontSize:'14px',color:'#e70082',marginTop:'4px',display:'block'}}>{priceDisplay}</b></div>
     </div>
-    {specs.length>0&&<div className="spec-table"><h3>Specifications</h3>{specs.map((s,i)=><div key={i}><span>{s.name||s.spec_name}</span><b>{s.value??s.spec_value}</b></div>)}</div>}<div className="detail-actions"><Link className="button button-dark" to={`/quote?product=${encodeURIComponent(p.name)}`}>Request a quotation <ArrowRight size={16}/></Link>{whatsapp&&<a className="button button-outline-dark" href={waLink(whatsapp,productMessage(p))} target="_blank" rel="noreferrer">Enquire on WhatsApp</a>}<Link className="button button-outline-dark" to="/contact">Ask about this product</Link></div><small className="detail-note">Confirm suitability, final price and current stock availability with our Parrys store team.</small></div></section>{p.related?.length>0&&<section className="section"><div className="wrap"><div className="section-head"><div><span className="eyebrow">KEEP EXPLORING</span><h2>Related products</h2></div></div><div className="product-grid">{p.related.map(r=><ProductCard key={r.slug} product={{...r,category_name:p.category_name}}/>)}</div></div></section>}</>;
+    {specs.length>0&&<div className="spec-table"><h3>Specifications</h3>{specs.map((s,i)=><div key={i}><span>{s.name||s.spec_name}</span><b>{s.value??s.spec_value}</b></div>)}</div>}<div className="detail-actions"><Link className="button button-dark" to={`/quote?product=${encodeURIComponent(p.name)}`}>Request a quotation <ArrowRight size={16}/></Link>{whatsapp&&<a className="button" style={{background:'#16a34a',color:'#ffffff'}} href={waLink(whatsapp,productMessage(p))} target="_blank" rel="noreferrer"><MessageCircle size={15}/> WhatsApp: +91 80127 72734</a>}<a className="button button-outline-dark" href="tel:+918012772734"><Phone size={15}/> Call Technical Team: 80127 72734</a><a className="button button-outline-dark" href={YOUTUBE_CHANNEL_URL} target="_blank" rel="noreferrer"><Youtube size={16} color="#e70082"/> YouTube Channel</a></div>
+    <div style={{marginTop:'14px',padding:'14px 16px',background:'#f3f5f9',border:'1px solid #e5e7eb',borderRadius:'8px',fontSize:'12px',color:'#090909',display:'flex',flexWrap:'wrap',gap:'14px',alignItems:'center'}}>
+      <span><b>Call Our Technical Team:</b> <a href="tel:+918012772734" style={{color:'#e70082',fontWeight:700}}>80127 72734</a> / <a href="tel:+919787212722" style={{color:'#bf2bdd',fontWeight:700}}>97872 12722</a></span>
+      <span><b>WhatsApp Number:</b> <a href={waLink(whatsapp||'918012772734',productMessage(p))} target="_blank" rel="noreferrer" style={{color:'#16a34a',fontWeight:700}}>+91 80127 72734</a></span>
+    </div>
+    <small className="detail-note">Confirm suitability, final price and current stock availability with our Parrys store team.</small></div></section>{p.related?.length>0&&<section className="section"><div className="wrap"><div className="section-head"><div><span className="eyebrow">KEEP EXPLORING</span><h2>Related products</h2></div></div><div className="product-grid">{p.related.map(r=><ProductCard key={r.slug} product={{...r,category_name:p.category_name}}/>)}</div></div></section>}</>;
 }
 
 export function Brands(){
@@ -314,7 +452,7 @@ export function BrandDetail(){
   return <><PageTitle eyebrow="BRAND DIRECTORY" title={brand.name} body={brand.description||'Explore products listed under this brand, or contact our team for current availability.'}/>
     <section className="brand-detail-stage"><div className="wrap brand-detail-hero">
       <div className="brand-detail-hero__image"><img src={brandImageFor(brand,1200)} alt=""/></div>
-      <div className="brand-detail-hero__copy"><span className="eyebrow">{brand.categories||'PRODUCT RANGE'}</span><h2>{brand.name}</h2><p>{brand.description||'Products listed under this brand in our catalogue. Confirm the exact model and availability with our team.'}</p><Link className="button button-dark" to={`/quote?category=${encodeURIComponent(brand.name)}`}>Ask about this brand <ArrowRight size={16}/></Link></div>
+      <div className="brand-detail-hero__copy"><span className="eyebrow">{brand.categories||'PRODUCT RANGE'}</span><h2>{brand.name}</h2><p>{brand.description||'Products listed under this brand in our catalogue. Confirm the exact model and availability with our team.'}</p><div style={{display:'flex',flexWrap:'wrap',gap:'10px',marginTop:'12px'}}><a className="button button-dark" href="tel:+918012772734"><Phone size={15}/> Call Technical Team: 80127 72734</a><a className="button" style={{background:'#16a34a',color:'#ffffff'}} href={waLink('918012772734',`Hello Lakshmi Agency Technical Team, I want details about ${brand.name} products.`)} target="_blank" rel="noreferrer"><MessageCircle size={15}/> WhatsApp: +91 80127 72734</a><a className="button button-outline-dark" href={YOUTUBE_CHANNEL_URL} target="_blank" rel="noreferrer"><Youtube size={16} color="#e70082"/> YouTube Channel</a><Link className="button button-outline-dark" to={`/quote?category=${encodeURIComponent(brand.name)}`}>Ask about this brand <ArrowRight size={16}/></Link></div></div>
     </div></section>
     <section className="section"><div className="wrap">{brand.products.length?<div className="product-grid">{brand.products.map((p,i)=><ProductCard key={`br-prod-${p.id||p.slug}-${i}`} product={p}/>)}</div>:<EmptyCatalog/>}</div></section></>;
 }

@@ -381,7 +381,6 @@ export default function HomePage() {
       <div className="wrap fab-about__grid" style={{ alignItems: 'start' }}>
         <div className="fab-about__visual">
           <img loading="eager" src="/images/lakshmi-agency-store.jpg" alt="Lakshmi Agency Parrys Store Showroom" style={{ objectFit: 'cover', height: '100%' }} />
-          <div className="fab-about__badge"><span>AUTHORISED DEALERS</span><b>CRI · SUGUNA · CROMPTON<br />V-GUARD · SENBA</b></div>
           <span className="fab-about__note">PARRYS · CHENNAI</span>
         </div>
         <div className="fab-about__copy">
