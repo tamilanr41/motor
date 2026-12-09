@@ -98,6 +98,15 @@ h1,h2,h3,h4,h5,h6,.brand-lockup b,.button,.fab-btn{font-family:'Outfit',sans-ser
 .senba-dl-specs{display:grid;grid-template-columns:150px 1fr;gap:10px 18px;margin:20px 0;padding:16px 0;border-top:1px solid #e5e7eb;border-bottom:1px solid #e5e7eb;font-size:13px}
 .senba-dl-specs dt{color:#71717a;font-weight:500}
 .senba-dl-specs dd{margin:0;color:#090909;font-weight:600}
+.senba-options-block{margin-top:20px}
+.senba-options-title{margin:0 0 8px;font-size:14px;font-weight:700;color:#090909}
+.senba-options-grid{display:flex;flex-wrap:wrap;gap:8px}
+.senba-option-btn{min-width:100px;padding:8px 14px;border:2px solid #e5e7eb;border-radius:8px;background:#ffffff;color:#090909;text-align:left;cursor:pointer;transition:all .15s ease}
+.senba-option-btn:hover{border-color:#d8b4fe}
+.senba-option-btn.is-selected{border-color:#bf2bdd;background:linear-gradient(90deg, rgba(0, 179, 255, 0.08), rgba(231, 0, 130, 0.08));color:#e70082}
+.senba-option-label{display:block;font-size:13px;font-weight:700;line-height:1.25}
+.senba-option-sub{display:block;font-size:11px;color:#71717a;margin-top:2px;font-weight:500}
+.senba-option-btn.is-selected .senba-option-sub{color:#bf2bdd}
 .senba-detail-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
 .senba-spec-card{margin-top:42px;border:1px solid #e5e7eb;border-radius:12px;overflow:hidden;background:#ffffff}
 .senba-spec-card h3{margin:0;padding:14px 20px;background:#f8fafc;border-bottom:1px solid #e5e7eb;font-size:15px;font-weight:700;color:#090909}

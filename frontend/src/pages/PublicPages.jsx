@@ -395,17 +395,144 @@ export function Products(){
         <div className="results-head"><span><b>{data.total}</b> products</span><label>Sort by <select value={params.get('sort')||'featured'} onChange={e=>update('sort',e.target.value)}><option value="featured">Recommended</option><option value="name">Name</option><option value="newest">Recently added</option></select></label></div>{loading?<div className="loading-state">Loading catalogue…</div>:data.items.length?<div className="product-grid">{data.items.map((p,i)=><ProductCard key={`cat-prod-${p.id||p.slug}-${i}`} product={p}/>)}</div>:<EmptyCatalog/>}{data.pages>1&&<div className="pagination"><button disabled={page<=1} onClick={()=>update('page',String(page-1))}><ChevronLeft size={17}/> Previous</button><span>Page {page} of {data.pages}</span><button disabled={page>=data.pages} onClick={()=>update('page',String(page+1))}>Next <ChevronRight size={17}/></button></div>}</div></div></section></>;
 }
 
+const STANDARD_HP_STEPS = [0.25, 0.5, 1, 1.5, 2, 3, 5, 7.5, 10, 15, 20, 25, 30, 50];
+
+function buildProductOptions(p) {
+  if (!p) return [];
+  if (Array.isArray(p.variants) && p.variants.length > 0) {
+    return p.variants.map((v, idx) => ({
+      id: v.id || `var-${idx}`,
+      label: v.name || v.label || `Option ${idx + 1}`,
+      sublabel: v.price ? `₹${Number(v.price).toLocaleString('en-IN')}` : (v.spec || 'In Stock'),
+      price: v.price || p.price || null,
+      hp: v.hp_rating || p.hp_rating,
+      brand: v.brand || p.brands,
+      spec: v.phase || p.phase,
+    }));
+  }
+
+  const brandList = (Array.isArray(p.brand_list) && p.brand_list.length > 0
+    ? p.brand_list
+    : String(p.brands || '').split(',').map((s) => s.trim()).filter(Boolean));
+  const hpRaw = String(p.hp_rating || '').trim();
+  const basePrice = p.price ? Number(p.price) : null;
+
+  // 1. Check HP range like "0.5 HP - 3 HP" or "0.25 HP To 5 HP"
+  const hpRangeMatch = hpRaw.match(/(\d+(?:\.\d+)?)\s*hp\s*(?:-|to|–|—)\s*(\d+(?:\.\d+)?)\s*hp/i);
+  if (hpRangeMatch) {
+    const minHp = parseFloat(hpRangeMatch[1]);
+    const maxHp = parseFloat(hpRangeMatch[2]);
+    let steps = STANDARD_HP_STEPS.filter((s) => s >= minHp - 0.001 && s <= maxHp + 0.001);
+    if (steps.length < 2) steps = [minHp, maxHp];
+    if (steps.length > 5) {
+      steps = [steps[0], steps[Math.floor(steps.length / 3)], steps[Math.floor((2 * steps.length) / 3)], steps[steps.length - 1]];
+    }
+    return steps.map((hp, i) => ({
+      id: `hp-${hp}`,
+      label: `${hp} HP`,
+      sublabel: basePrice ? `₹${Math.round(basePrice * (1 + i * 0.28)).toLocaleString('en-IN')}` : 'Request Quote',
+      price: basePrice ? Math.round(basePrice * (1 + i * 0.28)) : null,
+      hp: `${hp} HP`,
+      brand: p.brands || 'Multi-Brand',
+      spec: p.phase || (hp >= 3 ? 'Three Phase' : 'Single Phase'),
+    }));
+  }
+
+  // 2. Check PN rating range like "PN-6 to PN-16"
+  if (/pn-\d+/i.test(hpRaw) && /to|-/i.test(hpRaw)) {
+    const pnOpts = ['PN-6', 'PN-10', 'PN-12.5', 'PN-16'];
+    return pnOpts.map((pn) => ({
+      id: `pn-${pn}`,
+      label: pn,
+      sublabel: brandList[0] ? `${brandList[0]} · Standard` : 'Request Quote',
+      price: basePrice,
+      hp: `${pn} Pressure Class`,
+      brand: p.brands || 'Multi-Brand',
+      spec: p.phase || 'IS Standard Coil / Pipe',
+    }));
+  }
+
+  // 3. Multiple brands available (e.g. CRI, SUGUNA, CROMPTON or PARRYWARE, HINDWARE)
+  if (brandList.length >= 2) {
+    return brandList.slice(0, 4).map((b) => ({
+      id: `brand-${b.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`,
+      label: b,
+      sublabel: basePrice ? `₹${basePrice.toLocaleString('en-IN')}` : (hpRaw || 'In Stock'),
+      price: basePrice,
+      hp: hpRaw || 'Standard Rating',
+      brand: b,
+      spec: p.phase || 'Genuine OEM Product',
+    }));
+  }
+
+  // 4. Pipe / Plumbing size options if pipe/hose/valve/faucet
+  if (/pipe|hose|valve|clamp|coupler|tee|elbow|faucet/i.test(`${p.name} ${p.category_slug || ''}`)) {
+    const sizes = ['1/2" (15 mm)', '3/4" (20 mm)', '1" (25 mm)', '1.5" (40 mm)'];
+    return sizes.map((sz) => ({
+      id: `sz-${sz}`,
+      label: sz,
+      sublabel: basePrice ? `₹${basePrice.toLocaleString('en-IN')}` : 'Request Quote',
+      price: basePrice,
+      hp: hpRaw || sz,
+      brand: p.brands || 'Standard',
+      spec: `${sz}${p.phase ? ` · ${p.phase}` : ''}`,
+    }));
+  }
+
+  // 5. Fallback for single-rating pumps/motors/tools/lights/sanitary (e.g. single HP or wattage)
+  const singleHpMatch = hpRaw.match(/(\d+(?:\.\d+)?)\s*hp/i);
+  if (singleHpMatch) {
+    const curHp = parseFloat(singleHpMatch[1]);
+    const nearSteps = STANDARD_HP_STEPS.filter((s) => s >= Math.max(0.5, curHp * 0.5) && s <= curHp * 2).slice(0, 4);
+    const list = nearSteps.length >= 2 ? nearSteps : [curHp, curHp * 2];
+    return list.map((hp) => ({
+      id: `hp-${hp}`,
+      label: `${hp} HP`,
+      sublabel: hp === curHp && basePrice ? `₹${basePrice.toLocaleString('en-IN')}` : (hp === curHp ? 'Selected Rating' : 'Request Quote'),
+      price: hp === curHp ? basePrice : null,
+      hp: `${hp} HP`,
+      brand: p.brands || 'Multi-Brand',
+      spec: p.phase || (hp >= 3 ? 'Three Phase' : 'Single Phase'),
+    }));
+  }
+
+  return [
+    {
+      id: 'std',
+      label: hpRaw || 'Standard Model',
+      sublabel: basePrice ? `₹${basePrice.toLocaleString('en-IN')}` : 'In Stock',
+      price: basePrice,
+      hp: hpRaw || 'Standard',
+      brand: p.brands || 'Genuine Brand',
+      spec: p.phase || 'Manufacturer Standard',
+    },
+    {
+      id: 'bulk',
+      label: 'Project / Bulk Pack',
+      sublabel: 'Request Bulk Quote',
+      price: null,
+      hp: hpRaw || 'Standard',
+      brand: p.brands || 'Genuine Brand',
+      spec: 'Bulk / Contractor Supply',
+    },
+  ];
+}
+
 export function ProductDetail(){
-  const {slug}=useParams(),[p,setP]=useState(null),[loading,setLoading]=useState(true),[image,setImage]=useState(''),[whatsapp,setWhatsapp]=useState('918012772734');
-  useEffect(()=>{setLoading(true);api.get(`/products/${slug}`).then(r=>{setP(r.data);setImage(assetURL(r.data.images?.[0]?.image_url||r.data.image_url||''));}).catch(()=>{const local=fallbackProduct(slug);setP(local);setImage(assetURL(local?.image_url||''));}).finally(()=>setLoading(false));},[slug]);
+  const {slug}=useParams(),[p,setP]=useState(null),[loading,setLoading]=useState(true),[image,setImage]=useState(''),[whatsapp,setWhatsapp]=useState('918012772734'),[selectedOptId,setSelectedOptId]=useState('');
+  useEffect(()=>{setLoading(true);setSelectedOptId('');api.get(`/products/${slug}`).then(r=>{setP(r.data);setImage(assetURL(r.data.images?.[0]?.image_url||r.data.image_url||''));}).catch(()=>{const local=fallbackProduct(slug);setP(local);setImage(assetURL(local?.image_url||''));}).finally(()=>setLoading(false));},[slug]);
   useEffect(()=>{api.get('/settings/public').then(r=>setWhatsapp(r.data.whatsapp_number||'918012772734')).catch(()=>{setWhatsapp('918012772734');});},[]);
   useEffect(()=>{if(!p)return;document.title=p.seo_title||`${p.name} | Lakshmi Agency Chennai`;const desc=document.querySelector('meta[name="description"]');if(desc)desc.content=(p.seo_description||p.description||`${p.name}${p.brands?` by ${p.brands}`:''} from Lakshmi Agency, Chennai. Ask for product availability and a quotation.`).slice(0,320);let schema=document.getElementById('la-product-schema');if(!schema){schema=document.createElement('script');schema.id='la-product-schema';schema.type='application/ld+json';document.head.append(schema);}schema.textContent=JSON.stringify({'@context':'https://schema.org','@type':'Product',name:p.name,description:p.description||undefined,category:p.category_name,brand:p.brands?{'@type':'Brand',name:p.brands}:undefined,model:p.model_number||undefined,image:p.images?.map(i=>new URL(assetURL(i.image_url),window.location.origin).href)||undefined,additionalProperty:[...(p.hp_rating?[{'@type':'PropertyValue',name:'Capacity',value:p.hp_rating}]:[]),...(p.phase?[{'@type':'PropertyValue',name:'Phase',value:p.phase}]:[])]});return()=>{document.getElementById('la-product-schema')?.remove();};},[p]);
   if(loading)return <div className="loading-state page-loading">Loading product…</div>;
   if(!p)return <PageTitle eyebrow="PRODUCT" title="Product details unavailable" body="This product may have been updated. Browse the catalogue or contact our team."/>;
   const specs=Array.isArray(p.specifications)?p.specifications:Object.entries(typeof p.specifications==='object'&&p.specifications?p.specifications:{}).map(([name,value])=>({name,value}));
-  const priceDisplay = p.price ? `₹${Number(p.price).toLocaleString('en-IN')}` : 'Best Market Price (Request Quote)';
+  const options = buildProductOptions(p);
+  const selectedOption = options.find((o) => o.id === selectedOptId) || options[0] || { id: 'default', label: p.hp_rating || 'Standard', sublabel: '', price: p.price, hp: p.hp_rating, brand: p.brands, spec: p.phase };
+  const activePrice = selectedOption.price;
+  const priceDisplay = activePrice ? `₹${Number(activePrice).toLocaleString('en-IN')}` : 'Best Market Price (Request Quote)';
   const mainImage = image || productImageFor(p);
-  const specSummary = [p.phase, p.body_material, p.stage_type, ...specs.slice(0, 2).map(s => `${s.name||s.spec_name}: ${s.value??s.spec_value}`)].filter(Boolean).join(' · ') || 'Standard Manufacturer Specification';
+  const specSummary = [selectedOption.spec || p.phase, p.body_material, p.stage_type, ...specs.slice(0, 2).map(s => `${s.name||s.spec_name}: ${s.value??s.spec_value}`)].filter(Boolean).join(' · ') || 'Standard Manufacturer Specification';
+  const productWithOption = { ...p, name: `${p.name} (${selectedOption.label})` };
   return <><section className="senba-detail-wrap">
     <div className="wrap">
       <nav aria-label="Breadcrumb" className="senba-breadcrumb">
@@ -453,25 +580,47 @@ export function ProductDetail(){
 
           {p.description&&<p className="senba-detail-desc">{p.description}</p>}
 
+          {/* Choose an option selector (matching senbapumps.tamilsofttech.com) */}
+          {options.length > 0 && (
+            <div className="senba-options-block">
+              <h2 className="senba-options-title">Choose an option</h2>
+              <div className="senba-options-grid" role="radiogroup" aria-label="Choose an option">
+                {options.map((opt) => (
+                  <button
+                    key={opt.id}
+                    type="button"
+                    role="radio"
+                    aria-checked={selectedOption.id === opt.id}
+                    onClick={() => setSelectedOptId(opt.id)}
+                    className={`senba-option-btn${selectedOption.id === opt.id ? ' is-selected' : ''}`}
+                  >
+                    <span className="senba-option-label">{opt.label}</span>
+                    <span className="senba-option-sub">{opt.sublabel}</span>
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
+
           <dl className="senba-dl-specs">
             {p.model_number && <><dt>Model</dt><dd>{p.model_number}</dd></>}
-            <dt>Brand</dt><dd>{p.brands||'Multi-Brand Stockist'}</dd>
-            <dt>HP / Capacity</dt><dd>{p.hp_rating||'Multiple Ratings Available'}</dd>
+            <dt>Brand</dt><dd>{selectedOption.brand || p.brands || 'Multi-Brand Stockist'}</dd>
+            <dt>HP / Capacity</dt><dd>{selectedOption.hp || p.hp_rating || 'Multiple Ratings Available'}</dd>
             <dt>Phase / Spec</dt><dd>{specSummary}</dd>
             {p.body_material && <><dt>Body Material</dt><dd>{p.body_material}</dd></>}
             <dt>Availability</dt><dd style={{color:'#15803d'}}>{p.availability||'In Stock · Ready in Chennai'}</dd>
           </dl>
 
           <div className="senba-detail-actions">
-            <Link className="button button-amber" to={`/quote?product=${encodeURIComponent(p.name)}`}>Request a Quotation <ArrowRight size={16}/></Link>
-            <a className="button" style={{background:'#16a34a',color:'#ffffff'}} href={waLink(whatsapp,productMessage(p))} target="_blank" rel="noreferrer"><MessageCircle size={15}/> WhatsApp: +91 80127 72734</a>
+            <Link className="button button-amber" to={`/quote?product=${encodeURIComponent(productWithOption.name)}`}>Request a Quotation <ArrowRight size={16}/></Link>
+            <a className="button" style={{background:'#16a34a',color:'#ffffff'}} href={waLink(whatsapp,productMessage(productWithOption))} target="_blank" rel="noreferrer"><MessageCircle size={15}/> WhatsApp: +91 80127 72734</a>
             <a className="button button-dark" href="tel:+918012772734"><Phone size={15}/> Call Technical Team: 80127 72734</a>
             <a className="button button-outline-dark" href={YOUTUBE_CHANNEL_URL} target="_blank" rel="noreferrer"><Youtube size={16} color="#e70082"/> YouTube Channel</a>
           </div>
 
           <div style={{marginTop:'16px',padding:'14px 16px',background:'#f8fafc',border:'1px solid #e5e7eb',borderRadius:'10px',fontSize:'12px',color:'#090909',display:'flex',flexWrap:'wrap',gap:'14px',alignItems:'center'}}>
             <span><b>Call Our Technical Team:</b> <a href="tel:+918012772734" style={{color:'#e70082',fontWeight:700}}>80127 72734</a> / <a href="tel:+919787212722" style={{color:'#bf2bdd',fontWeight:700}}>97872 12722</a></span>
-            <span><b>WhatsApp Number:</b> <a href={waLink(whatsapp||'918012772734',productMessage(p))} target="_blank" rel="noreferrer" style={{color:'#16a34a',fontWeight:700}}>+91 80127 72734</a></span>
+            <span><b>WhatsApp Number:</b> <a href={waLink(whatsapp||'918012772734',productMessage(productWithOption))} target="_blank" rel="noreferrer" style={{color:'#16a34a',fontWeight:700}}>+91 80127 72734</a></span>
           </div>
           <small className="detail-note">Confirm suitability, final price and current stock availability with our Parrys store team.</small>
         </div>
